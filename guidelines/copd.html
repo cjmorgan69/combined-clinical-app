@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COPD combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'COPD exacerbation',
+crumb:'Respiratory › COPD',
+code:'RES-003 · adults · prototype v0.3',
+intro:'Merges the ambulance COPD guideline with the hospital ED nurse protocol for shortness of breath with a history of COPD (16 and over). Both target SpO2 88–92% and prefer MDI and spacer over nebulisers. They differ on ipratropium puffs and steroids.',
+sources:[
+ {s:'ph',name:'Chronic Obstructive Pulmonary Disease (COPD), CPG-115-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/respiratory/page/chronic-obstructive-pulmonary-disease-copd-p',meta:'SA Ambulance Service · v2.0, 15 Nov 2019'},
+ {s:'ed',name:'Shortness of breath with a history of COPD, A2.4',url:'https://aci.health.nsw.gov.au/ecat/adult/shortness-of-breath-copd',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'First',items:[
+  {t:'Use the patient’s own management plan where appropriate',s:'ph'},
+  {t:'Universal care and life support',s:'ph'},
+  {t:'Position of comfort, preferably sitting up or semi-reclined',s:'ed'},
+  {t:'Known asthma or cardiac history, or no COPD history: use that protocol instead',s:'ed'}]},
+ {h:'Oxygen',alert:1,items:[
+  {t:'Titrate oxygen to SpO2 88–92%',pri:1},
+  {t:'Nasal oxygen',s:'ph'},
+  {t:'Caution with known CO2 retention; high-flow nasal cannula if the facility supports it, weaning FiO2 to limit hypercapnia',s:'ed'},
+  {t:'Do not withhold oxygen if severely breathless, hypoxic or critically unwell; SpO2 under 88% or distress needs more oxygen',s:'ed'},
+  {t:'Early VBG for PaCO2',s:'ed'}]},
+ {h:'Bronchodilators',items:[
+  {t:'MDI and spacer: prime with one puff; 4 breaths per puff',s:'ph'},
+  {t:'Salbutamol up to 12 puffs (100 microg per puff)',s:'ph'},
+  {t:'Ipratropium 8 puffs (168 microg total)',s:'ph'},
+  {t:'Repeat both every 20 minutes, or sooner if no improvement',s:'ph'},
+  {t:'If wheeze, every 20 minutes for 3 doses via spacer',s:'ed',sub:[{t:'salbutamol 12 puffs (100 microg per puff)'},{t:'ipratropium 4 puffs (21 microg per puff)'}]},
+  {t:'Spacer ineffective or can’t be used: nebulised salbutamol 5 mg with ipratropium 500 microg, every 20 minutes, maximum 3 doses'},
+  {t:'Limit nebuliser oxygen to 6 minutes where possible and switch back to MDI and spacer as soon as appropriate',s:'ph'}]},
+ {h:'Steroid',items:[
+  {t:'Oral prednisolone 50 mg if none in the last 24 hours',s:'ph'},
+  {t:'No steroid in the nurse-initiated protocol',s:'ed'}]},
+ {h:'Not improving',alert:1,items:[
+  {t:'Bronchodilators ineffective and SpO2 88–92% can’t be reached, or severe exacerbation',s:'ph',sub:[{t:'request clinical support (for CPAP)'},{t:'inline nebulisation may be appropriate'},{t:'rapid transport and notify the receiving facility'}]},
+  {t:'Ineffective breathing effort: assess for non-invasive ventilation (BiPAP or humidified high-flow) and escalate',s:'ed'},
+  {t:'Low SpO2 despite low-flow oxygen (around 4 L/min): think of pulmonary embolism, pneumonia, ARDS or pulmonary oedema',s:'ph'}]},
+ {h:'Other care',items:[
+  {t:'Cardiac monitor and 12-lead ECG; IV access if trained',s:'ed'},
+  {t:'Shock or SBP under 90 mmHg: 250 mL saline bolus every 10 minutes, up to 1000 mL',s:'ed'},
+  {t:'Pain score 1–6: paracetamol 1000 mg and/or ibuprofen 400 mg orally once',s:'ed'},
+  {t:'CXR; FBC, UEC, ABG or VBG; blood cultures if temperature under 35 or 38.5 °C and over; sputum MC&S if productive',s:'ed'},
+  {t:'No adrenaline: no evidence of benefit in COPD and may cause harm',s:'ph'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Causes</h2><p>About 70% of exacerbations are viral or bacterial infections; the rest are pollution, pulmonary embolism or unknown. Main symptoms: more breathlessness, cough and sputum. ${T('ph')}</p>
+<h2>Who has COPD</h2><p>Consider COPD in anyone over 50 with a long smoking or pollutant history, chronic breathlessness on mild exertion, or a chronic productive cough. ${T('ph')}</p>
+<h2>Oxygen and CO2</h2><p>Moderate to severe COPD risks hypercapnic respiratory failure; uncontrolled oxygen can cause respiratory acidosis and coma. You can’t predict who, so treat all as at risk until a blood gas. But keep SpO2 at 88–92% even if that causes acute hypercapnia, and never withhold oxygen from a hypoxic, critically unwell patient.</p>
+<h2>Spacer vs nebuliser</h2><p>A properly used MDI and spacer works as well as a nebuliser. Very breathless patients with low inspiratory flow may manage a nebuliser better.</p>
+<h2>Destination</h2><p>Metro Adelaide: previous ICU admission for respiratory illness, go to a spine hospital or TQEH if safe; unstable, nearest ED. ${T('ph')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>History</h3><ul><li>Malignancy</li><li>Previous intubation or ICU</li><li>Not responding to pre-hospital treatment</li></ul></div>
+<div><h3>Clinical</h3><ul><li>Altered consciousness</li><li>Confusion, agitation or irritability</li><li>Tripod position</li><li>Central cyanosis</li><li>Words only</li><li>Severe distress</li><li>Hypoventilation</li><li>Exhaustion</li></ul></div>
+<div><h3>Adult at risk</h3><ul><li>Patient or carer concern</li><li>Frailty</li><li>Multiple comorbidities</li><li>Unplanned return</li></ul></div>
+</div>
+<h2>Signs</h2><p>Respiratory distress, cough, more or discoloured sputum, haemoptysis, pallor, sweating, cool peripheries, chest pain, fever.</p>
+<h2>History prompts</h2><ul class="g"><li>Home oxygen; current medicines</li><li>Past ICU or intubation; smoking; sick contacts</li></ul>`,
+medNote:'Salbutamol MDI 100 microg/puff; ipratropium MDI 21 microg/puff. (H) hepatic, (R) renal caution.',
+meds:[
+ ['Oxygen','to SpO2 88–92%','Nasal / device dependent','Continuous',''],
+ ['Salbutamol MDI','up to 12 puffs','Spacer','Every 20 min (ph); × 3 doses (ed)',''],
+ ['Ipratropium MDI','8 puffs (168 microg)','Spacer','Every 20 min','ph'],
+ ['Ipratropium MDI','4 puffs (84 microg)','Spacer','Every 20 min × 3','ed'],
+ ['Salbutamol neb','5 mg','Nebuliser','If spacer ineffective; every 20 min, max 3',''],
+ ['Ipratropium neb','500 microg','Nebuliser','If spacer ineffective; every 20 min, max 3',''],
+ ['Prednisolone','50 mg','Oral','If none in last 24 h','ph'],
+ ['Sodium chloride 0.9%','250 mL, max 1000 mL','IV/IO','Shock, every 10 min','ed'],
+ ['Paracetamol (H)','1000 mg','Oral','Once','ed'],
+ ['Ibuprofen (H, R)','400 mg','Oral','Once','ed']],
+diffs:[
+ ['Ipratropium MDI','8 puffs','4 puffs'],
+ ['Steroid','prednisolone 50 mg','none'],
+ ['Nebuliser oxygen','limit to 6 min','not specified'],
+ ['Escalation','clinical support for CPAP','NIV (BiPAP or high-flow), escalate'],
+ ['Investigations','not covered','CXR, bloods, blood gas, cultures']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

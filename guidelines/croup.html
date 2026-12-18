@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Croup combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Croup',
+crumb:'Respiratory › Upper airway',
+code:'RES-004 · children · prototype v0.3',
+intro:'Merges the ambulance croup guideline with the hospital ED nurse protocol for croup-like illness (4 weeks to 15 years). Both use steroids for all and nebulised adrenaline when severe; the hospital protocol prefers dexamethasone and repeats adrenaline every 15 minutes.',
+sources:[
+ {s:'ph',name:'Croup, CPG-020-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/respiratory/page/croup-p',meta:'SA Ambulance Service · v5.0, 15 Nov 2019'},
+ {s:'ed',name:'Croup-like illness, P1.2',url:'https://aci.health.nsw.gov.au/ecat/paediatric/croup-like-illness',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
+guide:[
+ {h:'First',items:[
+  {t:'Keep the child calm: let them choose their position, handle as little as possible, let a parent hold them',pri:1},
+  {t:'Universal care and life support',s:'ph'},
+  {t:'Hands-off look at work of breathing; SpO2 only needed in life-threatening croup',s:'ed'},
+  {t:'Consider other causes: epiglottitis, bacterial tracheitis, peritonsillar or retropharyngeal abscess, inhaled foreign body, anaphylaxis'}]},
+ {h:'Assess severity',items:[
+  {t:'Mild to moderate: barking cough, no stridor or stridor only when upset or active, no to moderate work of breathing',s:'ed'},
+  {t:'Severe or life-threatening: tripod or sniffing position, stridor at rest or biphasic, reduced or no air entry, marked tachypnoea, severe work of breathing, agitated or drowsy',s:'ed'},
+  {t:'Stridor loudness is a poor guide; soft stridor with worsening signs may mean imminent obstruction',s:'ed'}]},
+ {h:'Mild or moderate croup',items:[
+  {t:'Oral prednisolone 1 mg/kg (max 50 mg) if tolerated and none in the last 24 hours',s:'ph'},
+  {t:'Full A to G assessment first, then one of',s:'ed',sub:[{t:'dexamethasone 0.15 mg/kg orally once (max 12 mg)'},{t:'prednisolone 1 mg/kg orally once (max 50 mg)'},{t:'nebulised budesonide 2 mg once if oral steroid not tolerated'}]}]},
+ {h:'Severe or life-threatening croup',alert:1,items:[
+  {t:'Escalate immediately',s:'ed'},
+  {t:'Oxygen therapy',s:'ph'},
+  {t:'Nebulised adrenaline',s:'ph',pri:1,sub:[{t:'under 6 months: 2.5 mg made up to 5 mL with saline, repeat as needed'},{t:'6 months and over: 5 mg/5 mL, repeat as needed'}]},
+  {t:'Nebulised adrenaline 5 mg (5 mL of 1:1000) undiluted with 8–10 L/min oxygen, every 15 minutes until improvement or airway support',s:'ed',pri:1},
+  {t:'Then steroid',sub:[{t:'oral prednisolone 1 mg/kg (max 50 mg), only after the adrenaline neb',s:'ph'},{t:'dexamethasone 0.6 mg/kg oral/IM/IV once (max 12 mg, preferred), or prednisolone 1 mg/kg orally (max 50 mg)',s:'ed'}]},
+  {t:'Poor response: repeat adrenaline, think of another diagnosis, escalate',s:'ed'},
+  {t:'Transport and notify the receiving facility',s:'ph'}]},
+ {h:'Other care',items:[
+  {t:'Pallor after adrenaline can be from vasoconstriction',s:'ed'},
+  {t:'Pain score 1–6: paracetamol 15 mg/kg (max 1000 mg) and/or ibuprofen 10 mg/kg (3 months+, max 400 mg)',s:'ed'},
+  {t:'Nausea or vomiting over 6 months: oral ondansetron 2 mg (8–15 kg), 4 mg (15–30 kg) or 8 mg (over 30 kg)',s:'ed'},
+  {t:'All patients go to hospital: symptoms can come back',s:'ph'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>What croup is</h2><p>Usually a viral inflammation of the larynx, trachea and bronchi, most common from 6 months to 3 years but seen up to early teens. Barking cough, hoarse voice and stridor. ${T('ph')} Uncommon under 6 months and rare under 3 months; outside 6 months to 6 years, think of other causes. ${T('ed')}</p>
+<h2>Steroids are the cornerstone</h2><p>They shorten hospital stay and reduce the need for nebulised adrenaline. Milder cases can be managed with steroids alone.</p>
+<h2>Adrenaline when severe</h2><p>In severe croup, inhaled adrenaline plus steroid reduces distress. ${T('ph')}</p>
+<h2>Oxygen saturation</h2><p>SpO2 can be near normal; hypoxia is a late sign. Extra oxygen is not usually needed, and humidified air has not been shown to help. ${T('ed')}</p>
+<h2>Distress makes it worse</h2><p>Children take the position that best protects their airway. Avoid upsetting them; exhaustion or distress is a sign of serious illness.</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>History</h3><ul><li>Previous severe croup</li><li>Known structural airway abnormality</li><li>Under 3 months old</li></ul></div>
+<div><h3>Clinical</h3><ul><li>Altered consciousness</li><li>Hypoxia</li><li>Marked accessory muscle use</li><li>Severe distress</li><li>Lethargy or floppiness</li><li>Drooling or difficulty swallowing</li><li>High fever; looks unwell</li><li>Stiff neck</li></ul></div>
+<div><h3>Child at risk</h3><ul><li>Patient or carer concern</li><li>Suspected non-accidental injury or neglect</li><li>Multiple comorbidities</li><li>Unplanned return</li></ul></div>
+</div>
+<h2>History prompts</h2><ul class="g"><li>Laryngomalacia or tracheomalacia</li><li>Immunisations; current weight</li></ul>`,
+medNote:'(H) hepatic, (R) renal caution: escalate to a medical or nurse practitioner.',
+meds:[
+ ['Adrenaline neb','< 6 months 2.5 mg made to 5 mL; ≥ 6 months 5 mg/5 mL','Nebuliser','Severe, repeat prn','ph'],
+ ['Adrenaline neb','5 mg (5 mL of 1:1000) undiluted','Nebuliser','Severe, every 15 min','ed'],
+ ['Prednisolone','1 mg/kg, max 50 mg','Oral','Once',''],
+ ['Dexamethasone','0.15 mg/kg, max 12 mg','Oral','Mild–moderate, once','ed'],
+ ['Dexamethasone','0.6 mg/kg, max 12 mg','Oral/IM/IV','Severe, once (preferred)','ed'],
+ ['Budesonide','2 mg','Nebuliser','If oral steroid not tolerated','ed'],
+ ['Oxygen','0.25–15 L/min, device dependent','Inhaled','Severe',''],
+ ['Paracetamol (H)','15 mg/kg, max 1000 mg','Oral','Once','ed'],
+ ['Ibuprofen (H, R)','10 mg/kg, max 400 mg (3 months+)','Oral','Once','ed'],
+ ['Ondansetron','8–15 kg 2 mg; 15–30 kg 4 mg; > 30 kg 8 mg','Oral','Over 6 months, once','ed']],
+calc:{start:14,note:'Weight-based steroid doses from both sources.',fn:w=>[
+ {hot:1,label:'Prednisolone 1 mg/kg (max 50 mg)',value:`${Math.min(Math.round(w),50)} mg`,note:'Oral, both settings.'},
+ {label:'Dexamethasone 0.15 mg/kg (max 12 mg)',value:`${Math.min(w*0.15,12).toFixed(1)} mg`,note:'Mild to moderate, oral (hospital).'},
+ {label:'Dexamethasone 0.6 mg/kg (max 12 mg)',value:`${Math.min(w*0.6,12).toFixed(1)} mg`,note:'Severe, oral/IM/IV (hospital).'},
+ {label:'Paracetamol 15 mg/kg (max 1000 mg)',value:`${Math.min(Math.round(w*15),1000)} mg`,note:'Hospital.'},
+ {label:'Ibuprofen 10 mg/kg (max 400 mg)',value:`${Math.min(Math.round(w*10),400)} mg`,note:'3 months and over (hospital).'}]},
+diffs:[
+ ['Preferred steroid','prednisolone','dexamethasone'],
+ ['Adrenaline under 6 months','2.5 mg made to 5 mL','5 mg undiluted (no age split)'],
+ ['Adrenaline repeat','as needed','every 15 min until improved'],
+ ['Oxygen','severe: oxygen therapy','not usually needed; with neb'],
+ ['Steroid if oral not tolerated','not covered','nebulised budesonide 2 mg']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

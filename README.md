@@ -13,6 +13,10 @@ An app-style reference that merges pre-hospital and hospital guidance for the sa
 | [Hypoglycaemia](guidelines/hypoglycaemia.html) | [SAAS CPG-009-P](https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/hypoglycaemia-p) (v5.1, Mar 2022) · [ECAT A5.3](https://aci.health.nsw.gov.au/ecat/adult/hypoglycaemia) (Dec 2023, upd. Mar 2024) |
 | [Nausea and vomiting](guidelines/nausea-vomiting.html) | [SAAS CPG-016-P](https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/nausea-and-vomiting-p) (v6.1, Jun 2025) · [ECAT A7.3](https://aci.health.nsw.gov.au/ecat/adult/diarrhoea-vomiting) (Dec 2023) |
 | [Palliative care](guidelines/palliative-care.html) | [SAAS CPG-152-P](https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/palliative-care-p) (v1.3, May 2026) · no matching ECAT protocol |
+| [Asthma (adult)](guidelines/asthma-adult.html) | [SAAS CPG-113-P](https://clinical.saambulance.sa.gov.au/tabs/home/respiratory/page/asthma-adult-p) (v3.0, Jun 2022) · [ECAT A2.2](https://aci.health.nsw.gov.au/ecat/adult/shortness-of-breath-asthma) (Dec 2023, upd. May 2024) |
+| [Asthma (paediatric)](guidelines/asthma-paediatric.html) | [SAAS CPG-114-P](https://clinical.saambulance.sa.gov.au/tabs/home/respiratory/page/asthma-paediatric-p) (v3.0, Jun 2022) · [ECAT P2.2 Wheeze](https://aci.health.nsw.gov.au/ecat/paediatric/wheeze) (Dec 2023, upd. May 2024) |
+| [COPD exacerbation](guidelines/copd.html) | [SAAS CPG-115-P](https://clinical.saambulance.sa.gov.au/tabs/home/respiratory/page/chronic-obstructive-pulmonary-disease-copd-p) (v2.0, Nov 2019) · [ECAT A2.4](https://aci.health.nsw.gov.au/ecat/adult/shortness-of-breath-copd) (Dec 2023) |
+| [Croup](guidelines/croup.html) | [SAAS CPG-020-P](https://clinical.saambulance.sa.gov.au/tabs/home/respiratory/page/croup-p) (v5.0, Nov 2019) · [ECAT P1.2](https://aci.health.nsw.gov.au/ecat/paediatric/croup-like-illness) (Dec 2023) |
 
 ## How each page works
 

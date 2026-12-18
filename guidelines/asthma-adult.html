@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asthma (adult) combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Asthma (adult)',
+crumb:'Respiratory › Asthma',
+code:'RES-001 · adults · prototype v0.3',
+intro:'Merges the ambulance adult asthma guideline with the hospital ED nurse protocol for shortness of breath with a history of asthma (16 and over). Both step treatment by severity: mild, moderate, severe, life-threatening. The hospital protocol adds hydrocortisone and IM adrenaline only when peri-arrest.',
+sources:[
+ {s:'ph',name:'Asthma (Adult), CPG-113-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/respiratory/page/asthma-adult-p',meta:'SA Ambulance Service · v3.0, 16 Jun 2022 · severity table CTL-049 is in the app'},
+ {s:'ed',name:'Shortness of breath with a history of asthma, A2.2',url:'https://aci.health.nsw.gov.au/ecat/adult/shortness-of-breath-asthma',meta:'NSW ACI Adult ECAT · Dec 2023, updated May 2024, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'First',items:[
+  {t:'Signs of anaphylaxis? Switch to the anaphylaxis guideline and give adrenaline early',pri:1},
+  {t:'Follow the patient’s own asthma plan if they have one'},
+  {t:'Universal care and life support; grade severity with the asthma severity classification table (CTL-049)',s:'ph'},
+  {t:'Position of comfort, preferably sitting up or semi-reclined',s:'ed'},
+  {t:'Known COPD or cardiac history, or no asthma history: use that protocol instead',s:'ed'}]},
+ {h:'Assess severity',items:[
+  {t:'Mild or moderate: SpO2 over 94%, RR under 25, finishes sentences, wheeze or normal breath sounds',s:'ed'},
+  {t:'Severe: SpO2 90–94%, RR over 25, accessory muscles or tracheal tug, paradoxical chest movement, a few words per breath',s:'ed'},
+  {t:'Life-threatening: SpO2 under 90% or cyanosis, slow breathing (exhaustion), poor effort, soft or silent chest, unable to speak',s:'ed'}]},
+ {h:'Mild asthma',items:[
+  {t:'Salbutamol MDI and spacer up to 12 puffs (1200 microg), repeat as needed',s:'ph'},
+  {t:'GP referral if appropriate',s:'ph'},
+  {t:'Salbutamol 12 puffs (100 microg) via spacer, repeat once after 20 minutes if needed, and prednisolone 50 mg orally once',s:'ed'}]},
+ {h:'Moderate asthma',items:[
+  {t:'MDI and spacer preferred',s:'ph',sub:[{t:'salbutamol 12 puffs (1200 microg), every 20 minutes or sooner, maximum 3 doses'},{t:'ipratropium 8 puffs (168 microg)'}]},
+  {t:'or nebulised salbutamol 5 mg with ipratropium 500 microg; repeat salbutamol every 20 minutes, maximum 3 doses',s:'ph'},
+  {t:'Oral prednisolone 50 mg if tolerated and none in the last 24 hours',s:'ph'},
+  {t:'Consider GP consult; transport to GP or hospital as needed. No improvement: severe pathway',s:'ph'},
+  {t:'Hospital: same as mild (salbutamol 12 puffs, prednisolone 50 mg); inadequate response, step up to severe',s:'ed'}]},
+ {h:'Severe asthma',alert:1,items:[
+  {t:'High-flow oxygen; request early clinical support',s:'ph'},
+  {t:'Nebulised salbutamol 15 mg with ipratropium 500 microg',s:'ph',sub:[{t:'repeat salbutamol as needed'},{t:'repeat ipratropium every 20 minutes, total maximum 3 doses'}]},
+  {t:'Oral prednisolone 50 mg if tolerated and none in the last 24 hours',s:'ph'},
+  {t:'Oxygen if SpO2 under 92%',s:'ed'},
+  {t:'Able to use a spacer, every 20 minutes for 3 doses',s:'ed',sub:[{t:'salbutamol 12 puffs (100 microg)'},{t:'ipratropium 8 puffs (21 microg)'}]},
+  {t:'Unable to use a spacer: nebulised salbutamol 5 mg and ipratropium 500 microg, every 20 minutes for 3 doses',s:'ed'},
+  {t:'Prednisolone 50 mg orally once, or hydrocortisone 100 mg IV/IO once if oral not tolerated',s:'ed'},
+  {t:'Not improving or worsening: treat as life-threatening. Transport and notify the receiving facility',s:'ph'}]},
+ {h:'Life-threatening asthma',alert:1,items:[
+  {t:'High-flow oxygen; request early clinical support',s:'ph'},
+  {t:'Continuous nebulised salbutamol',s:'ph'},
+  {t:'Continuous nebulised salbutamol 10 mg (two 5 mg nebules) with 8–10 L/min oxygen, repeat as required',s:'ed'},
+  {t:'Nebulised ipratropium 500 microg every 20 minutes, maximum 3 doses'},
+  {t:'Hydrocortisone 100 mg IV/IO once',s:'ed'},
+  {t:'Consider IM adrenaline 500 microg, repeat every 5 minutes as needed',s:'ph'},
+  {t:'Peri-arrest: IM adrenaline 0.5 mg (0.5 mL of 1:1000) once only',s:'ed',pri:1},
+  {t:'Consider IV saline 250 mL aliquots up to 20 mL/kg; stop if fluid overload; consult beyond 20 mL/kg',s:'ph'},
+  {t:'If IPPV is needed: inline nebulisation, small tidal volumes, slow rates, allow full chest deflation',s:'ph'},
+  {t:'Prepare for non-invasive ventilation or intubation',s:'ed'},
+  {t:'Priority transport and notify the receiving facility',s:'ph'}]},
+ {h:'Other care',items:[
+  {t:'ECG if observations in the Yellow or Red Zone; IV access if trained; shock: 250 mL saline bolus every 10 minutes up to 1000 mL',s:'ed'},
+  {t:'Pain score 1–6: paracetamol 1000 mg orally once; chest pain, consider the chest pain protocol',s:'ed'},
+  {t:'CXR if life-threatening or pneumothorax suspected; FBC, UEC, VBG if severe; blood cultures if temperature under 35 or 38.5 °C and over',s:'ed'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Two aims</h2><p>Relieve bronchospasm with bronchodilators and reduce inflammation with steroids. ${T('ph')}</p>
+<h2>Spacer is as good as a nebuliser</h2><p>In mild and moderate asthma, an MDI with spacer works at least as well as a nebuliser, provided the patient can inhale effectively.</p>
+<h2>Steroids</h2><p>Give oral prednisolone in moderate and severe asthma after bronchodilators, unless a therapeutic steroid dose was taken in the last 24 hours. ${T('ph')} Do not give prednisolone if hydrocortisone has been given. ${T('ed')}</p>
+<h2>Second-line agents</h2><p>Intensive care paramedics can give magnesium sulphate and hydrocortisone en route if first-line treatment fails. Consider IM adrenaline in life-threatening asthma that is worsening or not improving. ${T('ph')}</p>
+<h2>New wheeze</h2><p>Asthma-like symptoms can appear without an asthma history, especially with chest infection or smoke inhalation. ${T('ph')}</p>
+<h2>Destination</h2><p>Severe and life-threatening asthma needs early clinical support and likely ICU-capable review. Metro Adelaide: parenteral medicine given, go to a spine hospital or TQEH if safe; unstable, nearest ED. ${T('ph')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>History</h3><ul><li>Current or recent steroids</li><li>Recurrent asthma admissions</li><li>Pregnant or within 3 months postpartum</li><li>Previous intubation or ICU</li><li>Recent long-haul travel</li><li>Not responding to pre-hospital treatment</li></ul></div>
+<div><h3>Clinical</h3><ul><li>Altered consciousness</li><li>Tripod position</li><li>Hypoxia or cyanosis</li><li>Severe distress; words only</li><li>Slow breathing</li><li>Silent chest</li><li>Chest pain</li><li>Exhaustion; pre-syncope</li></ul></div>
+<div><h3>Adult at risk</h3><ul><li>Patient or carer concern</li><li>Frailty</li><li>Multiple comorbidities</li><li>Unplanned return</li></ul></div>
+</div>
+<h2>History prompts</h2><ul class="g"><li>Triggers, including thunderstorm asthma and exertion</li><li>Pre-hospital treatment, including steroids</li><li>Past ICU or intubation; smoking; sick contacts</li></ul>`,
+medNote:'(H) caution in hepatic impairment: escalate to a medical or nurse practitioner. Salbutamol MDI 100 microg/puff; ipratropium MDI 21 microg/puff.',
+meds:[
+ ['Salbutamol MDI','12 puffs (1200 microg)','Spacer','Mild prn; moderate every 20 min × 3','ph'],
+ ['Salbutamol MDI','12 puffs','Spacer','Mild repeat once; severe every 20 min × 3','ed'],
+ ['Salbutamol neb','5 mg (moderate); 15 mg (severe); continuous (life-threatening)','Nebuliser','Per severity','ph'],
+ ['Salbutamol neb','5 mg (severe, no spacer); 10 mg continuous (life-threatening)','Nebuliser','Per severity','ed'],
+ ['Ipratropium MDI','8 puffs (168 microg)','Spacer','Moderate (ph); severe every 20 min × 3 (ed)',''],
+ ['Ipratropium neb','500 microg','Nebuliser','Every 20 min, max 3 doses',''],
+ ['Prednisolone','50 mg','Oral','Once; not if steroid in last 24 h (ph) or hydrocortisone given (ed)',''],
+ ['Hydrocortisone','100 mg','IV/IO','Severe if no oral; life-threatening','ed'],
+ ['Adrenaline','500 microg','IM','Life-threatening, every 5 min prn','ph'],
+ ['Adrenaline','0.5 mg (0.5 mL of 1:1000)','IM','Peri-arrest, once only','ed'],
+ ['Sodium chloride 0.9%','250 mL aliquots up to 20 mL/kg','IV','Life-threatening','ph'],
+ ['Sodium chloride 0.9%','250 mL, max 1000 mL','IV/IO','Shock, every 10 min','ed'],
+ ['Oxygen','High flow (ph); 2–15 L/min, SpO2 target per severity (ed)','Inhaled','Continuous',''],
+ ['Paracetamol (H)','1000 mg','Oral','Once only','ed']],
+calc:{note:'Pre-hospital life-threatening saline ceiling from CPG-113-P (250 mL aliquots up to 20 mL/kg).',fn:w=>[
+ {hot:1,label:'Saline ceiling, 20 mL/kg',value:`${Math.round(w*20)} mL`,note:`${Math.ceil(w*20/250)} aliquots of 250 mL. Consult if more is needed.`},
+ {label:'IM adrenaline (adult, fixed)',value:'500 microg · 0.5 mL',note:'Pre-hospital: repeat every 5 min prn. Hospital: once only, peri-arrest.'}]},
+diffs:[
+ ['Severe salbutamol','15 mg neb','12 puffs via spacer, or 5 mg neb'],
+ ['Life-threatening salbutamol','continuous neb','continuous 10 mg neb'],
+ ['IV steroid','not first line (ICP: hydrocortisone)','hydrocortisone 100 mg'],
+ ['IM adrenaline','consider in life-threatening, repeat prn','peri-arrest only, once'],
+ ['Fluids','saline to 20 mL/kg in life-threatening','only if signs of shock']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

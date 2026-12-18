@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asthma (paediatric) combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Asthma (paediatric)',
+crumb:'Respiratory › Asthma',
+code:'RES-002 · children · prototype v0.3',
+intro:'Merges the ambulance paediatric asthma guideline with the hospital ED nurse protocol for wheeze, including viral-induced or suspected asthma (1 to 15 years). Doses split at age 6 in both. Under 12 months, the hospital protocol switches to bronchiolitis.',
+sources:[
+ {s:'ph',name:'Asthma (Paediatric), CPG-114-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/respiratory/page/asthma-paediatric-p',meta:'SA Ambulance Service · v3.0, 16 Jun 2022 · severity table CTL-049 is in the app'},
+ {s:'ed',name:'Wheeze (including viral-induced or suspected asthma), P2.2',url:'https://aci.health.nsw.gov.au/ecat/paediatric/wheeze',meta:'NSW ACI Paediatric ECAT · Dec 2023, updated May 2024, review due Jan 2026 · 1 to 15 years'}],
+guide:[
+ {h:'First',items:[
+  {t:'Signs of anaphylaxis? Switch to the anaphylaxis guideline',pri:1},
+  {t:'Follow the child’s own asthma plan if they have one'},
+  {t:'Universal care and life support; grade severity with the asthma severity classification table (CTL-049)',s:'ph'},
+  {t:'Position of comfort, aim for sitting; minimal handling. Under 12 months: bronchiolitis protocol',s:'ed'},
+  {t:'Weigh the child: weight is needed for every dose',s:'ed'}]},
+ {h:'Assess severity',items:[
+  {t:'Mild: normal mental state, subtle or no extra work of breathing, talks normally',s:'ed'},
+  {t:'Moderate: normal mental state, some extra work of breathing, tachycardia, some limit on talking',s:'ed'},
+  {t:'Severe: agitated or distressed, moderate to marked work of breathing and recession, marked limit on talking. Wheeze is a poor guide to severity',s:'ed'},
+  {t:'Life-threatening: confused or drowsy, maximal work of breathing, exhaustion, marked tachycardia, unable to talk, silent chest',s:'ed'}]},
+ {h:'Mild asthma',items:[
+  {t:'Salbutamol MDI and spacer, repeat as needed',s:'ph',sub:[{t:'1 to 6 years: up to 6 puffs (600 microg)'},{t:'6 years and over: up to 12 puffs (1200 microg)'},{t:'can’t use a spacer: consider a resuscitation mask'}]},
+  {t:'Consider GP referral and transport, or hospital',s:'ph'},
+  {t:'Salbutamol via spacer with mask (1 to 6 years 6 puffs; 6 and over 12 puffs); reassess after 20 minutes; inadequate response, step up',s:'ed'}]},
+ {h:'Moderate asthma',items:[
+  {t:'High-flow oxygen',s:'ph'},
+  {t:'MDI and spacer preferred',s:'ph',sub:[{t:'1 to 6 years: salbutamol 6 puffs and ipratropium 4 puffs (84 microg)'},{t:'6 and over: salbutamol 12 puffs and ipratropium 8 puffs (168 microg)'},{t:'repeat salbutamol every 20 minutes or sooner, maximum 3 doses'}]},
+  {t:'or nebulised',s:'ph',sub:[{t:'1 to 6 years: salbutamol 2.5 mg with ipratropium 250 microg, made up to 5 mL with saline'},{t:'6 and over: salbutamol 5 mg with ipratropium 500 microg'}]},
+  {t:'Oral prednisolone 1 mg/kg (max 50 mg) if tolerated and none in the last 24 hours. Transport; no improvement, severe pathway',s:'ph'},
+  {t:'Oxygen to keep SpO2 over 93%; salbutamol via spacer as for mild, reassess at 20 minutes',s:'ed'},
+  {t:'No response: repeat salbutamol every 20 minutes for 2 more doses',s:'ed',sub:[{t:'1 to 6 years: await medical or nurse practitioner advice on prednisolone'},{t:'6 and over: prednisolone 1 mg/kg orally once (max 50 mg)'}]}]},
+ {h:'Severe asthma',alert:1,items:[
+  {t:'High-flow oxygen; request early clinical support',s:'ph'},
+  {t:'Nebulised salbutamol with ipratropium',s:'ph',sub:[{t:'1 to 6 years: salbutamol 7.5 mg, ipratropium 250 microg'},{t:'6 and over: salbutamol 15 mg, ipratropium 500 microg'}]},
+  {t:'Oral prednisolone 1 mg/kg (max 50 mg) if tolerated. Not improving: treat as life-threatening. Transport and notify',s:'ph'},
+  {t:'Escalate immediately; oxygen to SpO2 over 93%; continuous cardiorespiratory monitoring',s:'ed'},
+  {t:'Every 20 minutes for 3 doses, via spacer with mask',s:'ed',sub:[{t:'salbutamol: 1 to 6 years 6 puffs; 6 and over 12 puffs'},{t:'ipratropium: 1 to 6 years 4 puffs; 6 and over 8 puffs'},{t:'can’t use a spacer: nebulised salbutamol 2.5 mg (1–6 y) or 5 mg (6+), with ipratropium 250 or 500 microg'}]},
+  {t:'Steroid, one of: prednisolone 1 mg/kg oral (max 50 mg), methylprednisolone 1 mg/kg IV (max 60 mg), or hydrocortisone 4 mg/kg IV (max 100 mg)',s:'ed'},
+  {t:'Observations every 20 minutes before each salbutamol dose',s:'ed'}]},
+ {h:'Life-threatening asthma',alert:1,items:[
+  {t:'Escalate immediately; high-flow oxygen; request early clinical support'},
+  {t:'Continuous nebulised salbutamol',s:'ph'},
+  {t:'Continuous nebulised salbutamol with 8–10 L/min oxygen, two nebules at a time: 2.5 mg nebules (1–6 y) or 5 mg nebules (6+)',s:'ed'},
+  {t:'Nebulised ipratropium every 20 minutes, maximum 3 doses: 250 microg (1–6 y) or 500 microg (6+)'},
+  {t:'Methylprednisolone 1 mg/kg IV once (max 60 mg); IV or IO if trained',s:'ed'},
+  {t:'IM adrenaline 10 microg/kg (max 500 microg)',pri:1,sub:[{t:'consider; repeat every 5 minutes as needed',s:'ph'},{t:'if no improvement; once only, lateral thigh',s:'ed'}]},
+  {t:'Consider IV saline 10 mL/kg aliquots (max 250 mL) up to 20 mL/kg; consult beyond 20 mL/kg',s:'ph'},
+  {t:'If IPPV is needed: inline nebulisation, small tidal volumes, slow rates, allow full chest deflation',s:'ph'},
+  {t:'Priority transport and notify the receiving facility',s:'ph'}]},
+ {h:'Other care',items:[
+  {t:'Signs of shock: sodium chloride 0.9% 20 mL/kg IV/IO once (max 1000 mL)',s:'ed'},
+  {t:'Pain score 1–6: paracetamol 15 mg/kg orally once (max 1000 mg)',s:'ed'},
+  {t:'Aminophylline, magnesium and IV salbutamol need a medical order',s:'ed'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Two aims</h2><p>Relieve bronchospasm with bronchodilators and reduce inflammation with steroids. ${T('ph')}</p>
+<h2>Spacers</h2><p>An MDI with spacer works at least as well as a nebuliser in mild and moderate asthma. Younger children need a well-sealing face mask on the spacer. </p>
+<h2>Wheeze under 6</h2><p>Episodes of wheeze are very common at 1 to 5 years, which makes asthma hard to diagnose. ${T('ed')}</p>
+<h2>Second-line agents</h2><p>Intensive care paramedics can give magnesium sulphate en route; with a long transport, consider consulting a SAAS medical practitioner. ${T('ph')}</p>
+<h2>Destination</h2><p>Severe and life-threatening asthma needs early clinical support and likely ICU-capable review. Metro Adelaide: unstable, nearest age-appropriate ED; paediatric spine hospitals are FMC, WCH and LMH. ${T('ph')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>History</h3><ul><li>Previous HDU or ICU</li><li>Heart or lung conditions</li><li>Not responding to pre-hospital treatment</li><li>Recurrent asthma admissions</li><li>History of anaphylaxis</li></ul></div>
+<div><h3>Clinical</h3><ul><li>Altered consciousness</li><li>Tripod position</li><li>Hypoxia or cyanosis</li><li>Exhaustion, lethargy</li><li>Silent chest</li><li>Words only</li><li>Marked accessory muscle use</li><li>Tachycardia; pre-syncope</li></ul></div>
+<div><h3>Child at risk</h3><ul><li>Patient or carer concern</li><li>Suspected non-accidental injury or neglect</li><li>Multiple comorbidities</li><li>Unplanned return</li></ul></div>
+</div>
+<h2>History prompts</h2><ul class="g"><li>How often wheeze recurs; triggers, including thunderstorm asthma</li><li>Salbutamol use before arrival: how often, how given, when last</li><li>Immunisations; current weight</li></ul>`,
+medNote:'Doses split at 6 years in both sources. Salbutamol MDI 100 microg/puff; ipratropium MDI 21 microg/puff. (H) caution in hepatic impairment.',
+meds:[
+ ['Salbutamol MDI','1–6 y: 6 puffs; 6+: 12 puffs','Spacer (mask)','Every 20 min, max 3 doses',''],
+ ['Salbutamol neb','Moderate 2.5 / 5 mg; severe 7.5 / 15 mg; continuous if life-threatening','Nebuliser','1–6 y / 6+','ph'],
+ ['Salbutamol neb','Severe 2.5 / 5 mg; continuous with 2 nebules if life-threatening','Nebuliser','1–6 y / 6+','ed'],
+ ['Ipratropium MDI','1–6 y: 4 puffs; 6+: 8 puffs','Spacer (mask)','Moderate (ph); severe (ed)',''],
+ ['Ipratropium neb','1–6 y: 250 microg; 6+: 500 microg','Nebuliser','Every 20 min, max 3 doses',''],
+ ['Prednisolone','1 mg/kg, max 50 mg','Oral','Once',''],
+ ['Methylprednisolone','1 mg/kg, max 60 mg','IV','Severe or life-threatening, once','ed'],
+ ['Hydrocortisone','4 mg/kg, max 100 mg','IV','Severe, once','ed'],
+ ['Adrenaline','10 microg/kg, max 500 microg','IM','Every 5 min prn (ph); once (ed)',''],
+ ['Sodium chloride 0.9%','10 mL/kg aliquots (max 250 mL) to 20 mL/kg','IV','Life-threatening','ph'],
+ ['Sodium chloride 0.9%','20 mL/kg, max 1000 mL','IV/IO','Shock, once','ed'],
+ ['Paracetamol (H)','15 mg/kg, max 1000 mg','Oral','Once','ed']],
+calc:{start:20,note:'Weight-based doses from both sources. Check age for the 1–6 / 6+ split.',fn:w=>{const a=Math.min(w*10,500);return[
+ {hot:1,label:'IM adrenaline 10 microg/kg (max 500 microg)',value:`${Math.round(a)} microg · ${(a/1000).toFixed(2)} mL`,note:'Of 1:1000 (1 mg/mL).'},
+ {label:'Prednisolone 1 mg/kg (max 50 mg)',value:`${Math.min(Math.round(w),50)} mg`,note:'Oral, once.'},
+ {label:'Methylprednisolone 1 mg/kg (max 60 mg)',value:`${Math.min(Math.round(w),60)} mg`,note:'IV, once (hospital).'},
+ {label:'Hydrocortisone 4 mg/kg (max 100 mg)',value:`${Math.min(Math.round(w*4),100)} mg`,note:'IV, once (hospital).'},
+ {label:'Saline aliquot 10 mL/kg (max 250 mL)',value:`${Math.round(Math.min(w*10,250))} mL`,note:`Pre-hospital, up to ${Math.round(w*20)} mL. Hospital shock bolus: ${Math.round(Math.min(w*20,1000))} mL once.`},
+ {label:'Paracetamol 15 mg/kg (max 1000 mg)',value:`${Math.min(Math.round(w*15),1000)} mg`,note:'Oral, once (hospital).'}]}},
+diffs:[
+ ['Severe salbutamol','neb 7.5 / 15 mg','spacer 6 / 12 puffs, or neb 2.5 / 5 mg'],
+ ['IV steroid','not included','methylprednisolone or hydrocortisone'],
+ ['Prednisolone 1–6 y (moderate)','give','await doctor or NP advice'],
+ ['IM adrenaline','consider, repeat every 5 min','if no improvement, once only'],
+ ['Fluids','10 mL/kg aliquots to 20 mL/kg','20 mL/kg once if shocked'],
+ ['Ages','children','1 to 15 years; under 1, bronchiolitis']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
