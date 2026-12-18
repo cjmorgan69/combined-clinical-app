@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Non-initiation of CPR reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Non-initiation of CPR',
+crumb:'Cardiac arrest › Not starting CPR',
+code:'ARR-004 · prototype v0.7',
+intro:'The ambulance guideline on its own: NSW ECAT has no nurse-initiated protocol for not starting CPR. Its arrest protocols say to start basic life support in all cases.',
+sources:[
+ {s:'ph',name:'Non-Initiation of CPR, CPG-068-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/cardiac-arrest/page/non-initiation-of-cardiopulmonary-resuscitation-cpr-p',meta:'SA Ambulance Service · v2.1, 29 Apr 2015'}],
+noMatch:'No matching NSW ECAT protocol. ECAT A3.1 and P3.1 say to start BLS in all cases; in hospital, follow resuscitation plans and local policy.',
+guide:[
+ {h:'Patient wishes',items:[
+  {t:'Advance Care Directive refusing resuscitation, or a previous valid instrument (e.g. Medical Power of Attorney)',s:'ph'},
+  {t:'The patient has made it known they don’t want resuscitation (e.g. other advance care plans)',s:'ph'},
+  {t:'A person able to consent makes the patient’s wishes known (substitute decision maker, person responsible)',s:'ph'}]},
+ {h:'Obvious signs of death',alert:1,items:[
+  {t:'Rigor mortis (caution after lightning, drowning or hypothermia)',s:'ph'},
+  {t:'Lividity',s:'ph'},
+  {t:'Injuries incompatible with life: decapitation, transection, decomposition, incineration, overwhelming trauma',s:'ph'}]},
+ {h:'No signs of life, no CPR',items:[
+  {t:'Pulseless, not breathing, fixed dilated pupils and unresponsive for over 30 minutes with no CPR before arrival',s:'ph'}]},
+ {h:'Resources and safety',items:[
+  {t:'CPR would put the crew at significant risk from hazards',s:'ph'},
+  {t:'Emergency triage has decided resources are better used elsewhere',s:'ph'}]},
+ {h:'Next',items:[
+  {t:'Declare life extinct and document (see Declaration of life extinct)',s:'ph'}]}],
+prin:`<h2>When CPR isn’t appropriate</h2><p>CPR may not be appropriate in obvious or irretrievable death. Respect end-of-life wishes in the terminal phase of illness or where there is a documented Advance Care Directive. ${T('ph')}</p>`,
+medNote:'No medicines in this guideline.',
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

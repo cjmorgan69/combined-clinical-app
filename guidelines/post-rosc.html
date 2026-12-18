@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-ROSC management combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Post-ROSC management',
+crumb:'Cardiac arrest › Post-ROSC',
+code:'ARR-005 · prototype v0.7',
+intro:'Mostly pre-hospital: the ambulance post-ROSC guideline (ventilation, BP, Code STEMI, glucose, temperature, destination). The ED nurse arrest protocols add only the tests to send after ROSC.',
+noMatch:'ECAT has no post-ROSC protocol. A3.1 and P3.1 Cardiorespiratory arrest list CXR and bloods after ROSC; those are shown here.',
+sources:[
+ {s:'ph',name:'Post-ROSC Management, CPG-120-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/cardiac-arrest/page/post-rosc-management-p',meta:'SA Ambulance Service · v1.2, 18 Mar 2022'},
+ {s:'ed',name:'Cardiorespiratory arrest, A3.1 / P3.1',url:'https://aci.health.nsw.gov.au/ecat/adult/cardiorespiratory-arrest',meta:'NSW ACI ECAT · Dec 2023, review due Jan 2026 · ROSC investigations only'}],
+guide:[
+ {h:'First',items:[
+  {t:'Request clinical support; treat the cause; prepare for rapid transport',s:'ph'},
+  {t:'Children: consult SAAS medical practitioner early via EOC clinician',s:'ph',pri:1}]},
+ {h:'Airway and breathing',items:[
+  {t:'Optimise airway and posture (head up 30° if appropriate)',s:'ph'},
+  {t:'BVM: high-flow oxygen, avoid big volumes; adults 10–12 breaths/min, children normal rate for age',s:'ph'},
+  {t:'Not needing BVM with reliable SpO2: titrate oxygen to 94–98%',s:'ph'},
+  {t:'Consider OGT via i-gel; continue EtCO2; examine chest',s:'ph'}]},
+ {h:'Circulation',alert:1,items:[
+  {t:'Adults with hypotension and altered GCS: IV saline 250 mL aliquots up to 10 mL/kg (max 1000 mL) until radial pulse or SBP 100 or more; stop if overloaded',s:'ph'},
+  {t:'Persistent hypotension, or any hypotensive child: consult SAAS medical practitioner',s:'ph'},
+  {t:'12-lead ECG meets STEMI criteria: urgent clinical support; Code STEMI via SA Code Notification Line (ISBAR, ETA)',s:'ph'}]},
+ {h:'Glucose and temperature',items:[
+  {t:'BGL under 3.5, adults: IV glucose 10% titrated to 3.5–10 mmol/L; flush before, 100 mL saline after; avoid hyperglycaemia',s:'ph'},
+  {t:'Children: consult for glucose 10% from 2 mL/kg (max 5 mL/kg), then 1 mL/kg saline',s:'ph'},
+  {t:'Keep 36–37.5 °C; cool passively if hot',s:'ph'}]},
+ {h:'Destination and tests',items:[
+  {t:'Metro Adelaide: spine hospital or TQEH if safe (bypass needs clinical support); unstable: nearest ED',s:'ph'},
+  {t:'CXR; FBC, UEC, troponin (adults), Ca/Mg/PO4, VBG, glucose',s:'ed'}]}],
+prin:`<p class="note">Background from the ambulance guideline. ${T('ph')}</p>
+<h2>Post-cardiac arrest syndrome</h2><p>Brain injury, myocardial dysfunction, ischaemia-reperfusion response and the original cause. Care in this period strongly affects outcome.</p>
+<h2>Ventilation</h2><p>Avoid hypo- and hyperventilation, excess volume, and too little or too much oxygen or CO2. Capnography shows trends and early loss of ROSC.</p>
+<h2>Blood pressure</h2><p>Hypotension worsens brain injury, so treat it when consciousness is altered. Don’t push BP higher if it is already adequate.</p>
+<h2>Coronary occlusion</h2><p>Most adult arrests are cardiac. Persistent ST elevation after ROSC suggests occlusion; early angiography improves survival.</p>
+<h2>Children</h2><p>Less often cardiac; preventing hypoxia matters most. Hyperthermia and hypoglycaemia are more common and harmful.</p>`,
+medNote:'Pre-hospital only; children’s fluids and glucose need SAAS medical practitioner consult.',
+meds:[
+ ['Sodium chloride 0.9%','250 mL aliquots up to 10 mL/kg (max 1000 mL)','IV','Adult hypotension + altered GCS','ph'],
+ ['Glucose 10%','adults titrate to BGL 3.5–10; children 2 mL/kg, max 5 mL/kg (on consult)','IV','BGL < 3.5','ph'],
+ ['Oxygen','SpO2 94–98%','Inhaled','Titrate','ph']],
+calc:{start:70,note:'Pre-hospital limits.',fn:w=>[
+ {hot:1,label:'Adult saline limit 10 mL/kg (max 1000 mL)',value:`${Math.min(Math.round(w*10),1000)} mL`,note:'In 250 mL aliquots.'},
+ {label:'Child glucose 10% start 2 mL/kg',value:`${Math.round(w*2)} mL`,note:`Max 5 mL/kg = ${Math.round(w*5)} mL; on consult.`}]}
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

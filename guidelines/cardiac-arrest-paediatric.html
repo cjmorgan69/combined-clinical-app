@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paediatric cardiac arrest combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Cardiac arrest (paediatric)',
+crumb:'Cardiac arrest › Paediatric',
+code:'ARR-002 · children · prototype v0.7',
+intro:'Merges the ambulance paediatric cardiac arrest guideline with the hospital ED nurse paediatric cardiorespiratory arrest protocol (4 weeks to 15 years, excluding newborns), which follows the ANZCOR paediatric ALS flowchart. Weight-based doses are the same in both.',
+sources:[
+ {s:'ph',name:'Cardiac Arrest (Paediatric), CPG-019-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/cardiac-arrest/page/cardiac-arrest-paediatric-p',meta:'SA Ambulance Service · v5.1, 18 Mar 2022'},
+ {s:'ed',name:'Cardiorespiratory arrest (BLS/ALS), P3.1',url:'https://aci.health.nsw.gov.au/ecat/paediatric/cardiorespiratory-arrest',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years · paediatric ALS-accredited nurses only for drugs'}],
+guide:[
+ {h:'Start',alert:1,items:[
+  {t:'Consider non-initiation: obvious death, Advance Care Directive, family’s end-of-life choices',s:'ph'},
+  {t:'Escalate immediately; BLS until a paediatric ALS-accredited clinician takes over',s:'ed',pri:1},
+  {t:'Weigh the child if possible; Broselow tape or APLS table only if not',s:'ed'},
+  {t:'Open the airway: infants neutral; small children slight extension; 9–16 years extension with padding',s:'ph'},
+  {t:'Ventilate with BVM and high-flow oxygen first, then compressions',s:'ph'},
+  {t:'Start compressions if HR under 60 or no pulse within 10 seconds: 15:2, 100–120/min, one-third chest depth (4 cm infants, 5 cm children)',s:'ph'}]},
+ {h:'CPR loop',items:[
+  {t:'Shockable: 4 J/kg (max 200 J), then CPR 2 minutes',s:'ph'},
+  {t:'Non-shockable: disarm, pulse check if appropriate, CPR 2 minutes'},
+  {t:'Follow the ANZCOR paediatric ALS flowchart',s:'ed'},
+  {t:'SGA when practical but never at the cost of hypoxia; avoid hyperventilation; consider orogastric tube',s:'ph'},
+  {t:'IV access; IO after two failed IV attempts (proximal or distal tibia)',s:'ph'}]},
+ {h:'Drugs',items:[
+  {t:'Adrenaline 10 microg/kg IV/IO (0.1 mL/kg of 1:10,000; max 1 mg): non-shockable immediately; shockable after the 2nd shock; then every 2nd loop',pri:1},
+  {t:'Amiodarone 5 mg/kg IV/IO after the 3rd shock (max 300 mg in hospital)'},
+  {t:'Hypovolaemic or obstructive cause: saline 10 mL/kg aliquots (max 250 mL) up to 40 mL/kg',s:'ph'},
+  {t:'Correct reversible causes; hypoxia is the main one'}]},
+ {h:'Traumatic arrest',items:[
+  {t:'At the same time: control bleeding, early SGA, bilateral chest decompression, saline up to 40 mL/kg',s:'ph'},
+  {t:'Adrenaline not recommended until reversible causes are corrected',s:'ph'}]},
+ {h:'Special circumstances',items:[
+  {t:'Hypothermia under 30 °C: max 3 shocks, no drugs; 30–35 °C: double drug intervals',s:'ph'},
+  {t:'Asthma: gentle small breaths; allow chest deflation',s:'ph'},
+  {t:'Single-ventricle heart, shunts or pulmonary hypertension: standard CPR, then specialist advice',s:'ph'}]},
+ {h:'Family, transport and stopping',items:[
+  {t:'Offer parents or caregivers the chance to be present',s:'ph'},
+  {t:'Family discussion; social worker or religious leader',s:'ed'},
+  {t:'Transport under CPR may suit: CPR within 10 minutes, suspected reversible cause, intermittent ROSC, benefit from hospital services',s:'ph'},
+  {t:'Stopping: consult SAAS medical practitioner; at least 10 minutes if futile, 30 minutes otherwise',s:'ph'},
+  {t:'ROSC: see post-ROSC management; in hospital CXR, FBC, UEC, Ca/Mg/PO4, glucose, VBG'}]}],
+prin:`<p class="note">Background from the ambulance guideline unless tagged.</p>
+<h2>Usually respiratory</h2><p>Most child arrests follow hypoxia, hypotension or both (trauma, drowning, sepsis, SIDS, asthma, airway obstruction). Airway and breathing come first. ${T('ph')}</p>
+<h2>Rhythms</h2><p>Asystole, PEA or profound bradycardia are most common; VF is rare (consider congenital heart disease or cardioactive poisoning). ${T('ph')}</p>
+<h2>Capnography</h2><p>Absent CO2 may mean no ventilation or circulation; low CO2 may mean poor compressions, over-ventilation, pneumothorax, hypovolaemia or tamponade. ${T('ph')}</p>`,
+medNote:'Weight is mandatory for hospital dosing. Hospital doses are for paediatric ALS-accredited nurses only.',
+meds:[
+ ['Adrenaline','10 microg/kg (0.1 mL/kg of 1:10,000), max 1 mg','IV/IO','Non-shockable now; shockable after 2nd shock; then every 2nd loop',''],
+ ['Amiodarone','5 mg/kg (max 300 mg)','IV/IO','After 3rd shock, once',''],
+ ['Glucose 5%','5–10 mL','IV/IO','Flush after amiodarone','ed'],
+ ['Sodium chloride 0.9%','10 mL/kg (max 250 mL) up to 40 mL/kg','IV/IO','Hypovolaemic or obstructive cause','ph'],
+ ['Defibrillation','4 J/kg, max 200 J','','Shockable','ph']],
+calc:{start:20,note:'Weight-based arrest doses from both sources.',fn:w=>[
+ {hot:1,label:'Adrenaline 10 microg/kg (max 1 mg)',value:`${Math.min(w*10,1000).toFixed(0)} microg = ${Math.min(w*0.1,10).toFixed(1)} mL`,note:'Of 1:10,000 (0.1 mg/mL).'},
+ {hot:1,label:'Shock 4 J/kg (max 200 J)',value:`${Math.min(Math.round(w*4),200)} J`,note:'Pre-hospital.'},
+ {label:'Amiodarone 5 mg/kg (max 300 mg)',value:`${Math.min(Math.round(w*5),300)} mg`,note:'After 3rd shock.'},
+ {label:'Saline aliquot 10 mL/kg (max 250 mL)',value:`${Math.min(Math.round(w*10),250)} mL`,note:'Pre-hospital.'},
+ {label:'Saline limit 40 mL/kg',value:`${Math.round(w*40)} mL`,note:'Pre-hospital.'}]},
+diffs:[
+ ['Algorithm','SAAS CPR loop','ANZCOR paediatric ALS flowchart'],
+ ['Amiodarone cap','not stated','300 mg'],
+ ['Age','children under 16','4 weeks to 15 years, no newborns']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

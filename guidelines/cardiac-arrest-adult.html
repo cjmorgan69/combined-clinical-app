@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adult cardiac arrest combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Cardiac arrest (adult)',
+crumb:'Cardiac arrest › Adult',
+code:'ARR-001 · adults · prototype v0.7',
+intro:'Merges the ambulance adult cardiac arrest guideline (CPR loop, drugs, traumatic arrest, transport under CPR, when to stop) with the hospital ED nurse cardiorespiratory arrest protocol (16 and over), which follows the ANZCOR adult ALS flowchart. Drug doses and timing are the same in both.',
+sources:[
+ {s:'ph',name:'Cardiac Arrest (Adult), CPG-002-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/cardiac-arrest/page/cardiac-arrest-adult-p',meta:'SA Ambulance Service · v6.4, 1 Sep 2023 · Aide-Memoire and CTL-023 script in the app'},
+ {s:'ed',name:'Cardiorespiratory arrest (BLS/ALS), A3.1',url:'https://aci.health.nsw.gov.au/ecat/adult/cardiorespiratory-arrest',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over · ALS-accredited nurses only for drugs'}],
+guide:[
+ {h:'Start',alert:1,items:[
+  {t:'Consider non-initiation: obvious or irretrievable death, Advance Care Directive or end-of-life wishes',s:'ph'},
+  {t:'Escalate immediately; BLS until an ALS-accredited clinician takes over',s:'ed',pri:1},
+  {t:'Confirm arrest; request clinical support; start compressions; pads on',s:'ph'},
+  {t:'Compressions 100–120/min, over 5 cm deep, full recoil, change compressor every 2 minutes'}]},
+ {h:'CPR loop',items:[
+  {t:'Charge during compressions (“charge and check”, CTL-023)',s:'ph'},
+  {t:'Shockable (VF/pulseless VT): shock 200 J, then CPR 2 minutes',s:'ph'},
+  {t:'Non-shockable: disarm, pulse check if appropriate, CPR 2 minutes'},
+  {t:'Follow the ANZCOR adult ALS flowchart',s:'ed'},
+  {t:'Witnessed, monitored VF with pads on: up to 3 stacked shocks count as the first shock',s:'ph'},
+  {t:'Refractory VF (3+ shocks): check pads; try anterior-posterior',s:'ph'}]},
+ {h:'Airway',items:[
+  {t:'SGA preferred: 15:1 with continuous compressions; without advanced airway 30:2, two-handed mask',s:'ph'},
+  {t:'Monitor EtCO2; oxygen'}]},
+ {h:'Drugs',items:[
+  {t:'Adrenaline 1 mg IV/IO: non-shockable immediately; shockable after the 2nd shock; then every 2nd loop (4 minutes)',pri:1},
+  {t:'Amiodarone 300 mg IV/IO after the 3rd shock (flush with glucose 5% in hospital)'},
+  {t:'Correct reversible causes: 4 Hs and 4 Ts'},
+  {t:'Hypovolaemic or obstructive cause: IV saline 250 mL aliquots up to 30 mL/kg',s:'ph'}]},
+ {h:'Traumatic arrest',items:[
+  {t:'Do these at the same time: control bleeding, open airway with early SGA, bilateral chest decompression (2nd intercostal space, mid-clavicular), saline up to 30 mL/kg',s:'ph'},
+  {t:'Adrenaline not recommended until reversible causes are corrected',s:'ph'}]},
+ {h:'Special circumstances',items:[
+  {t:'Hypothermia under 30 °C: max 3 shocks, no drugs; 30–35 °C: double drug intervals',s:'ph'},
+  {t:'Asthma: small, slow breaths; up to 30 s disconnection for gas trapping',s:'ph'},
+  {t:'Pregnancy over 20 weeks: manual uterine displacement to the left; IV above the diaphragm; early MedSTAR consult',s:'ph'},
+  {t:'Obesity: change compressors more often; may need 30:2 with SGA',s:'ph'}]},
+ {h:'During transport and after',items:[
+  {t:'Transport under CPR may suit: independent before, CPR within 10 minutes, initial VF/VT, intermittent ROSC',s:'ph'},
+  {t:'CPR-induced consciousness: reassure; then midazolam 1–2 mg IV/IO every 5 minutes, max 5 mg',s:'ph'},
+  {t:'ROSC: see post-ROSC management',s:'ph'},
+  {t:'ROSC in hospital: CXR; FBC, UEC, troponin, Ca/Mg/PO4, VBG, glucose',s:'ed'},
+  {t:'Family discussion; social worker or religious leader',s:'ed'}]},
+ {h:'Stopping',items:[
+  {t:'Consider wishes, history, likely cause, team consensus',s:'ph'},
+  {t:'Continue at least 10 minutes if futile (e.g. persistent asystole, traumatic arrest); 30 minutes in all other cases',s:'ph'}]}],
+prin:`<p class="note">Background from the ambulance guideline unless tagged.</p>
+<h2>High-performance CPR</h2><p>Start compressions as soon as there are no signs of life. With an advanced airway, don’t pause: ventilate 6–10 times a minute (15:1). Mechanical devices help when manual CPR is impractical or unsafe. ${T('ph')}</p>
+<h2>Defibrillation</h2><p>Rapid manual defibrillation of VF/VT is a priority. Anterolateral pads first, at least 8 cm from implanted devices; anterior-posterior or bi-axillary are alternatives. ${T('ph')}</p>
+<h2>Reversible causes</h2><p>Hypoxia, hypovolaemia, potassium and metabolic disorders, temperature; tension pneumothorax, tamponade, toxins, thrombosis. If reversible, consider prolonged resuscitation or transport. ${T('ph')}</p>
+<h2>Traumatic arrest</h2><p>Bleeding control, volume, airway and relieving obstruction come before standard cardiac arrest care. ${T('ph')}</p>
+<h2>Leadership</h2><p>Have one clear team leader and use the aide-memoire to plan concurrent tasks. ${T('ph')}</p>`,
+medNote:'Hospital doses are for ALS-accredited nurses only.',
+meds:[
+ ['Adrenaline','1 mg (10 mL of 1:10,000)','IV/IO','Non-shockable now; shockable after 2nd shock; then every 2nd loop',''],
+ ['Amiodarone','300 mg','IV/IO','After 3rd shock, once',''],
+ ['Glucose 5%','10 mL','IV/IO','Flush after amiodarone','ed'],
+ ['Sodium chloride 0.9%','250 mL aliquots up to 30 mL/kg','IV/IO','Hypovolaemic or obstructive cause','ph'],
+ ['Midazolam','1–2 mg, max 5 mg','IV/IO','CPR-induced consciousness, every 5 min','ph'],
+ ['Oxygen','high flow','Inhaled','Continuous','']],
+calc:{start:80,note:'Pre-hospital fluid limit for hypovolaemic or obstructive arrest. Drug doses are fixed.',fn:w=>[
+ {hot:1,label:'Saline limit 30 mL/kg',value:`${Math.round(w*30)} mL`,note:'In 250 mL aliquots (pre-hospital).'}]},
+diffs:[
+ ['Algorithm','SAAS CPR loop and aide-memoire','ANZCOR adult ALS flowchart'],
+ ['Who gives drugs','paramedics','ALS-accredited nurses only'],
+ ['Extra content','traumatic arrest, special circumstances, stopping rules','family support, ROSC tests']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

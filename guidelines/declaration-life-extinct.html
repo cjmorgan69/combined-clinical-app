@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Declaration of life extinct reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Declaration of life extinct',
+crumb:'Cardiac arrest › Life extinct',
+code:'ARR-003 · prototype v0.7',
+intro:'The ambulance guideline on its own: NSW ECAT has no nurse-initiated protocol for declaring life extinct.',
+sources:[
+ {s:'ph',name:'Declaration of Life Extinct, CPG-007-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/cardiac-arrest/page/declaration-of-life-extinct-p',meta:'SA Ambulance Service · v3.1, 29 Apr 2015'}],
+noMatch:'No matching NSW ECAT protocol. In hospital, follow local policy for verification of death.',
+guide:[
+ {h:'Confirm life extinct',alert:1,items:[
+  {t:'Non-initiation of CPR criteria met, or',s:'ph'},
+  {t:'Absence for 1 full minute of: heart sounds, pulse, respirations, and pupil reaction to light',s:'ph',pri:1}]},
+ {h:'Document on the PCR',items:[
+  {t:'Unreactive pupils and no respirations, heart sounds or pulse for 1 minute, or obvious death with circumstances',s:'ph'},
+  {t:'Time and date; full name, signature and qualification of the declaring paramedic',s:'ph'},
+  {t:'Any trauma caused during care; attach printed ECG and case summary to the hospital copy; sign the hospital copy in pen',s:'ph'},
+  {t:'Leave the hospital copy and notes in a non-transport envelope with the attending SAPOL officer',s:'ph'}]},
+ {h:'If resuscitation was stopped',items:[
+  {t:'Leave the SGA in place and tied',s:'ph'},
+  {t:'Leave IV/IO devices in; replace lines with a bung',s:'ph'},
+  {t:'Circle other puncture sites (IV/IO attempts, IM sites) in pen',s:'ph'},
+  {t:'If not appropriate to leave equipment (expected death, family wishes), record why',s:'ph'}]}],
+prin:`<h2>Who can declare</h2><p>Paramedics may declare life extinct after a set group of observations. The declaring clinician must personally complete and sign the documentation. ${T('ph')}</p>`,
+medNote:'No medicines in this guideline.',
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
