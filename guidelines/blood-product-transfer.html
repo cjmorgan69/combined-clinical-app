@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer with blood products running reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Transfer with blood products running',
+crumb:'Transport › Blood products',
+code:'TRN-007 · prototype v0.8',
+intro:'The ambulance guideline on its own: NSW ECAT has no transfusion protocol.',
+noMatch:'No matching NSW ECAT protocol. In hospital, follow local transfusion policy.',
+sources:[
+ {s:'ph',name:'Transfer of Patients with Blood or Blood Product Infusion in Progress, CPG-119-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/transport/page/transfer-of-patients-with-blood-or-blood-product-infusion-in-progress-p',meta:'SA Ambulance Service · v1.2, 15 May 2026'}],
+guide:[
+ {h:'Unconscious or anaesthetised',items:[
+  {t:'Consult EOC with SAAS medical practitioner or MRC on the safest approach',s:'ph'}]},
+ {h:'Before leaving (conscious adult)',items:[
+  {t:'Check identity, destination and product order',s:'ph'},
+  {t:'Product running over 15 minutes, no reaction, will finish within 4 hours of leaving storage',s:'ph',pri:1},
+  {t:'Review observations and the administration form; second IV for other drugs',s:'ph'},
+  {t:'Extra product: packed in a shipper by the sending facility with paperwork',s:'ph'}]},
+ {h:'En route',items:[
+  {t:'Temp, pulse, RR, BP at the start, at least every 30 minutes and at completion; watch for rash',s:'ph'},
+  {t:'On completion: note time and volume; close and disconnect; then flush with 10 mL saline; bag and hand over the empty pack and line',s:'ph'}]},
+ {h:'Suspected reaction',alert:1,items:[
+  {t:'Stop the infusion by closing the line; don’t discard or flush it',s:'ph',pri:1},
+  {t:'Treat symptoms (use the second IV); priority transport; consult SAAS medical practitioner',s:'ph'},
+  {t:'Report to receiving clinician; document; submit SLS',s:'ph'}]}],
+prin:`<h2>Products</h2><p>Red cells, platelets, FFP, cryoprecipitate, albumin and prothrombinex. Extra product must be labelled and kept in a cold chain. Reactions may include hypotension. ${T('ph')}</p>`,
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paediatric sepsis combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Sepsis (paediatric)',
+crumb:'Infection › Sepsis (paediatric)',
+code:'INF-003 · children · prototype v0.8',
+intro:'Merges the ambulance paediatric sepsis guideline with the hospital ED nurse paediatric sepsis protocol (4 weeks to 15 years), which runs the Paediatric Sepsis Pathway.',
+sources:[
+ {s:'ph',name:'Sepsis (Paediatric), CPG-173-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/infection/page/sepsis-paediatric-p',meta:'SA Ambulance Service · v1.0, 4 Jun 2025'},
+ {s:'ed',name:'Sepsis (suspected), P3.3',url:'https://aci.health.nsw.gov.au/ecat/paediatric/sepsis',meta:'NSW ACI Paediatric ECAT · Oct 2026, review due 2030 · 4 weeks to 15 years · under 28 days: Neonatal Sepsis Pathway'}],
+guide:[
+ {h:'Recognise',alert:1,items:[
+  {t:'PPE; universal care; Paediatric Assessment Triangle',s:'ph'},
+  {t:'Infection plus fever or low temperature, altered consciousness, tachycardia, toxic signs, non-blanching rash or hypotension, with purple or 2+ red zone observations',s:'ph'},
+  {t:'Escalate immediately (CERS); activate the Paediatric Sepsis Pathway; weigh the child',s:'ed',pri:1},
+  {t:'Under 28 days corrected: Neonatal Sepsis Pathway instead',s:'ed'}]},
+ {h:'Fluids',items:[
+  {t:'Poor perfusion: early clinical support and EOC consult; saline 10 mL/kg aliquots (max 250 mL) up to 20 mL/kg, aiming for low-normal SBP for age',s:'ph'},
+  {t:'Not responding at 20 mL/kg: consult; up to 30 mL/kg may be needed',s:'ph'},
+  {t:'Saline 20 mL/kg IV/IO bolus; repeat once if circulation doesn’t improve',s:'ed'},
+  {t:'High-flow oxygen; SpO2 94–98% once reliable',s:'ph'}]},
+ {h:'Antibiotics',items:[
+  {t:'Suspected meningococcal septicaemia: ceftriaxone 50 mg/kg (max 2 g) IV (preferred) or IM',s:'ph',pri:1},
+  {t:'Refractory shock and over 60 minutes to hospital: ceftriaxone only after SAAS medical practitioner consult',s:'ph'},
+  {t:'VBG with lactate, cultures and glucose first, but don’t delay antibiotics',s:'ed'},
+  {t:'Within 60 minutes if no doctor or NP: gentamicin 7 mg/kg plus ceftriaxone 50 mg/kg and vancomycin 15 mg/kg (penicillin allergy: ciprofloxacin instead of ceftriaxone)',s:'ed'}]},
+ {h:'Other care',items:[
+  {t:'BGL under 3.0: glucose 10% 2 mL/kg IV; no IV: glucagon 0.5 mg (under 25 kg) or 1 mg IM',s:'ed'},
+  {t:'Paracetamol 15 mg/kg and/or ibuprofen 10 mg/kg (3 months and over); ondansetron by weight if vomiting',s:'ed'},
+  {t:'CXR if chest source or unclear source',s:'ed'},
+  {t:'Priority transport; notify “suspected sepsis” or “septic shock”',s:'ph'}]}],
+prin:`<h2>Clinical judgement</h2><p>No paediatric screening tool exists; judgement is the best tool. ${T('ph')}</p>
+<h2>Risk factors</h2><p>Under 3 months, indwelling device, unimmunised, Aboriginal or Torres Strait Islander, immunocompromised, chronic or congenital disease, recent surgery or wound, malignancy. ${T('ph')}</p>`,
+medNote:'Weight is mandatory for hospital dosing.',
+meds:[
+ ['Ceftriaxone','50 mg/kg, max 2 g','IV (or IM, max 1 g per site)','Meningococcal; refractory shock on consult','ph'],
+ ['Ceftriaxone','50 mg/kg, max 2 g','IV/IM','Once','ed'],
+ ['Gentamicin or tobramycin','7 mg/kg, max 560 mg','IV','Once','ed'],
+ ['Vancomycin','15 mg/kg, max 900 mg','IV','Once','ed'],
+ ['Ciprofloxacin','10 mg/kg, max 400 mg','IV','Penicillin allergy','ed'],
+ ['Sodium chloride 0.9%','10 mL/kg (max 250 mL) up to 20 mL/kg','IV','Poor perfusion','ph'],
+ ['Sodium chloride 0.9%','20 mL/kg, repeat once','IV/IO','Poor circulation','ed'],
+ ['Glucose 10%','2 mL/kg','IV','BGL < 3.0','ed']],
+calc:{start:20,note:'Weight-based doses from both sources.',fn:w=>[
+ {hot:1,label:'Ceftriaxone 50 mg/kg (max 2 g)',value:`${Math.min(Math.round(w*50),2000)} mg`,note:'Both sources.'},
+ {hot:1,label:'Saline aliquot 10 mL/kg (max 250 mL)',value:`${Math.min(Math.round(w*10),250)} mL`,note:`Limit 20 mL/kg = ${Math.round(w*20)} mL (pre-hospital).`},
+ {label:'Saline bolus 20 mL/kg',value:`${Math.round(w*20)} mL`,note:'Hospital; repeat once.'},
+ {label:'Gentamicin 7 mg/kg (max 560 mg)',value:`${Math.min(Math.round(w*7),560)} mg`,note:'Hospital.'},
+ {label:'Vancomycin 15 mg/kg (max 900 mg)',value:`${Math.min(Math.round(w*15),900)} mg`,note:'Hospital.'}]},
+diffs:[
+ ['Fluids','10 mL/kg aliquots to 20 mL/kg','20 mL/kg bolus, repeat once'],
+ ['Antibiotics','ceftriaxone for meningococcal; else on consult','full pathway within 60 minutes'],
+ ['Age','under 16','4 weeks to 15 years']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

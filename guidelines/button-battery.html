@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button battery ingestion combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Button battery ingestion',
+crumb:'Toxicology › Button battery',
+code:'TOX-001 · prototype v0.8',
+intro:'Merges the ambulance button battery guideline with the hospital ED nurse foreign body protocol (4 weeks to 15 years), which also covers magnets, sharp objects and choking.',
+sources:[
+ {s:'ph',name:'Button Battery Ingestion, CPG-183-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/toxicology/page/button-battery-ingestion-p',meta:'SA Ambulance Service · version history not shown'},
+ {s:'ed',name:'Inhalation or ingestion of a foreign body, P1.3',url:'https://aci.health.nsw.gov.au/ecat/paediatric/inhalation-ingestion-foreign-body',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
+guide:[
+ {h:'Within 12 hours of ingestion',alert:1,items:[
+  {t:'1 year and over: honey 10 mL (2 teaspoons) every 10 minutes, max 60 mL',s:'ph',pri:1},
+  {t:'Under 1 year: jam 10 mL every 10 minutes, max 60 mL',s:'ph'},
+  {t:'Honey at regular intervals, over 12 months only',s:'ed'},
+  {t:'Nothing else by mouth',s:'ph'}]},
+ {h:'Identify and transport',items:[
+  {t:'Identify battery type; bring packaging',s:'ph'},
+  {t:'Rapid transport to a facility with x-ray; under 18 to WCH if under 60 minutes away',s:'ph'},
+  {t:'Treat pain or nausea en route',s:'ph'}]},
+ {h:'In ED',items:[
+  {t:'Button battery or magnet: urgent CXR, neck and abdominal x-ray',s:'ed',pri:1},
+  {t:'High risk: battery in oesophagus, object over 6 × 2.5 cm, 2+ magnets or magnet and metal, sharp object in oesophagus, toxic (e.g. lead)',s:'ed'},
+  {t:'Low-risk object and well: imaging usually not needed',s:'ed'}]},
+ {h:'Choking',items:[
+  {t:'Unconscious or complete obstruction: escalate; look and remove visible object; CPR starting with compressions; Magill forceps; switch to arrest protocol',s:'ed'},
+  {t:'Ineffective cough and distressed: 5 back blows, then 5 chest thrusts; repeat',s:'ed'},
+  {t:'Effective cough: encourage coughing; watch closely',s:'ed'},
+  {t:'Suspected inhaled object: CXR and neck x-ray (a normal film does not exclude it)',s:'ed'}]}],
+prin:`<h2>Why it matters</h2><p>Batteries 20 mm or larger often lodge in the oesophagus, especially under 6 years, but any size can lodge anywhere in the gut. Adults may also swallow them. ${T('ph')}</p>`,
+meds:[
+ ['Honey','10 mL every 10 min, max 60 mL','Oral','1 year and over, within 12 h',''],
+ ['Jam','10 mL every 10 min, max 60 mL','Oral','Under 1 year','ph'],
+ ['Oxygen','0.25–15 L/min','Inhaled','As needed','ed']],
+diffs:[
+ ['Under 1 year','jam','no honey; no alternative stated'],
+ ['Scope','button batteries','all foreign bodies, choking']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

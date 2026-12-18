@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obstetric emergencies combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Obstetric emergencies and complicated pregnancies',
+crumb:'Obstetrics › Emergencies',
+code:'OBS-003 · prototype v0.8',
+intro:'Mostly the ambulance guideline. ECAT’s vaginal bleeding protocol only covers pregnancy under 20 weeks, so it adds to the suspected miscarriage section.',
+noMatch:'No NSW ECAT protocol for birth emergencies or pregnancy over 20 weeks. A7.8 Vaginal bleeding (non-pregnant or under 20 weeks) is shown for suspected miscarriage.',
+sources:[
+ {s:'ph',name:'Obstetric Emergencies and Complicated Pregnancies, CPG-177-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/obstetrics/page/obstetric-emergencies-and-complicated-pregnancies-p',meta:'SA Ambulance Service · v1.0, 2 Dec 2024'},
+ {s:'ed',name:'Vaginal bleeding, A7.8',url:'https://aci.health.nsw.gov.au/ecat/adult/vaginal-bleeding',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over, under 20 weeks'}],
+guide:[
+ {h:'All',items:[
+  {t:'Minimise scene time; rapid transport; early notification',s:'ph'},
+  {t:'Early clinical support; EOC for SA Perinatal Advice Line; consider MedSTAR or MedSTAR Kids',s:'ph'},
+  {t:'Two large-bore IVs; pain relief; perineal checks; warmth; aide-memoire CTL-128',s:'ph'}]},
+ {h:'Shoulder dystocia',alert:1,items:[
+  {t:'Suspect if shoulders don’t deliver within 60 seconds or next contraction, turtle sign, or no restitution',s:'ph'},
+  {t:'Each step up to 30 s: McRoberts (pant, don’t push) → add suprapubic pressure → rocking suprapubic pressure → all-fours → back to McRoberts (CPPRO-047)',s:'ph',pri:1},
+  {t:'Expect newborn resuscitation',s:'ph'}]},
+ {h:'Breech',items:[
+  {t:'Not imminent: rapid transport semi-recumbent; pant, don’t push',s:'ph'},
+  {t:'Imminent: extricate and transport fast; if not possible, all-fours; consult EOC',s:'ph'},
+  {t:'Encourage maternal effort; never pull; stuck: medical advice; watch for PPH',s:'ph'}]},
+ {h:'Cord prolapse',items:[
+  {t:'Minimise handling of the cord; knee-chest on scene; transport in exaggerated Sims position',s:'ph'}]},
+ {h:'Preterm, multiples, en caul',items:[
+  {t:'Threatened preterm labour (20–37 weeks): not imminent: rapid transport with notification',s:'ph'},
+  {t:'Under 37 weeks: no fingers on fetal head; NeoHelp suit straight away; under 28 weeks don’t dry',s:'ph'},
+  {t:'Twins: extra resources. En caul: gently break the sac after birth',s:'ph'}]},
+ {h:'Suspected miscarriage (under 20 weeks)',items:[
+  {t:'Reassess; pad to monitor loss; fluids as per fluid guideline; bring blood-soaked items',s:'ph'},
+  {t:'Privacy and psychosocial support',s:'ed'},
+  {t:'Red flags: syncope, hypotension, unconfirmed pregnancy, trauma, referred shoulder pain',s:'ed'},
+  {t:'Analgesia ladder (no ibuprofen in pregnancy): paracetamol; oxycodone; fentanyl or morphine for severe pain',s:'ed'}]},
+ {h:'Pre-eclampsia, previa, abruption',items:[
+  {t:'Severe pre-eclampsia: BP 160/110+, or 140/90+ with headache, altered GCS, visual change, vomiting, severe abdominal pain or hyperreflexia',s:'ph'},
+  {t:'Quiet environment; prepare for seizures (seizure guideline); transport semi-recumbent or left lateral',s:'ph'},
+  {t:'Placenta previa or abruption/uterine rupture (trauma, bleeding, rigid tender uterus): monitor loss; fluids; consult on fluid strategy',s:'ph'}]},
+ {h:'Transport',items:[
+  {t:'Labouring with an emergency: WCH, LMH or FMC in metro; regional: nearest hospital',s:'ph'},
+  {t:'Semi-recumbent or left lateral; if parent and baby both needed resuscitation, transport separately',s:'ph'}]}],
+prin:`<h2>Priorities</h2><p>Recognise early, limit scene time, escalate support and transport rapidly to a birthing facility. Use the pregnancy RDR chart after 20 weeks. ${T('ph')}</p>`,
+medNote:'No emergency-specific medicines; pain relief as per pain management guideline.',
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

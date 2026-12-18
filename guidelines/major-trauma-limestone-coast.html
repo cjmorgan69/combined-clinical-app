@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Major trauma destination (Limestone Coast) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Major trauma destination (Limestone Coast)',
+crumb:'Transport › Major trauma (Limestone Coast)',
+code:'TRN-002 · prototype v0.8',
+intro:'The ambulance regional trauma destination guideline on its own: NSW ECAT has no destination protocols.',
+noMatch:'No matching NSW ECAT protocol. For trauma care in ED see A12.3 Traumatic injury.',
+sources:[
+ {s:'ph',name:'Major Trauma: Limestone Coast, CPG-151-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/transport/page/major-trauma-limestone-coast-p',meta:'SA Ambulance Service · v1.0, 23 Dec 2021'}],
+guide:[
+ {h:'Start',items:[
+  {t:'Treat as per relevant guidelines; consider early clinical support',s:'ph'},
+  {t:'Use the Major Trauma Triage Tool to identify major trauma and choose destination',s:'ph'}]},
+ {h:'Unstable',alert:1,items:[
+  {t:'Nearest hospital with early notification',s:'ph',pri:1},
+  {t:'Consider early MRC consult via EOC for MedSTAR retrieval',s:'ph'}]},
+ {h:'Stable, Level 1 or Level 2',items:[
+  {t:'Mount Gambier and District Health Service if it can be reached safely within the time frames',s:'ph'},
+  {t:'Significant physiological abnormality: clinical support (ICP, MedSTAR doctor, RERN, EOC or MRC) before bypass',s:'ph'},
+  {t:'Consider clinical support for any bypass',s:'ph'}]},
+ {h:'High-risk patients',items:[
+  {t:'Older people and low-energy mechanisms can hide severe injury; keep a high index of suspicion',s:'ph'}]}],
+prin:`<h2>Regional trauma services</h2><p>Major trauma services are RAH and FMC (adults) and WCH (children). All Limestone Coast hospitals are level 4, but Mount Gambier is the LHN referral hospital with a 24/7 Level 1 trauma team, so bypassing closer sites to reach it can shorten time to definitive care and avoid transfers. ${T('ph')}</p>`,
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metropolitan ED destination triage reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Metropolitan ED destination triage',
+crumb:'Transport › ED destination',
+code:'TRN-003 · prototype v0.8',
+intro:'The ambulance destination triage guideline on its own: NSW ECAT has no destination protocols.',
+noMatch:'No matching NSW ECAT protocol.',
+sources:[
+ {s:'ph',name:'Metropolitan Emergency Department Destination Triage, CPG-112-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/transport/page/metropolitan-emergency-department-destination-triage-p',meta:'SA Ambulance Service · v2.4, 28 Mar 2023'}],
+guide:[
+ {h:'Noarlunga is closest: go to FMC if',items:[
+  {t:'Needs oxygen (SpO2 under 94% on air); under 16; or over 16 under SAAS care and control (Mental Health Act) and restrained or sedated',s:'ph'},
+  {t:'Significant physiological abnormality: request clinical support for bypass',s:'ph'}]},
+ {h:'Specific patient groups',items:[
+  {t:'Transplant recipient (not life-threatening): their transplant hospital; else RAH, FMC or WCH',s:'ph'},
+  {t:'Surgery in the last 2 weeks: spine hospital of that LHN',s:'ph'},
+  {t:'Dialysis-related: spine hospital',s:'ph'}]},
+ {h:'Likely admission: spine hospital or TQEH',items:[
+  {t:'Orthopaedic: open fracture, deformed lower-limb injury, hot single joint with fever over 38 °C (children: WCH or FMC rules apply)',s:'ph'},
+  {t:'Cardiology: pacemaker failing to capture; ICD shocks (clinical support for bypass); cardiogenic shock screen (ICP, weekday daytime)',s:'ph'},
+  {t:'Surgical: obvious GI bleeding; doctor-referred surgical review',s:'ph'},
+  {t:'ICU or endocrine: chronic respiratory illness with past ICU stay, insulin pump, panhypopituitarism on desmopressin',s:'ph'},
+  {t:'Severe pneumonia (CORB: 2 of confusion, SpO2 90% or less, RR 30+, SBP under 90, plus fever): clinical support for bypass',s:'ph'}]},
+ {h:'Other destinations',items:[
+  {t:'Vascular (ischaemic limb, diabetic foot infection): RAH or FMC',s:'ph'},
+  {t:'Obstetric (PV bleeding 20+ weeks, up to 2 weeks postpartum, advanced labour, PPH): spine hospital',s:'ph'}]}],
+prin:`<h2>Avoid secondary transfers</h2><p>Patients likely to need a specialist unit should go straight to a hospital that has it. Spine hospitals are LMH (north), RAH and WCH (central) and FMC (south); spokes are Modbury, TQEH and Noarlunga. ${T('ph')}</p>`,
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

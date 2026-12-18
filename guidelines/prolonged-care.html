@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prolonged care reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Prolonged care',
+crumb:'Transport › Prolonged care',
+code:'TRN-004 · prototype v0.8',
+intro:'The ambulance guideline for long transports, long scene times and ramping delays, on its own: NSW ECAT has no equivalent.',
+noMatch:'No matching NSW ECAT protocol. ECAT protocols ask for repeated observations and escalation per the local CERS protocol.',
+sources:[
+ {s:'ph',name:'Prolonged Care, CPG-181-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/transport/page/prolonged-care-p',meta:'SA Ambulance Service · v1.0, 15 Jan 2026'}],
+guide:[
+ {h:'Escalation',alert:1,items:[
+  {t:'Concerns: escalate to SAAS HALO or ED triage nurse (RDR charts, CTL-127)',s:'ph'},
+  {t:'Unresolved: nursing duty level 3 / ED shift coordinator or ED consultant; then SAAS CS-DNO',s:'ph'},
+  {t:'Urgent concern while waiting: present to triage with the patient immediately',s:'ph',pri:1}]},
+ {h:'First hour',items:[
+  {t:'Observations at least every 15 minutes (RR, SpO2, HR, BP, temp, GCS/sedation); more often in coloured zones',s:'ph'},
+  {t:'Recalculate NEWS2 if infection; Paediatric Assessment Triangle for children',s:'ph'},
+  {t:'Shift to longer-acting analgesia; observations before and after opioids',s:'ph'}]},
+ {h:'After 1 hour',items:[
+  {t:'Stable with no treatment needed: observations every 30 minutes',s:'ph'},
+  {t:'Full examination; pressure injury screen; don’t leave supine; help reposition',s:'ph'},
+  {t:'Minimise collars (towel rolls as appropriate)',s:'ph'},
+  {t:'Fluids (sip til send, up to 200 mL/h before surgery); food with care, especially diabetes; own medicines',s:'ph'},
+  {t:'Deep breathing and coughing; leg movement for VTE prevention; watch for withdrawal',s:'ph'}]},
+ {h:'After 2 hours',items:[
+  {t:'Observation interval may stretch by 15 minutes if stable',s:'ph'},
+  {t:'Wound care; nutrition; regular BGL; toileting help',s:'ph'},
+  {t:'Condition resolves: treat and refer; consent changes: refusal guideline',s:'ph'}]}],
+prin:`<h2>Hidden risks</h2><p>Prolonged care risks missed deterioration, poor pain control, dehydration, wound problems and pressure injuries. Tailor monitoring to age, presentation and expected course. ${T('ph')}</p>`,
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

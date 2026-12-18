@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refusal against advice reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Refusal against advice',
+crumb:'Transport › Refusal',
+code:'TRN-005 · prototype v0.8',
+intro:'The ambulance refusal guideline on its own: NSW ECAT has no equivalent.',
+noMatch:'No matching NSW ECAT protocol. In hospital, follow local consent and discharge against advice policy.',
+sources:[
+ {s:'ph',name:'Refusal Against Advice, CPG-160-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/transport/page/refusal-against-advice-p',meta:'SA Ambulance Service · v1.0, 4 Jun 2025'}],
+guide:[
+ {h:'Assess',items:[
+  {t:'Use the VIRCA tool to check the validity of consent or refusal',s:'ph',pri:1},
+  {t:'Consider clinical course, working and differential diagnoses, history, environmental risks and the gravity of risk',s:'ph'}]},
+ {h:'Valid refusal',items:[
+  {t:'Address concerns; if still refused, respect the wishes of the patient, SDM or person responsible',s:'ph'},
+  {t:'Advise; arrange other services for safety; complete an Acknowledgement of Medical Advice form',s:'ph'},
+  {t:'Document VIRCA and consults; leave copies with the patient',s:'ph'}]},
+ {h:'Invalid refusal',alert:1,items:[
+  {t:'Consult EOC for clinical support from a clinician off scene',s:'ph'},
+  {t:'Document assessment, VIRCA, attempts to contact an SDM, consults, care and any restraint',s:'ph'}]},
+ {h:'Validity uncertain',items:[
+  {t:'Urgent risk to life or health, capacity uncertain and no ACD/SDM reachable: provide care to stabilise; reassess capacity',s:'ph'},
+  {t:'Consult EOC; document fully',s:'ph'}]}],
+prin:`<h2>Capacity and age</h2><p>People 16 and over with capacity may refuse care. Under 16 a parent or guardian decides, except rare mature minors. The more serious the risk, the higher the capacity needed (gravity of risk). ${T('ph')}</p>`,
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

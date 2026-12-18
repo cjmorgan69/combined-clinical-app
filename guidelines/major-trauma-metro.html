@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Major trauma destination (metropolitan) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Major trauma destination (metropolitan)',
+crumb:'Transport › Major trauma (metro)',
+code:'TRN-001 · prototype v0.8',
+intro:'The ambulance trauma destination guideline on its own: NSW ECAT has no destination protocols.',
+noMatch:'No matching NSW ECAT protocol (ECAT covers care after arrival in ED). For trauma care see A12.3 Traumatic injury.',
+sources:[
+ {s:'ph',name:'Major Trauma: Metropolitan and Metropolitan Fringe, CPG-139-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/transport/page/major-trauma-metropolitan-and-metropolitan-fringe-p',meta:'SA Ambulance Service · v1.1, 31 Jul 2020'}],
+guide:[
+ {h:'Start',items:[
+  {t:'Treat as per relevant guidelines; consider early clinical support',s:'ph'},
+  {t:'Use the Major Trauma Triage Tool; no criteria met: destination as per DTT',s:'ph'}]},
+ {h:'Unstable',alert:1,items:[
+  {t:'Worsening or fluctuating despite treatment: closest trauma service or nearest ED, with early notification',s:'ph',pri:1},
+  {t:'Significant physiological abnormality (1 purple or 3 red): clinical support (ICP, MedSTAR, EOC or MRC) before bypass',s:'ph'}]},
+ {h:'Level 1 trauma',items:[
+  {t:'Highest-level trauma service within 45 minutes: adults RAH or FMC; under 16 WCH',s:'ph'},
+  {t:'Over 45 minutes: consult MRC via EOC, or nearest appropriate hospital',s:'ph'},
+  {t:'Early SAGRN notification: “Level 1 Trauma”',s:'ph'}]},
+ {h:'Level 2 trauma',items:[
+  {t:'Within 45 minutes: adults RAH, FMC or LMH; under 16 WCH (preferred), FMC or LMH',s:'ph'},
+  {t:'Early notification: “Level 2 Trauma”',s:'ph'}]},
+ {h:'Possible major trauma, no criteria met',items:[
+  {t:'RAH, FMC or LMH (under 45 minutes) if high risk or significant concern',s:'ph'},
+  {t:'High risk: 65 or over, pregnant, anticoagulants or bleeding disorder, morbid obesity, significant comorbidity',s:'ph'},
+  {t:'Document triage tool use and bypass decisions on the PCR',s:'ph'}]}],
+prin:`<h2>Right care, right time</h2><p>Major trauma means multiple injuries or a single life-threatening injury needing a designated trauma service. Pre-hospital care starts the SA Trauma System pathway: identify, treat, escalate and choose the destination. ${T('ph')}</p>`,
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

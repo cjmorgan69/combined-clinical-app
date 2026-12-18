@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfers exceeding paramedic scope reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Transfers exceeding paramedic scope',
+crumb:'Transport › Exceeding scope',
+code:'TRN-006 · prototype v0.8',
+intro:'The ambulance guideline on its own: NSW ECAT has no equivalent.',
+noMatch:'No matching NSW ECAT protocol.',
+sources:[
+ {s:'ph',name:'Transfer of Patients Exceeding Paramedic ATP, CPG-025-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/transport/page/transfer-of-patients-exceeding-ambulance-officer-authority-to-practice-p',meta:'SA Ambulance Service · v3.1, 29 Apr 2015'}],
+guide:[
+ {h:'Inter-facility transfer beyond scope',alert:1,items:[
+  {t:'Tell the hospital clinicians your concerns',s:'ph'},
+  {t:'Consult EOC clinician: transfer with advice en route, authorised management, clinical support or medical retrieval',s:'ph',pri:1}]},
+ {h:'Continuing care started by another clinician',items:[
+  {t:'Stable patient: on-scene clinician and EOC clinician agree the plan; EOC authorises it',s:'ph'}]}],
+prin:`<h2>Why</h2><p>Sometimes paramedics are asked to move unstable patients or give care outside their authority to practise. EOC clinicians and SAAS doctors help keep patients and crews safe. ${T('ph')}</p>`,
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

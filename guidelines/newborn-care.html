@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newborn care and resuscitation combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Newborn care and resuscitation',
+crumb:'Obstetrics › Newborn',
+code:'OBS-001 · newborns · prototype v0.8',
+intro:'Mostly the ambulance newborn guideline (routine care, warmth, stepwise resuscitation). ECAT has no newborn resuscitation protocol; its unwell neonate protocol adds red flags for babies under 28 days who present later.',
+noMatch:'ECAT has no newborn resuscitation protocol; its arrest protocols exclude newborns. P13.1 Recognition of an unwell neonate (under 28 days) is shown for red flags.',
+sources:[
+ {s:'ph',name:'Newborn Care and Resuscitation, CPG-017-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/obstetrics/page/newborn-care-and-resuscitation-p',meta:'SA Ambulance Service · v7.0, 22 Jan 2025'},
+ {s:'ed',name:'Recognition of an unwell neonate, P13.1',url:'https://aci.health.nsw.gov.au/ecat/paediatric/recognition-unwell-neonate',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · under 28 days'}],
+guide:[
+ {h:'Breathing well or crying',items:[
+  {t:'Note time of birth; dry and keep warm (under 28 weeks: don’t dry, straight into NeoHelp suit)',s:'ph'},
+  {t:'APGAR at 1 and 5 minutes',s:'ph'},
+  {t:'Delay cord clamping over 1 minute; clamp at 10, 15 and 20 cm; cut leaving 2 clamps on baby',s:'ph'},
+  {t:'Warmth: skin-to-skin, beanie, warm blankets; NeoHelp suit if under 37 weeks or 2.5 kg; TransWarmer recommended (priority if 36.4 °C or less, remove over 37.5 °C)',s:'ph'},
+  {t:'Axillary temperature every 15 minutes; heel BGL if indicated (2.5 or less: hypoglycaemia guideline)',s:'ph'}]},
+ {h:'Not breathing well',alert:1,items:[
+  {t:'Stimulate and open airway for up to 30 seconds; apnoeic, white and floppy after 10 seconds: start ventilating',s:'ph'},
+  {t:'Ventilate 30 seconds: on back, head neutral, 40–60/min, room air (under 30 weeks consider 1 L/min oxygen)',s:'ph',pri:1},
+  {t:'Poor chest rise: MRSOPA (mask, reposition, suction, open mouth, pressure, airway: i-gel for 2–5 kg)',s:'ph'}]},
+ {h:'Check heart rate',items:[
+  {t:'Feel cord base or listen; ECG if 28 weeks or more',s:'ph'},
+  {t:'HR over 100 with cyanosis: oxygen near the face; pre-ductal SpO2 (right hand)',s:'ph'},
+  {t:'HR 60–100: IPPV 40–60/min with 100% oxygen',s:'ph'},
+  {t:'HR under 60: CPR 3:1, two thumbs, lower third of sternum, 100% oxygen',s:'ph'},
+  {t:'SpO2 often doesn’t reach 90% until 5 minutes after birth',s:'ph'}]},
+ {h:'Transport',items:[
+  {t:'Consult early (MedSTAR Kids, SAAS medical practitioner) via EOC',s:'ph'},
+  {t:'Unstable: nearest ED; stable: maternity facility (LMH, WCH, FMC); ambulance at 25 °C',s:'ph'}]},
+ {h:'Unwell neonate in ED (under 28 days)',items:[
+  {t:'Escalate all unwell neonates as soon as possible (CERS)',s:'ed',pri:1},
+  {t:'Red flags: seizure, floppy, lethargy or weak high-pitched cry, bulging fontanelle, apnoea, grunting, bradycardia or hypotension, mottled or cyanosed, bilious vomiting, fever 38 °C+ or under 36.5 °C, non-blanching rash',s:'ed'},
+  {t:'History: feeding, wet nappies, birth complications, maternal GBS, HSV exposure, weight',s:'ed'}]}],
+prin:`<h2>Newborn period</h2><p>Up to 2 hours after a term birth. A newborn should breathe effectively within 30 seconds; otherwise intervene. These cases are rare, so seek help early. ${T('ph')}</p>
+<h2>Warmth is a priority</h2><p>Choose passive warming, skin-to-skin, NeoHelp suit or TransWarmer by gestation, size and the parent’s condition. ${T('ph')}</p>
+<h2>Non-specific signs</h2><p>Serious illness in neonates can look subtle. ${T('ed')}</p>`,
+medNote:'Oxygen is the only medicine here.',
+meds:[['Oxygen','room air first; 100% (10 L/min) if HR under 100','BVM / near face','Per heart rate','ph']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

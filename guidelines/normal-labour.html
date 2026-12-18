@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normal labour and delivery reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Normal labour and delivery',
+crumb:'Obstetrics › Labour',
+code:'OBS-002 · prototype v0.8',
+intro:'The ambulance guideline on its own: NSW ECAT has no labour or birth protocol.',
+noMatch:'No matching NSW ECAT protocol. In hospital, follow local maternity policy.',
+sources:[
+ {s:'ph',name:'Normal Labour and Delivery, CPG-174-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/obstetrics/page/normal-labour-and-delivery-p',meta:'SA Ambulance Service · v1.0, 22 Jan 2025'}],
+guide:[
+ {h:'Throughout',items:[
+  {t:'Early clinical support; obstetric aide-memoire CTL-128; IV access',s:'ph'},
+  {t:'Pain relief as per pain guideline but no opioids or ketamine',s:'ph',pri:1},
+  {t:'Visual perineal checks; keep patient and room warm',s:'ph'}]},
+ {h:'First stage',items:[
+  {t:'No need to intervene if parent and baby are well; let the parent choose a position',s:'ph'}]},
+ {h:'Second stage',alert:1,items:[
+  {t:'Birth not imminent: prioritise transport. Imminent: stay on scene',s:'ph'},
+  {t:'Warm combine on the perineum at crowning; replace to keep warm',s:'ph'},
+  {t:'Not a head presenting: suspect breech, go to all-fours. Cord visible: knee-chest position. See obstetric emergencies',s:'ph'},
+  {t:'Encourage panting at crowning; gentle two-finger pressure on the head; guard the perineum',s:'ph'},
+  {t:'Note time of head; wait for restitution (no need to check for nuchal cord)',s:'ph'},
+  {t:'Shoulders should deliver with the next contraction or within 60 seconds; otherwise shoulder dystocia',s:'ph'},
+  {t:'Support the body; never pull. Note time of birth; newborn care guideline',s:'ph'}]},
+ {h:'Third stage',items:[
+  {t:'Skin-to-skin; warmth; check for tears and bleeding; repeat observations',s:'ph'},
+  {t:'Carbetocin 100 microg IM; note the time',s:'ph'},
+  {t:'Delay cord clamping over 1 minute; clamp at 10, 15, 20 cm; cut between the two furthest from baby',s:'ph'},
+  {t:'Let the placenta come by effort and gravity (usually within 60 minutes); encourage voiding; bag and transport it',s:'ph'},
+  {t:'Abnormal observations without visible bleeding: suspect concealed PPH',s:'ph'}]},
+ {h:'Transport',items:[
+  {t:'Booked birthing hospital where possible; otherwise WCH, FMC or LMH in metro; unstable: nearest ED',s:'ph'},
+  {t:'Hand over carbetocin time and dose; bring blood-stained items',s:'ph'}]}],
+prin:`<h2>Hands-off approach</h2><p>Give the least intervention compatible with safety and let the parent follow their own urge to push. Use the pregnancy RDR chart after 20 weeks. ${T('ph')}</p>
+<h2>Modified active third stage</h2><p>One active step (carbetocin) with physiological delivery of the placenta. ${T('ph')}</p>`,
+meds:[['Carbetocin','100 microg','IM','Third stage, once','ph']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

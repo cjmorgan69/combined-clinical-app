@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treat and refer reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Treat and refer',
+crumb:'Transport › Treat and refer',
+code:'TRN-008 · prototype v0.8',
+intro:'The ambulance guideline on its own: NSW ECAT has no equivalent.',
+noMatch:'No matching NSW ECAT protocol. In hospital, follow local discharge policy.',
+sources:[
+ {s:'ph',name:'Treat and Refer, CPG-154-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/transport/page/treat-and-refer-p',meta:'SA Ambulance Service · v1.0, 17 May 2023'}],
+guide:[
+ {h:'Decide',items:[
+  {t:'Repeat observations with time between to see trends',s:'ph'},
+  {t:'Working and differential diagnoses, predicted course and risk profile',s:'ph'},
+  {t:'Recall exclusion and higher-risk criteria',s:'ph',pri:1}]},
+ {h:'Treat and discharge',items:[
+  {t:'Any abnormality or risk vs baseline: consider discussing with an external clinician',s:'ph'},
+  {t:'Explain likely cause, what may happen, ongoing care, risks and clear escalation points',s:'ph'},
+  {t:'Plan made with the patient, SDM or person responsible; document; leave a copy',s:'ph'}]},
+ {h:'Treat and refer',items:[
+  {t:'Direct: speak to the accepting health professional (ISBAR), confirm acceptance, appointment and transport',s:'ph'},
+  {t:'Indirect (can’t reach them): consider discussing with team leader or EOC; patient arranges follow-up',s:'ph'},
+  {t:'Document rationale and details; leave a copy for the appointment',s:'ph'}]}],
+prin:`<h2>Not everyone needs ED</h2><p>Some patients can be managed by the ambulance clinician alone, or referred to their GP or another pathway that suits their clinical, geographic and social needs. ${T('ph')}</p>`,
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adult sepsis combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Sepsis (adult)',
+crumb:'Infection › Sepsis (adult)',
+code:'INF-002 · adults · prototype v0.8',
+intro:'Merges the ambulance adult sepsis guideline (NEWS2 screening, oxygen, saline, ceftriaxone for meningococcal disease or long transport) with the hospital ED nurse sepsis protocol, which runs the Adult Sepsis Pathway: cultures, saline and antibiotics within 60 minutes.',
+sources:[
+ {s:'ph',name:'Sepsis (Adult), CPG-143-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/infection/page/sepsis-adult-p',meta:'SA Ambulance Service · v2.0, 4 Jun 2025'},
+ {s:'ed',name:'Sepsis (suspected), A3.4',url:'https://aci.health.nsw.gov.au/ecat/adult/sepsis',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over · not for pregnancy or under 6 weeks postpartum (Maternal Sepsis Pathway)'}],
+guide:[
+ {h:'Recognise',alert:1,items:[
+  {t:'PPE; universal care',s:'ph'},
+  {t:'Screen with NEWS2 and the adult sepsis screening tool (CTL-062)',s:'ph'},
+  {t:'Escalate immediately (CERS) and activate the Adult Sepsis Pathway',s:'ed',pri:1},
+  {t:'Older people often have no fever: suspect infection with new confusion, falls, poor intake or urinary change',s:'ed'},
+  {t:'Pregnant or under 6 weeks postpartum: use the Maternal Sepsis Pathway instead',s:'ed'}]},
+ {h:'Oxygen and fluids',items:[
+  {t:'High-flow oxygen; titrate to SpO2 94–98% once reliable',s:'ph'},
+  {t:'MAP 65 or less, or SBP 100 or less: early clinical support; saline 250 mL aliquots up to 20 mL/kg aiming for MAP over 65 or SBP over 100; stop if overloaded',s:'ph'},
+  {t:'Not responding at 20 mL/kg: consult EOC clinician; up to 30 mL/kg may be needed',s:'ph'},
+  {t:'Saline 500 mL IV/IO bolus, aim SBP 100 or more; repeat once if still hypotensive',s:'ed'},
+  {t:'Treatment must not delay extrication or transport',s:'ph'}]},
+ {h:'Antibiotics',items:[
+  {t:'Suspected meningococcal septicaemia: ceftriaxone 2 g IV (preferred) or IM',s:'ph',pri:1},
+  {t:'Fluid-refractory septic shock and more than 60 minutes to hospital: ceftriaxone 2 g IV',s:'ph'},
+  {t:'Cephalosporin allergy: consult SAAS medical practitioner first',s:'ph'},
+  {t:'Cultures (2 sets, 2 sites) and bloods first, but don’t delay antibiotics',s:'ed'},
+  {t:'Give within 60 minutes if no doctor or NP available: gentamicin or tobramycin 7 mg/kg plus flucloxacillin, vancomycin and ceftriaxone (allergy alternatives in medicines)',s:'ed'}]},
+ {h:'Tests and other care',items:[
+  {t:'FBC, UEC, LFT, glucose, VBG with lactate, CRP; urinalysis; source swabs or cultures',s:'ed'},
+  {t:'Low BGL: treat as per hospital hypoglycaemia steps',s:'ed'},
+  {t:'Paracetamol 1000 mg and/or ibuprofen 400 mg for mild–moderate pain; antiemetic if needed',s:'ed'},
+  {t:'Priority transport; notify “suspected sepsis” or “suspected septic shock”',s:'ph'}]}],
+prin:`<p class="note">Background from the ambulance guideline unless tagged.</p>
+<h2>Definitions</h2><p>Sepsis is life-threatening organ dysfunction from a dysregulated response to infection, usually from lung, abdomen or urinary tract. Septic shock needs vasopressors to keep MAP 65 or more and has lactate over 2 mmol/L; pre-hospital it shows as sepsis with profound hypotension. ${T('ph')}</p>
+<h2>Key principles</h2><p>Early identification, optimal oxygen, targeted fluids and early notification. Too much fluid can also harm: go beyond 30 mL/kg only on medical advice. ${T('ph')}</p>
+<h2>IV preferred</h2><p>IM antibiotics may not be absorbed in shock. ${T('ed')}</p>`,
+medNote:'Hospital antibiotics follow the Adult Sepsis Pathway; check allergy status and the ECAT dosing calculator.',
+meds:[
+ ['Ceftriaxone','2 g (1 g vial + 9.5 mL saline = 100 mg/mL, over 4 min)','IV (or IM 1 g per site)','Meningococcal; refractory shock > 60 min','ph'],
+ ['Ceftriaxone','2 g','IV','Once, with fluclox/cefazolin + vancomycin','ed'],
+ ['Gentamicin or tobramycin','7 mg/kg (lean weight over 18 y, max 680 mg; 16–18 y actual weight, max 560 mg)','IV/IM','Once','ed'],
+ ['Flucloxacillin','2 g (cefazolin 2 g if non-severe penicillin allergy)','IV','Once','ed'],
+ ['Vancomycin','25 mg/kg, max 3 g','IV','Once','ed'],
+ ['Ciprofloxacin','400 mg','IV','Severe penicillin allergy, with vancomycin','ed'],
+ ['Sodium chloride 0.9%','250 mL aliquots up to 20 mL/kg (30 on consult)','IV','MAP ≤ 65 or SBP ≤ 100','ph'],
+ ['Sodium chloride 0.9%','500 mL, repeat once','IV/IO','Hypotension','ed'],
+ ['Oxygen','SpO2 94–98%','Inhaled','Titrate','']],
+calc:{start:70,note:'Uses the weight entered. The hospital gentamicin dose over 18 years uses lean body weight: use the ECAT calculator.',fn:w=>[
+ {hot:1,label:'Saline limit 20 mL/kg',value:`${Math.round(w*20)} mL`,note:`30 mL/kg on consult = ${Math.round(w*30)} mL (pre-hospital).`},
+ {label:'Vancomycin 25 mg/kg (max 3 g)',value:`${Math.min(Math.ceil(w*25/125)*125,3000)} mg`,note:'Rounded up to 125 mg (hospital).'},
+ {label:'Gentamicin 7 mg/kg, 16–18 years (max 560 mg)',value:`${Math.min(Math.floor(w*7/20)*20,560)} mg`,note:'Actual weight, rounded down to 20 mg.'}]},
+diffs:[
+ ['Antibiotics','ceftriaxone only, for meningococcal or long transport','full pathway within 60 minutes'],
+ ['Fluids','250 mL aliquots to 20 mL/kg','500 mL bolus, repeat once'],
+ ['Screening','NEWS2','Adult Sepsis Pathway']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COVID-19 reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'COVID-19',
+crumb:'Infection › COVID-19',
+code:'INF-001 · prototype v0.8',
+intro:'The ambulance COVID-19 guideline on its own: NSW ECAT has no COVID-19 protocol.',
+noMatch:'No matching NSW ECAT protocol. In hospital, see A2.1 Shortness of breath and A3.4 Sepsis, and local infection control policy.',
+sources:[
+ {s:'ph',name:'COVID-19 Guideline, CPG-149',url:'https://clinical.saambulance.sa.gov.au/tabs/home/infection/page/covid-19-guideline',meta:'SA Ambulance Service · v1.2, 7 Dec 2023'}],
+guide:[
+ {h:'On scene',items:[
+  {t:'Screen with CTL-039; PPE as per matrix (don CTL-036, doff CTL-037)',s:'ph'},
+  {t:'Universal care, focusing on oxygenation and posture',s:'ph'},
+  {t:'Classify severity (CTL-040); rapid antigen test when indicated',s:'ph'}]},
+ {h:'Mild or moderate',items:[
+  {t:'Transport if there is another clinical need (e.g. ACS)',s:'ph'},
+  {t:'Exertional desaturation test where appropriate; reclassify after 5 minutes',s:'ph'}]},
+ {h:'Severe',alert:1,items:[
+  {t:'Oxygen to SpO2 92–96% (COPD 88–92%) at the lowest flow',s:'ph',pri:1},
+  {t:'Posture: upright forward sitting, or lateral',s:'ph'},
+  {t:'SpO2 still under 92%: request clinical support (ICP may start CPAP)',s:'ph'},
+  {t:'Dehydration: fluid resuscitation guideline; qSOFA positive: sepsis guideline',s:'ph'},
+  {t:'With the patient over 60 minutes: consult SAAS medical officer (may advise hydrocortisone)',s:'ph'}]},
+ {h:'Transport and cleaning',items:[
+  {t:'Destination as per DTT CPG-112-P',s:'ph'},
+  {t:'Cabin on non-recirculated air; rear exhaust fan on',s:'ph'},
+  {t:'Notify early (ISBAR): severity, RAT/PCR status, vaccination status, aerosol risks',s:'ph'},
+  {t:'Clean as per CTL-033',s:'ph'}]}],
+prin:`<h2>Transmission</h2><p>Spread by droplets, aerosols, direct contact and contaminated surfaces. PPE as per SAAS PRO-313. ${T('ph')}</p>
+<h2>Aerosol-generating procedures</h2><p>Include intubation, CPAP, BVM or i-gel ventilation, suctioning, laryngoscopy and nebulisers. Use full PPE, warn people on scene and move to a ventilated space where possible. ${T('ph')}</p>`,
+medNote:'Oxygen is the only medicine in this guideline.',
+meds:[['Oxygen','SpO2 92–96% (COPD 88–92%)','Inhaled','Severe disease','ph']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

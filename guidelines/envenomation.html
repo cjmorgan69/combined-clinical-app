@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envenomation combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Envenomation',
+crumb:'Toxicology › Envenomation',
+code:'TOX-002 · prototype v0.8',
+intro:'Merges the ambulance envenomation guideline with the hospital ED nurse snake or spider bite and insect bite or marine sting protocols, adult and paediatric.',
+sources:[
+ {s:'ph',name:'Envenomation, CPG-008-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/toxicology/page/envenomation-p',meta:'SA Ambulance Service · v4.0, 28 Mar 2023'},
+ {s:'ed',name:'Snake or spider bite, A6.2 / P6.3',url:'https://aci.health.nsw.gov.au/ecat/adult/snake-or-spider-bite',meta:'NSW ACI ECAT · A6.2 Oct 2026, review due 2030; P6.3 Dec 2023, review due Jan 2026'},
+ {s:'ed',name:'Insect bites or marine stings, A6.1 / P6.1',url:'https://aci.health.nsw.gov.au/ecat/adult/insect-bites-marine-stings',meta:'NSW ACI ECAT · Oct 2026, review due 2030'}],
+guide:[
+ {h:'Snake, funnel-web (big black spider), blue-ringed octopus',alert:1,items:[
+  {t:'Escalate immediately for all snake and suspected funnel-web bites',s:'ed'},
+  {t:'Keep still; don’t wash the bite; don’t apply a tourniquet (if one is on, consult)',s:'ph'},
+  {t:'Limb: pressure bandage and immobilisation (broad 15 cm elastic bandage, bite then distal to proximal, whole limb); leave or reinforce an existing one',pri:1},
+  {t:'Head or torso: simple dressing; vacuum mattress; head up 20–30°',s:'ph'},
+  {t:'Hourly neurovascular checks of the bandaged limb',s:'ed'},
+  {t:'Blue-ringed octopus (and cone snail): focus on airway and ventilation; pressure bandage'},
+  {t:'Big black spider bitten 4+ hours ago with no symptoms: hospital unlikely to help',s:'ph'}]},
+ {h:'Redback',items:[
+  {t:'No pressure bandage (worsens pain); ice, or cold or heat packs'},
+  {t:'Pain relief is the main treatment'}]},
+ {h:'Bee, wasp, ant and other stings',items:[
+  {t:'Scrape out the stinger sideways; don’t squeeze the venom sac; ice',s:'ph'},
+  {t:'Anaphylaxis: switch to anaphylaxis guideline'},
+  {t:'Stonefish: hot water 45 °C up to 20 minutes',s:'ed'},
+  {t:'Box jellyfish: rinse with vinegar; remove tentacles',s:'ed'},
+  {t:'Ticks: ether spray (e.g. 3 sprays) or permethrin cream to kill before removal',s:'ed'},
+  {t:'Exotic snakes and other marine stings: consult (Toxinology Service SA)',s:'ph'}]},
+ {h:'In ED',items:[
+  {t:'Envenomation and treatment decided with a doctor and Poisons Information Centre 13 11 26',s:'ed'},
+  {t:'Look for bleeding from bite, cannula or occult sites (coagulopathy)',s:'ed'},
+  {t:'Systemic or funnel-web envenomation: prepare antivenom and anaphylaxis equipment',s:'ed'},
+  {t:'Shock: saline 250 mL every 10 min up to 1000 mL; tetanus vaccine if due',s:'ed'}]}],
+prin:`<h2>Snakebite</h2><p>The most common serious envenoming in SA. The main early risk is sudden cardiovascular collapse; venom can also cause paralysis, muscle breakdown, kidney injury and bleeding. ${T('ph')}</p>
+<h2>Identification</h2><p>Only experts should identify snakes; non-expert identification is usually wrong. ${T('ed')}</p>`,
+medNote:'Hospital analgesia follows the standard ECAT ladder (see pain management).',
+meds:[
+ ['Sodium chloride 0.9%','250 mL every 10 min, max 1000 mL','IV/IO','Shock','ed'],
+ ['Diphtheria/tetanus/pertussis vaccine','0.5 mL','IM','If due','ed'],
+ ['Loratadine','10 mg','Oral','Itch, insect bites (adult)','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pain management combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Pain management',
+crumb:'Pain management',
+code:'PAI-001 · prototype v0.8',
+intro:'Merges the ambulance pain guideline with the standard analgesia ladder that appears inside each ED nurse protocol. ECAT has no stand-alone pain protocol; the hospital doses here are those repeated across its protocols (e.g. A6.2, A7.8, P3.3).',
+noMatch:'No stand-alone NSW ECAT pain protocol. Analgesia sits inside each protocol by pain score; the hospital doses shown are the common adult (e.g. A6.2) and paediatric (e.g. P3.3) ladders. Check the specific protocol.',
+sources:[
+ {s:'ph',name:'Pain Management, CPG-021-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/pain-management/page/pain-management-p',meta:'SA Ambulance Service · v6.3, 4 Jun 2025'},
+ {s:'ed',name:'Analgesia section, e.g. A6.2 Snake or spider bite',url:'https://aci.health.nsw.gov.au/ecat/adult/snake-or-spider-bite',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · same ladder in most adult protocols'}],
+guide:[
+ {h:'Assess',items:[
+  {t:'Pain score before and after treatment: numerical, FPS-R, FLACC or r-FLACC; PAINAD in dementia'},
+  {t:'Non-drug measures first and throughout'},
+  {t:'With opioids: monitor sedation score, RR, SpO2, HR, BP; stop opioids if sedation score 2 or more',s:'ph',pri:1}]},
+ {h:'Adults: mild to moderate',items:[
+  {t:'Paracetamol 1000 mg oral (or 1 g IV over 10 min) if none in 4 hours',s:'ph'},
+  {t:'Ibuprofen 400 mg oral or ketorolac 10 mg IV/IM if none in 6 hours',s:'ph'},
+  {t:'Methoxyflurane 3 mL, once more if needed (max 2 in 24 hours, 15 mL a week)',s:'ph'},
+  {t:'Score 1–3: paracetamol 1000 mg and/or ibuprofen 400 mg',s:'ed'},
+  {t:'Score 4–6: oxycodone 5 mg (2.5 mg if 65+), repeat once after 30 minutes',s:'ed'}]},
+ {h:'Adults: moderate to severe',alert:1,items:[
+  {t:'Fentanyl IV up to 50 microg every 5 min (max 300 microg first hour) or IN up to 200 microg (max 400 microg)',s:'ph'},
+  {t:'Morphine IV 2.5–5 mg every 5 min, max 30 mg; not if SBP under 100',s:'ph'},
+  {t:'Ketamine SL 16–64 years: 25–50 mg, then 25 mg after 15 min; max 75 mg first hour, 125 mg total; not in psychiatric presentations',s:'ph'},
+  {t:'Score 7–10: fentanyl 50 microg IV/IN (25 if 65+), repeat once; or morphine 5 mg IV/IM (2.5 if 65+), repeat once; or methoxyflurane once',s:'ed'},
+  {t:'Severe pain: give analgesia and escalate (CERS)',s:'ed'}]},
+ {h:'Children',items:[
+  {t:'Paracetamol 15 mg/kg (max 1000 mg); ibuprofen 10 mg/kg (max 400 mg, not under 3 months)'},
+  {t:'Methoxyflurane 3 mL as for adults',s:'ph'},
+  {t:'Fentanyl IN 1.5 microg/kg (1–15 years, max 75 microg a dose, 4.5 microg/kg total); IV 0.5 microg/kg (6–15 years, max 25 microg, 2 microg/kg total)',s:'ph'},
+  {t:'Under 1 year IN, under 6 years IV, morphine, or ketamine: consult',s:'ph'}]}],
+prin:`<h2>Pain is individual</h2><p>Shaped by culture, environment and past experience. Use self-report where possible; otherwise a behavioural tool, as part of a full assessment. ${T('ph')}</p>
+<h2>Opioid stewardship</h2><p>Avoid two opioids or routes at once; switch when appropriate (e.g. IV access gained). Use caution with physiological abnormality. ${T('ph')}</p>`,
+medNote:'Hospital doses are the common ECAT ladder; individual protocols may differ (e.g. no ibuprofen in pregnancy).',
+meds:[
+ ['Paracetamol','1000 mg oral / IV (child 15 mg/kg, max 1 g)','Oral/IV','None in 4 h',''],
+ ['Ibuprofen','400 mg (child 10 mg/kg, max 400 mg)','Oral','None in 6 h',''],
+ ['Ketorolac','10 mg','IV/IM','Instead of ibuprofen','ph'],
+ ['Methoxyflurane','3 mL, max 2 in 24 h','Inhaled','Repeat once (hospital: once)',''],
+ ['Fentanyl','IV up to 50 microg, max 300 microg 1st h; IN up to 200 microg, max 400','IV/IN','Every 5 min','ph'],
+ ['Fentanyl','50 microg (65+: 25), max 100 (65+: 50)','IV/IN','Score 7–10, repeat once','ed'],
+ ['Morphine','2.5–5 mg, max 30 mg','IV','Every 5 min; not if SBP < 100','ph'],
+ ['Morphine','5 mg (65+: 2.5), max 10 (65+: 5)','IV/IM','Score 7–10, repeat once','ed'],
+ ['Oxycodone IR','5 mg (65+: 2.5), max 10 (65+: 5)','Oral','Score 4–6','ed'],
+ ['Ketamine','25–50 mg, max 125 mg','SL wafer','16–64 y, severe pain','ph']],
+calc:{start:20,note:'Paediatric doses.',fn:w=>[
+ {hot:1,label:'Paracetamol 15 mg/kg (max 1000 mg)',value:`${Math.min(Math.round(w*15),1000)} mg`,note:'Both sources.'},
+ {label:'Ibuprofen 10 mg/kg (max 400 mg)',value:`${Math.min(Math.round(w*10),400)} mg`,note:'Not under 3 months.'},
+ {hot:1,label:'Fentanyl IN 1.5 microg/kg (max 75)',value:`${Math.min(Math.round(w*1.5),75)} microg`,note:`Total max 4.5 microg/kg = ${Math.round(w*4.5)} microg (pre-hospital, 1–15 y).`},
+ {label:'Fentanyl IV 0.5 microg/kg (max 25)',value:`${Math.min(Math.round(w*0.5*10)/10,25)} microg`,note:`Total max 2 microg/kg = ${Math.round(w*2)} microg (6–15 y).`}]},
+diffs:[
+ ['Opioid doses','titrated, higher totals','fixed doses, repeat once'],
+ ['Extra options','ketorolac, ketamine','oxycodone'],
+ ['Older adults','no age rule','halved opioid doses at 65+']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

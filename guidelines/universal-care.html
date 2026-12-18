@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal care and life support reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Universal care and life support',
+crumb:'Universal care',
+code:'UNI-001 · prototype v0.8',
+intro:'The ambulance universal care guideline, which applies to every patient. NSW ECAT has no separate protocol, but every ECAT protocol uses the same A to G assessment with escalation per the local CERS protocol.',
+noMatch:'No separate NSW ECAT protocol. Each ECAT protocol has its own A to G assessment and red flags; P13.2 Recognition of a seriously unwell child is the closest general protocol.',
+sources:[
+ {s:'ph',name:'Universal Care and Life Support, CPG-137-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/page/universal-care-and-life-support-p',meta:'SA Ambulance Service · v1.1, 22 Jan 2025'}],
+guide:[
+ {h:'Primary survey',alert:1,items:[
+  {t:'Danger: ongoing risk assessment; PPE; get help from other services',s:'ph'},
+  {t:'Response: AVPU; control life-threatening bleeding',s:'ph',pri:1},
+  {t:'Airway: posture, jaw thrust, suction, Magill forceps, adjuncts; consider C-spine in trauma',s:'ph'},
+  {t:'Breathing: correct rate or depth (IPPV); fix posture or restraint problems',s:'ph'},
+  {t:'Circulation: pulses, central capillary refill, skin colour',s:'ph'},
+  {t:'Disability: AVPU or GCS. Exposure: find life threats; protect from environment',s:'ph'}]},
+ {h:'Secondary survey',items:[
+  {t:'History: SAMPLE, OPQRST',s:'ph'},
+  {t:'Observations: RR, BP, HR, CRT, temp, GCS, SpO2, BGL, pupils, pain; ECG, ROSIER, SAT score, EtCO2, mental state, Braden, cognition as needed',s:'ph'},
+  {t:'Head-to-toe examination as appropriate',s:'ph'}]},
+ {h:'Oxygen and observations',items:[
+  {t:'Keep SpO2 over 94% (COPD 88–92%); shock, major trauma, sepsis or critical illness: high flow, then 94–98%',s:'ph'},
+  {t:'At least 2 sets of RDR observations; default every 15 minutes; escalate per RDR zones',s:'ph'}]},
+ {h:'Higher risk and consent',items:[
+  {t:'Early consult for children, bariatric, frail, obstetric, complex, mental health, disability, non-English speaking',s:'ph'},
+  {t:'Pressure injury risk for all patients',s:'ph'},
+  {t:'Valid ACD: follow binding refusals; consider values and cultural needs',s:'ph'},
+  {t:'No capacity and refusing life-saving care: discuss with SAAS medical practitioner',s:'ph'}]}],
+prin:`<h2>Foundation of care</h2><p>Applies to all patients unless another guideline says otherwise. A standard primary then secondary survey, ongoing reassessment, clear communication and capacity-based consent. Time-critical patients: minimise scene time and treat en route. ${T('ph')}</p>`,
+meds:[['Oxygen','SpO2 94–98% (COPD 88–92%)','Inhaled','As needed','ph']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narcotic overdose combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Narcotic overdose',
+crumb:'Toxicology › Narcotic overdose',
+code:'TOX-003 · prototype v0.8',
+intro:'Merges the ambulance narcotic overdose guideline with naloxone steps from two ED nurse protocols: Unconscious person (adults) and Poisoning (children). The hospital starts with a larger adult dose.',
+sources:[
+ {s:'ph',name:'Narcotic Overdose, CPG-015-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/toxicology/page/narcotic-overdose-p',meta:'SA Ambulance Service · v4.2, 25 Nov 2021'},
+ {s:'ed',name:'Unconscious person, A4.7',url:'https://aci.health.nsw.gov.au/ecat/adult/unconscious-person',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'},
+ {s:'ed',name:'Poisoning (suspected or confirmed), P6.2',url:'https://aci.health.nsw.gov.au/ecat/paediatric/poisoning',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
+guide:[
+ {h:'Adults',alert:1,items:[
+  {t:'Airway and ventilation with oxygen first'},
+  {t:'Naloxone every 2–3 min as needed: IV 50–100 microg (preferred, titrated), IM 400 microg or IN 120 microg',s:'ph',pri:1},
+  {t:'Hypoventilating and hard to rouse: naloxone 400 microg IV (or IM) every 2 min until more awake and breathing; max 2 mg',s:'ed',pri:1},
+  {t:'No response: consider another cause or a fentanyl analogue',s:'ed'},
+  {t:'Watch for opioid withdrawal after naloxone',s:'ed'},
+  {t:'Alcohol or malnutrition risk: thiamine 300 mg before glucose',s:'ed'}]},
+ {h:'Children',items:[
+  {t:'Naloxone every 2–3 min: IV 50–100 microg or IM 400 microg; aim for complete reversal',s:'ph'},
+  {t:'Naloxone 10 microg/kg IV/IM (max 400 microg a dose) every 2 min; max total 2 mg',s:'ed'},
+  {t:'Contact Poisons Information Centre 13 11 26',s:'ed'},
+  {t:'Ineffective: clinical support',s:'ph'}]},
+ {h:'Newborns of mothers on long-term opioids',items:[
+  {t:'Don’t give naloxone (seizure risk); continue life support; consult EOC',s:'ph'}]},
+ {h:'Transport',items:[
+  {t:'Transport and notify: desired for adults, essential for children',s:'ph'}]}],
+prin:`<h2>Minimum dose</h2><p>In adults, aim to restore airway and breathing with oxygen and the least naloxone, ideally titrated IV. Children get doses aimed at complete reversal. ${T('ph')}</p>
+<h2>Synthetic opioids</h2><p>High-potency synthetics may need large total doses. If a large dose fails, think of other causes. ${T('ph')}</p>`,
+meds:[
+ ['Naloxone','IV 50–100 microg; IM 400 microg; IN 120 microg (adult)','IV/IM/IN','Every 2–3 min','ph'],
+ ['Naloxone','400 microg, max 2 mg','IV/IM','Adult, every 2 min','ed'],
+ ['Naloxone','10 microg/kg, max 400 microg a dose, 2 mg total','IV/IM','Child, every 2 min','ed'],
+ ['Thiamine','300 mg','IV/IM','Alcohol or malnutrition risk','ed']],
+calc:{start:20,note:'Hospital paediatric naloxone.',fn:w=>[
+ {hot:1,label:'Naloxone 10 microg/kg (max 400)',value:`${Math.min(Math.round(w*10),400)} microg`,note:'Every 2 min; max total 2 mg.'}]},
+diffs:[
+ ['Adult IV dose','50–100 microg titrated','400 microg'],
+ ['Child dose','fixed 50–100 IV / 400 IM','10 microg/kg'],
+ ['Intranasal','120 microg','not listed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

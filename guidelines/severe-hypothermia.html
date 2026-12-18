@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Severe hypothermia combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Severe hypothermia',
+crumb:'Environmental › Hypothermia',
+code:'ENV-001 · prototype v0.8',
+intro:'The ambulance severe hypothermia guideline, with the hospital rewarming steps from the ED nurse immersion or submersion protocol. ECAT has no stand-alone hypothermia protocol.',
+noMatch:'No stand-alone NSW ECAT hypothermia protocol. The rewarming and escalation steps shown come from A12.2 Immersion or submersion episode.',
+sources:[
+ {s:'ph',name:'Severe Hypothermia, CPG-010-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/environmental/page/severe-hypothermia-p',meta:'SA Ambulance Service · v4.0, 22 Aug 2018'},
+ {s:'ed',name:'Immersion or submersion episode, A12.2',url:'https://aci.health.nsw.gov.au/ecat/adult/immersion-or-submersion',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over · rewarming steps only'}],
+guide:[
+ {h:'Stop further heat loss',items:[
+  {t:'Handle gently: severely hypothermic patients can be very unstable'},
+  {t:'Move off cold surfaces and out of wind; remove wet clothing; dry; insulate with cloth and space blankets',s:'ph'},
+  {t:'Remove wet clothing, towels and blankets',s:'ed'}]},
+ {h:'Warming',items:[
+  {t:'Avoid active warming outside a controlled environment; keep IV fluid to a minimum (reduces after-drop and lung complications)',s:'ph'},
+  {t:'Slow rewarming with blankets, forced-air warming device and a warmed room',s:'ed'},
+  {t:'Temperature under 33 °C: escalate as per local CERS protocol',s:'ed',pri:1},
+  {t:'Measure core temperature if actively warming',s:'ed'}]},
+ {h:'Hypothermic cardiac arrest',alert:1,items:[
+  {t:'Start CPR as per adult or paediatric cardiac arrest guideline',s:'ph'},
+  {t:'Tympanic temperature under 30 °C: max 3 shocks; withhold arrest drugs',s:'ph'},
+  {t:'30–35 °C: double drug intervals; otherwise normal resuscitation',s:'ph'},
+  {t:'Request clinical support; transport under CPR and notify',s:'ph'},
+  {t:'Arrest in hospital: switch to cardiorespiratory arrest protocol',s:'ed'}]},
+ {h:'Transport',items:[
+  {t:'Transport and notify receiving facility',s:'ph'}]}],
+prin:`<h2>Gentle handling</h2><p>Focus on gentle handling and preventing further heat loss. Standard treatments may not work until the patient is rewarmed. ${T('ph')}</p>
+<h2>Death is hard to confirm</h2><p>Normal signs of death are unreliable when hypothermic. Without obvious signs of death, continue resuscitation until core temperature can be assessed. ${T('ph')}</p>`,
+medNote:'No hypothermia-specific medicines. Arrest drug changes are in the guide.',
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

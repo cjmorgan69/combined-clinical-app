@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postpartum haemorrhage reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Postpartum haemorrhage',
+crumb:'Obstetrics › PPH',
+code:'OBS-004 · prototype v0.8',
+intro:'The ambulance guideline on its own: ECAT’s vaginal bleeding protocol excludes pregnancy over 20 weeks and flags under 6 weeks postpartum for escalation.',
+noMatch:'No matching NSW ECAT protocol. A7.8 Vaginal bleeding treats under 6 weeks postpartum as a red flag for escalation and uses the maternity observation chart under 42 days.',
+sources:[
+ {s:'ph',name:'Postpartum Haemorrhage, CPG-122-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/obstetrics/page/postpartum-haemorrhage-p',meta:'SA Ambulance Service · v2.0, 22 Jan 2025'}],
+guide:[
+ {h:'All',items:[
+  {t:'Abnormal observations after birth without visible bleeding: suspect concealed PPH',s:'ph'},
+  {t:'Early clinical support (ICP, MedSTAR); EOC consult for SAAS medical practitioner and SA Perinatal Advice Line',s:'ph'},
+  {t:'Minimise scene time; warm ambulance, remove wet clothing, insulate',s:'ph'},
+  {t:'Check labia and perineum; direct pressure on bleeding tears; encourage bladder emptying (don’t walk the patient)',s:'ph'}]},
+ {h:'Primary PPH (first 24 hours)',alert:1,items:[
+  {t:'16 and over: carbetocin 100 microg IM if not given in the third stage (check contraindications)',s:'ph',pri:1},
+  {t:'Soft fundus: massage until firm (CPPRO-023); pain relief',s:'ph'},
+  {t:'Two large-bore IVs above the diaphragm',s:'ph'},
+  {t:'Confirmed PPH, 16 and over: tranexamic acid 1 g IV over 2–3 minutes',s:'ph'},
+  {t:'Not responding to voice: saline 250 mL aliquots up to 20 mL/kg until responding; consult before exceeding',s:'ph'},
+  {t:'Uncontrolled or worsening: external abdominal aortic compression (CPPRO-24)',s:'ph'}]},
+ {h:'Secondary PPH',items:[
+  {t:'Consult before uterotonics, tranexamic acid or massage',s:'ph'},
+  {t:'Look for infection; saline as above if not responding to voice',s:'ph'}]},
+ {h:'Transport',items:[
+  {t:'Metro: FMC, WCH or LMH; regional or unstable: nearest ED',s:'ph'}]}],
+prin:`<h2>Definition</h2><p>Primary PPH is 500 mL or more of vaginal blood loss in the first 24 hours. Causes are the four Ts: tone (most common), trauma, tissue and thrombin. ${T('ph')}</p>
+<h2>Underestimated</h2><p>Visual estimates are inaccurate; combine them with concealed bleeding and vital signs. Pregnancy increases blood volume, so signs of shock come late. ${T('ph')}</p>`,
+meds:[
+ ['Carbetocin','100 microg','IM','Primary PPH, if not already given','ph'],
+ ['Tranexamic acid','1 g over 2–3 min','IV','Confirmed primary PPH, 16+','ph'],
+ ['Sodium chloride 0.9%','250 mL aliquots up to 20 mL/kg','IV','Not responding to voice','ph']],
+calc:{start:70,note:'Pre-hospital fluid limit.',fn:w=>[
+ {hot:1,label:'Saline limit 20 mL/kg',value:`${Math.round(w*20)} mL`,note:'Consult before exceeding.'}]}
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
