@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spinal injury combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Spinal injury',
+crumb:'Trauma › Spine',
+code:'TRA-008 · prototype v0.6',
+intro:'Merges the ambulance spinal injury guideline (choosing spinal precautions, extrication, neurogenic shock) with the spinal steps of the hospital ED nurse traumatic injury protocol (16 and over).',
+noMatch:'ECAT has no separate spinal protocol; hospital steps come from A12.3 Traumatic injury and its C-spine appendix.',
+sources:[
+ {s:'ph',name:'Spinal Injury, CPG-024-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/trauma/page/spinal-injury-p',meta:'SA Ambulance Service · v5.1, 25 Nov 2021 · C-spine clinical decision tool in the app'},
+ {s:'ed',name:'Traumatic injury, A12.3',url:'https://aci.health.nsw.gov.au/ecat/adult/traumatic-injury',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over'}],
+guide:[
+ {h:'Spinal precautions',items:[
+  {t:'Treat all major trauma as spinal injury until proven otherwise',s:'ed',pri:1},
+  {t:'Thorough secondary survey',s:'ph'},
+  {t:'Choose the right technique: self-splinting with manual head support, modified towel roll, vacuum mattress, or a fitted semi-rigid collar',s:'ph'},
+  {t:'No collar if airway compromised, spinal deformity, or concern about raised intracranial pressure',s:'ph'},
+  {t:'In-line immobilisation and/or foam collar',s:'ed'},
+  {t:'No head tilt or nasopharyngeal airway if base of skull or nasal fracture possible',s:'ed'},
+  {t:'C-spine clearance: use the C-spine clinical decision tool; document decisions',s:'ph'}]},
+ {h:'Neurogenic shock',alert:1,items:[
+  {t:'Isolated spinal cord injury with low BP, slow pulse and poor temperature control',s:'ph'},
+  {t:'Keep normal temperature; early clinical support',s:'ph'},
+  {t:'Adults: IV saline 250 mL aliquots to 20 mL/kg; target MAP 80 or SBP 100',s:'ph'},
+  {t:'Children: IV saline 10 mL/kg aliquots (max 250 mL) to 20 mL/kg; low-normal SBP for age',s:'ph'},
+  {t:'Exclude haemorrhagic shock in multi-trauma'},
+  {t:'Shock: 250 mL warmed Hartmann’s or saline up to 1000 mL; escalate',s:'ed'}]},
+ {h:'Extrication',items:[
+  {t:'Controlled self-extrication: stop if numbness, tingling, weakness or worse back pain',s:'ph'},
+  {t:'Not for self-extrication if: distracting injuries, intoxicated, reduced GCS or uncooperative, thoracolumbar pain, new deficits, previous spinal disease, or high-risk factor',s:'ph'},
+  {t:'Controlled extrication if not time critical; rapid extrication if time critical',s:'ph'},
+  {t:'Limit log rolls in number and angle',s:'ph'}]},
+ {h:'In the ED',items:[
+  {t:'Neuro observations; consider IDC',s:'ed'},
+  {t:'Pain 7–10: fentanyl 50 microg IV/IN (65+: 25), morphine, or methoxyflurane',s:'ed'},
+  {t:'Remember tachycardia may be absent in spinal cord injury',s:'ed'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Rare but catastrophic if missed</h2><p>Consider spinal injury in every trauma patient. Over half occur in the neck; suspect C-spine injury with any injury above the shoulders. ${T('ph')}</p>
+<h2>Canadian C-Spine Rule</h2><p>Validated pre-hospital for 16 and over to decide who needs immobilisation. No validated rule exists for children, where neck injury is rare and tends to be high in young children. ${T('ph')}</p>
+<h2>Neurogenic shock</h2><p>High cord injury removes sympathetic tone, causing low BP, slow heart rate and temperature instability. Treat early to protect the cord; aim for MAP 80. ${T('ph')}</p>
+<h2>Moving the patient</h2><p>Controlled self-extrication can move the neck less than traditional equipment. Spinal precautions must never delay extrication of a time-critical patient. ${T('ph')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>Clinical</h3><ul><li>Spinal or back pain with deformity, priapism or severe pain</li><li>Neck injury with swelling, stridor or hoarseness</li><li>Altered consciousness</li></ul></div>
+<div><h3>Mechanism</h3><ul><li>Falls over 3 m; ladder over 1 m</li><li>Ejection; rollover</li><li>Rapid deceleration</li><li>Hanging</li><li>Cyclist or motorcyclist collision</li></ul></div>
+</div>`,
+medNote:'(H) hepatic, (R) renal caution: escalate to a medical or nurse practitioner.',
+meds:[
+ ['Sodium chloride 0.9%','adult 250 mL aliquots; child 10 mL/kg (max 250); to 20 mL/kg','IV','Neurogenic shock','ph'],
+ ['Hartmann’s or saline','250 mL, max 1000 mL','IV/IO','Shock','ed'],
+ ['Fentanyl (H, R)','50 microg (65+: 25), max 100 (65+: 50)','IV/IN','Pain 7–10','ed'],
+ ['Morphine (H, R)','5 mg (65+: 2.5), max 10 (65+: 5)','IV/IM','Pain 7–10','ed'],
+ ['Methoxyflurane (R)','3 mL','Inhaled','Pain 7–10, once','ed']],
+calc:{start:70,note:'Pre-hospital neurogenic shock fluid limit.',fn:w=>[
+ {hot:1,label:'Saline limit 20 mL/kg',value:`${Math.round(w*20)} mL`,note:'Target MAP 80 / SBP 100 in adults (pre-hospital).'},
+ {label:'Child aliquot 10 mL/kg (max 250 mL)',value:`${Math.min(Math.round(w*10),250)} mL`,note:'Pre-hospital.'}]},
+diffs:[
+ ['Immobilisation','selective, by decision tool; collar optional','all major trauma; in-line and/or foam collar'],
+ ['Neurogenic shock','MAP 80 target with saline','general shock boluses to SBP > 90']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

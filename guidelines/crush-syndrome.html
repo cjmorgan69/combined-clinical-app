@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crush syndrome combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Crush syndrome',
+crumb:'Trauma › Crush',
+code:'TRA-004 · prototype v0.6',
+intro:'Mostly pre-hospital: the ambulance crush syndrome guideline (fluids before and after release, hyperkalaemia). The hospital side adds only the general shock and trauma steps from the ED nurse traumatic injury protocol.',
+noMatch:'ECAT has no crush syndrome protocol. A12.3 Traumatic injury lists entrapment with compression and crush injury as major trauma mechanisms, and its shock steps are shown here.',
+sources:[
+ {s:'ph',name:'Crush Syndrome, CPG-135-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/trauma/page/crush-syndrome-p',meta:'SA Ambulance Service · v1.0, 20 Mar 2020'},
+ {s:'ed',name:'Traumatic injury, A12.3',url:'https://aci.health.nsw.gov.au/ecat/adult/traumatic-injury',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over'}],
+guide:[
+ {h:'Before releasing compression',alert:1,items:[
+  {t:'Consult EOC clinician for SAAS medical practitioner advice; request clinical support',s:'ph',pri:1},
+  {t:'Two large-bore IVs if possible',s:'ph'},
+  {t:'16 and over: IV saline 250 mL aliquots up to 20 mL/kg',s:'ph'},
+  {t:'Under 16: IV saline 10 mL/kg aliquots (max 250 mL) up to 20 mL/kg',s:'ph'},
+  {t:'Stop if signs of fluid overload',s:'ph'}]},
+ {h:'After release',items:[
+  {t:'Prioritise early transport; minimise scene time',s:'ph'},
+  {t:'IV saline 10 mL/kg aliquots (max 250 mL) up to 20 mL/kg; children: low-normal SBP for age',s:'ph'},
+  {t:'ECG signs of hyperkalaemia (peaked T waves, wide QRS): consult EOC clinician about nebulised salbutamol',s:'ph'}]},
+ {h:'In the ED',items:[
+  {t:'Escalate immediately; consider trauma response and massive transfusion if bleeding',s:'ed'},
+  {t:'Two 18 g cannulas, cardiac monitor, 12-lead ECG',s:'ed'},
+  {t:'Shock: 250 mL Hartmann’s or saline every 10 minutes up to 1000 mL',s:'ed'},
+  {t:'Fluid balance chart; consider IDC',s:'ed'},
+  {t:'FBC, UEC, coags, lipase, group and hold, VBG with lactate',s:'ed'}]}],
+prin:`<p class="note">Background from the ambulance guideline. ${T('ph')}</p>
+<h2>What it is</h2><p>Traumatic rhabdomyolysis after prolonged pressure on muscle (entrapment, debris, or an immobile person lying on a limb). Hypotension, acute kidney injury and high potassium are the reversible killers.</p>
+<h2>Who gets it</h2><p>Expect it after more than 60 minutes of crush affecting 18% or more of body surface with significant muscle mass. Not every crush injury causes it.</p>
+<h2>Fluids before and after release</h2><p>Saline reduces reperfusion effects, shock and kidney injury. Watch neck veins and lungs for overload. One aggressive regime doesn’t suit everyone, so get advice.</p>
+<h2>Hyperkalaemia</h2><p>Without lab tests, tall peaked T waves or a wide QRS suggest it. Nebulised salbutamol gives a modest, temporary drop over 30–90 minutes.</p>`,
+medNote:'Salbutamol for hyperkalaemia only on SAAS medical practitioner advice.',
+meds:[
+ ['Sodium chloride 0.9%','16+: 250 mL aliquots; < 16: 10 mL/kg (max 250); up to 20 mL/kg','IV','Before release','ph'],
+ ['Sodium chloride 0.9%','10 mL/kg aliquots (max 250 mL) up to 20 mL/kg','IV','After release','ph'],
+ ['Salbutamol','on advice','Nebulised','ECG hyperkalaemia','ph'],
+ ['Hartmann’s or saline','250 mL, max 1000 mL','IV/IO','Shock','ed']],
+calc:{start:70,note:'Pre-hospital saline limits.',fn:w=>[
+ {hot:1,label:'Saline limit 20 mL/kg',value:`${Math.round(w*20)} mL`,note:'Before and after release (pre-hospital).'},
+ {label:'Aliquot 10 mL/kg (max 250 mL)',value:`${Math.min(Math.round(w*10),250)} mL`,note:'After release, or under 16 before release.'}]},
+diffs:[
+ ['Fluids','planned before and after release','shock boluses only'],
+ ['Hyperkalaemia','salbutamol on medical advice','not covered: escalate']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

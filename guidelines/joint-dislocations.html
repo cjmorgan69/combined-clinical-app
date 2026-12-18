@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joint dislocations combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Joint dislocations',
+crumb:'Trauma › Dislocations',
+code:'TRA-006 · prototype v0.6',
+intro:'Merges the ambulance joint dislocation guideline (only lateral patellar dislocations reduced pre-hospital) with the hospital ED nurse isolated limb injury protocol (16 and over), which covers splinting, neurovascular checks and pain relief but not reduction.',
+noMatch:'ECAT has no dislocation protocol; hospital steps come from A9.3 Isolated limb injury, which lists dislocation as a red flag.',
+sources:[
+ {s:'ph',name:'Joint Dislocations, CPG-142-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/trauma/page/joint-dislocations-p',meta:'SA Ambulance Service · v1.0, 20 Oct 2020 · reduction procedure CPPRO-030'},
+ {s:'ed',name:'Isolated limb injury, A9.3',url:'https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over'}],
+guide:[
+ {h:'First',alert:1,items:[
+  {t:'New neurological symptoms with a dislocation are time critical: consult EOC clinician for SAAS medical practitioner advice',s:'ph',pri:1},
+  {t:'Neurovascular status before and after any reduction or splinting'},
+  {t:'Neurovascular compromise or white, cool limb: escalate',s:'ed'},
+  {t:'Remove jewellery and tight clothing; elevate; splint or sling the joint above and below',s:'ed'}]},
+ {h:'Patella',items:[
+  {t:'Only reduce a lateral, apparently intact patellar dislocation (CPPRO-030)',s:'ph'},
+  {t:'Medial, superior or intra-articular: don’t reduce; manage pain and transport in the most comfortable position',s:'ph'},
+  {t:'After reduction: no weight bearing on that leg',s:'ph'}]},
+ {h:'Other joints',items:[
+  {t:'Shoulder: consider intensive care paramedic support',s:'ph'},
+  {t:'Jaw (TMJ): consider extended care paramedic referral',s:'ph'},
+  {t:'No other reductions unless neurovascular compromise and under direct SAAS medical practitioner consultation',s:'ph'},
+  {t:'Hourly neurovascular observations; compare limbs',s:'ed'}]},
+ {h:'Pain',items:[
+  {t:'Per CPG-021-P; prefer short-acting agents, as pain eases after reduction',s:'ph'},
+  {t:'Pain 1–3: paracetamol and/or ibuprofen. 4–6: oxycodone 5 mg (65+: 2.5). 7–10: fentanyl, morphine or methoxyflurane',s:'ed'},
+  {t:'Ice where appropriate',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'X-ray as indicated (Ottawa ankle and knee rules)',s:'ed'},
+  {t:'Group and hold if bleeding; INR if on warfarin',s:'ed'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Reduction carries risk</h2><p>Assessment and reduction can cause or worsen musculoskeletal and neurovascular injury. Most dislocations need x-rays before and after reduction, and always a thorough neurovascular check. ${T('ph')}</p>
+<h2>Splinting</h2><p>Elevation and splinting reduce movement and pain and protect against further neurovascular damage. ${T('ed')}</p>
+<h2>Compartment syndrome</h2><p>Watch for disproportionate pain, pallor, pulselessness, pins and needles, paralysis, pressure and temperature change. ${T('ed')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>Clinical</h3><ul><li>Gross deformity or dislocation</li><li>Neurovascular compromise</li><li>White, pale or cool limb</li><li>Compartment syndrome</li><li>Open fracture; tented skin</li><li>Haemorrhage</li></ul></div>
+<div><h3>History</h3><ul><li>Intoxication</li><li>Severe mechanism (switch to traumatic injury)</li></ul></div>
+</div>`,
+medNote:'(H) hepatic, (R) renal caution: escalate to a medical or nurse practitioner.',
+meds:[
+ ['Paracetamol (H)','1000 mg','Oral','Pain 1–10, once','ed'],
+ ['Ibuprofen (H, R)','400 mg','Oral','Once','ed'],
+ ['Oxycodone IR (H, R)','5 mg (65+: 2.5), max 10 (65+: 5)','Oral','Pain 4–6','ed'],
+ ['Fentanyl (H, R)','50 microg (65+: 25), max 100 (65+: 50)','IV/IN','Pain 7–10','ed'],
+ ['Morphine (H, R)','5 mg (65+: 2.5), max 10 (65+: 5)','IV/IM','Pain 7–10','ed'],
+ ['Methoxyflurane (R)','3 mL','Inhaled','Pain 7–10, once','ed']],
+diffs:[
+ ['Reduction','lateral patella only (others on medical advice)','not in nurse protocol'],
+ ['Pain','short-acting agents preferred','pain-score ladder']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

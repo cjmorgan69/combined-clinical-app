@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amputations combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Amputations',
+crumb:'Trauma › Amputations',
+code:'TRA-001 · prototype v0.6',
+intro:'Merges the ambulance amputation guideline (bleeding control, tourniquet rules, storing the part) with the amputation steps in the hospital ED nurse traumatic injury and isolated limb injury protocols (16 and over).',
+noMatch:'ECAT has no separate amputation protocol; hospital steps come from A12.3 Traumatic injury and A9.3 Isolated limb injury.',
+sources:[
+ {s:'ph',name:'Amputations, CPG-003-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/trauma/page/amputations-p',meta:'SA Ambulance Service · v3.1, 29 Apr 2015'},
+ {s:'ed',name:'Traumatic injury, A12.3',url:'https://aci.health.nsw.gov.au/ecat/adult/traumatic-injury',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over'},
+ {s:'ed',name:'Isolated limb injury, A9.3',url:'https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over'}],
+guide:[
+ {h:'Bleeding',alert:1,items:[
+  {t:'Direct pressure (and elevation)'},
+  {t:'Indirect pressure at arterial pressure points can add to direct pressure',s:'ph'},
+  {t:'Life-threatening bleeding not controlled by pressure: arterial tourniquet, proximal and as close to the wound as possible',pri:1,sub:[{t:'tighten until bleeding stops; record the time',s:'ph'},{t:'never over a joint or wound, never covered, never removed in the field',s:'ph'},{t:'keep a pre-hospital tourniquet on until the trauma team says otherwise',s:'ed'}]},
+  {t:'Pressure or haemostatic dressing',s:'ed'},
+  {t:'Major bleeding: see Severe haemorrhage'}]},
+ {h:'The amputated part',items:[
+  {t:'Seal in a watertight bag; place in ice-cooled water; never in direct contact with ice',s:'ph'},
+  {t:'Wrap in saline-soaked gauze, put in a clean bag, then in a second bag with ice slurry; don’t sit it directly in slurry',s:'ed'},
+  {t:'Ask radiology to include the amputated part in any x-ray',s:'ed'}]},
+ {h:'Partial amputation',items:[
+  {t:'Neurovascular exam; irrigate with saline; saline-soaked dressing; escalate urgently',s:'ed'}]},
+ {h:'Other care',items:[
+  {t:'Consider clinical support; pain per CPG-021-P',s:'ph'},
+  {t:'Pain 7–10: fentanyl 50 microg IV/IN (65+: 25), morphine, or methoxyflurane',s:'ed'},
+  {t:'Consider tetanus booster',s:'ed'},
+  {t:'Transport and notify; consider Major Trauma CPG-139-P',s:'ph'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Aim: save the part</h2><p>Complete amputation needs care aimed at possible reattachment. Partial amputations can bleed heavily. ${T('ph')}</p>
+<h2>Tourniquets are a last resort</h2><p>Direct pressure and elevation control most external bleeding. Use a tourniquet only for life-threatening bleeding that pressure can’t control. ${T('ph')}</p>`,
+flags:`<p class="note">Degloving injuries and amputations are major trauma criteria. ${T('ed')}</p>
+<div class="flags">
+<div><h3>Clinical</h3><ul><li>Signs of haemorrhage</li><li>Neurovascular compromise</li><li>White, pale or cool limb</li><li>Compartment syndrome</li><li>Open fracture</li></ul></div>
+</div>`,
+medNote:'(H) hepatic, (R) renal caution: escalate to a medical or nurse practitioner.',
+meds:[
+ ['Fentanyl (H, R)','50 microg (65+: 25), max 100 (65+: 50)','IV/IN','Pain 7–10','ed'],
+ ['Morphine (H, R)','5 mg (65+: 2.5), max 10 (65+: 5)','IV/IM','Pain 7–10','ed'],
+ ['Methoxyflurane (R)','3 mL','Inhaled','Pain 7–10, once','ed'],
+ ['Oxycodone IR (H, R)','5 mg (65+: 2.5)','Oral','Pain 4–6','ed'],
+ ['dTpa vaccine','0.5 mL','IM','Tetanus-prone wound','ed']],
+diffs:[
+ ['Storing the part','sealed bag in ice-cooled water','saline gauze, double bag, ice slurry'],
+ ['Tourniquet','apply, time, don’t remove','leave on until trauma team advises']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

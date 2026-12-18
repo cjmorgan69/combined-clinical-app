@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chest trauma combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Chest trauma',
+crumb:'Trauma › Chest',
+code:'TRA-003 · prototype v0.6',
+intro:'Merges the ambulance chest trauma guideline (look, listen, feel; tension and open pneumothorax, flail chest, tamponade) with the chest steps of the hospital ED nurse traumatic injury protocol (16 and over).',
+noMatch:'ECAT has no separate chest trauma protocol; hospital steps come from A12.3 Traumatic injury.',
+sources:[
+ {s:'ph',name:'Chest Trauma, CPG-157-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/trauma/page/chest-trauma-p',meta:'SA Ambulance Service · v1.0, 30 May 2023'},
+ {s:'ed',name:'Traumatic injury, A12.3',url:'https://aci.health.nsw.gov.au/ecat/adult/traumatic-injury',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over'}],
+guide:[
+ {h:'First',items:[
+  {t:'Oxygen: high flow first, then target SpO2 94–98% when safe',s:'ph'},
+  {t:'Major trauma: apply oxygen; otherwise keep SpO2 over 93%',s:'ed'},
+  {t:'Optimise posture (upright helps breathing, balanced against BP, spine and airway)',s:'ph'},
+  {t:'Consider clinical support; early analgesia',s:'ph'},
+  {t:'Don’t remove impaled objects: stabilise unless pulsating; minimise movement'},
+  {t:'Consider TXA as per severe haemorrhage',s:'ph'}]},
+ {h:'Look, listen, feel',items:[
+  {t:'Look: open or sucking wounds, asymmetry, paradoxical movement'},
+  {t:'Listen: abnormal or reduced breath sounds'},
+  {t:'Feel: tenderness, crepitus, surgical emphysema, flail segment, deformity',s:'ph'}]},
+ {h:'Tension pneumothorax',alert:1,items:[
+  {t:'Needle thoracostomy per CPPRO (children: 14 g InSyte cannula)',s:'ph'},
+  {t:'Asymmetrical movement and reduced breath sounds on one side: chest decompression if trained',s:'ed'}]},
+ {h:'Open pneumothorax',items:[
+  {t:'Vented chest seal per CPPRO; reassess for tension; replace an occluded seal or decompress',s:'ph'},
+  {t:'Non-porous dressing taped on 3 sides; remove immediately if breathing worsens',s:'ed'}]},
+ {h:'Flail chest',items:[
+  {t:'Let the patient support their ribs if it helps; don’t actively splint; posture; early analgesia',s:'ph'},
+  {t:'Suspect lung contusion; clinical support if in significant distress',s:'ph'},
+  {t:'Exclude pneumothorax',s:'ed'}]},
+ {h:'Cardiac tamponade',items:[
+  {t:'Rapid transport; obstructive shock per fluid resuscitation guideline',s:'ph'}]},
+ {h:'In the ED',items:[
+  {t:'Two 18 g cannulas, cardiac monitor, 12-lead ECG',s:'ed'},
+  {t:'Shock: 250 mL warmed Hartmann’s or saline up to 1000 mL; escalate for blood and give TXA 1 g if unstable',s:'ed'},
+  {t:'Pain 7–10: fentanyl 50 microg IV/IN (65+: 25), morphine, or methoxyflurane',s:'ed'},
+  {t:'FBC, UEC, coags, lipase, group and hold, VBG with lactate',s:'ed'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Find it early</h2><p>Early detection of life-threatening chest injury improves outcomes; examine every chest trauma patient. ${T('ph')}</p>
+<h2>Ventilated patients</h2><p>Positive pressure ventilation reduces venous return and can turn a simple pneumothorax into a tension pneumothorax within a few breaths. ${T('ph')}</p>
+<h2>Pain control is treatment</h2><p>Chest pain, especially from a flail segment, can cause respiratory failure; good analgesia may prevent further intervention. ${T('ph')}</p>
+<h2>Limited options</h2><p>For massive haemothorax and lung contusion, focus on rapid transport, oxygen and posture. Contusion is the commonest chest injury in children and may have no visible wall injury. ${T('ph')}</p>
+<h2>Older patients</h2><p>Over 65s can be seriously injured by low-energy mechanisms and die more often from chest injury.</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>Clinical</h3><ul><li>Respiratory compromise</li><li>Suspected multiple rib fractures</li><li>Chest or abdominal bruising (seatbelt sign)</li><li>SBP under 100; instability</li><li>Neck swelling, stridor or hoarseness</li></ul></div>
+<div><h3>Mechanism</h3><ul><li>All penetrating injuries</li><li>Focal blunt trauma to chest (handlebars, assault)</li><li>Rapid deceleration</li><li>Steering wheel deformity</li></ul></div>
+<div><h3>High-risk groups</h3><ul><li>Over 65</li><li>Anticoagulants</li><li>Pregnant over 20 weeks</li></ul></div>
+</div>`,
+medNote:'(H) hepatic, (R) renal caution: escalate to a medical or nurse practitioner.',
+meds:[
+ ['Oxygen','high flow, then SpO2 94–98%','Inhaled','','ph'],
+ ['Tranexamic acid','1 g','IV','See severe haemorrhage',''],
+ ['Hartmann’s or saline','250 mL, max 1000 mL','IV/IO','Shock','ed'],
+ ['Fentanyl (H, R)','50 microg (65+: 25), max 100 (65+: 50)','IV/IN','Pain 7–10','ed'],
+ ['Morphine (H, R)','5 mg (65+: 2.5), max 10 (65+: 5)','IV/IM','Pain 7–10','ed'],
+ ['Methoxyflurane (R)','3 mL','Inhaled','Pain 7–10, once','ed'],
+ ['Oxycodone IR (H, R)','5 mg (65+: 2.5)','Oral','Pain 4–6','ed']],
+diffs:[
+ ['Open chest wound','vented chest seal','non-porous dressing taped on 3 sides'],
+ ['Decompression','needle thoracostomy','if trained'],
+ ['Oxygen','high flow then 94–98%','apply in major trauma; over 93%']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

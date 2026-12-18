@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burns combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Burns',
+crumb:'Trauma › Burns',
+code:'TRA-002 · prototype v0.6',
+intro:'Merges the ambulance burns guideline (cooling, hydrogel, fluids for poor perfusion, Adelaide destinations) with the hospital ED nurse burns protocol (16 and over). Both cool with running water for 20 minutes and put a threatened airway ahead of cooling.',
+sources:[
+ {s:'ph',name:'Burns, CPG-069-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/trauma/page/burns-p',meta:'SA Ambulance Service · v2.2, 25 Nov 2021'},
+ {s:'ed',name:'Burns, A12.1',url:'https://aci.health.nsw.gov.au/ecat/adult/burns',meta:'NSW ACI Adult ECAT · Oct 2026 · 16 and over · red flags meet NSW Burn Transfer referral criteria'}],
+guide:[
+ {h:'Airway first',alert:1,items:[
+  {t:'Suspected airway burn: airway and urgent transport come before cooling',pri:1},
+  {t:'Signs: stridor, singed facial hair, hoarse voice, sooty sputum, burns to face, mouth or neck, swelling'},
+  {t:'Request clinical support, consult EOC clinician, notify receiving facility',s:'ph'},
+  {t:'Escalate immediately; humidified oxygen by non-rebreather; prepare for early intubation; nurse head-up',s:'ed'},
+  {t:'Carbon monoxide: 100% oxygen; SpO2 reads falsely normal; check a blood gas',s:'ed'}]},
+ {h:'Cool',items:[
+  {t:'Running water for 20 minutes (within 3 hours of injury, unless first aid already complete)'},
+  {t:'No water: hydrogel (BurnAID) dressing; max 10 minutes in neonates, 20 minutes otherwise',s:'ph'},
+  {t:'Never ice or iced water; burn products don’t replace running water',s:'ed'},
+  {t:'Cool the burn, not the patient; young and old get cold quickly'},
+  {t:'Remove jewellery and non-adhered clothing; leave bitumen or anything stuck to skin',s:'ed'}]},
+ {h:'Chemical and special burns',items:[
+  {t:'Brush off dry chemicals, then irrigate; no hydrogel on chemical burns'},
+  {t:'Irrigate at least 20 minutes; consider specialist advice (e.g. SOT)',s:'ph'},
+  {t:'Irrigate 1–2 hours; full PPE; Poisons Information 13 11 26',s:'ed'},
+  {t:'Hydrofluoric acid: escalate; irrigate 30+ minutes, then calcium gluconate 2.5% gel; hold analgesia until decontaminated; cardiac monitor',s:'ed'},
+  {t:'Electrical: 12-lead ECG; look for entry and exit wounds; CK and urinalysis',s:'ed'}]},
+ {h:'Fluids',items:[
+  {t:'Poor central perfusion: IV/IO saline 10 mL/kg aliquots (max 250 mL) up to 20 mL/kg; extreme caution with airway burns; consult if more needed',s:'ph'},
+  {t:'Over 20% TBSA: Hartmann’s 1000 mL over 2 hours once (if no shock fluids given); escalate',s:'ed'},
+  {t:'Shock or SBP under 90: 250 mL saline boluses up to 1000 mL; early shock suggests another cause',s:'ed'}]},
+ {h:'Assess and cover',items:[
+  {t:'Burn area by rule of nines (paediatric version under 9) or burns calculator'},
+  {t:'Cling wrap lengthways, never circumferential, or a simple moist dressing; paraffin on the face, no cling wrap on chemical burns'},
+  {t:'Clean with saline; wipe away loose skin; de-roof blisters over 5 mm or over joints',s:'ed'},
+  {t:'Limb burns: elevate, dress digits separately, hourly neurovascular checks',s:'ed'},
+  {t:'Remove hydrogel once cooling is finished',s:'ph'}]},
+ {h:'Pain',items:[
+  {t:'Analgesia per Pain Management CPG-021-P; clinical support for poorly controlled pain',s:'ph'},
+  {t:'Pain 1–3: paracetamol and/or ibuprofen. 4–6: oxycodone 5 mg (65+: 2.5 mg)',s:'ed'},
+  {t:'Pain 7–10: fentanyl 50 microg IV/IN (65+: 25), morphine 5 mg IV/IM (65+: 2.5), or methoxyflurane 3 mL',s:'ed'},
+  {t:'Consider tetanus booster for tetanus-prone wounds',s:'ed'}]},
+ {h:'Destination',items:[
+  {t:'Near Adelaide: Royal Adelaide (adults) or Women’s and Children’s (children and neonates) directly',s:'ph'},
+  {t:'TBSA over 20% or surgery: FBC, UEC, BSL, group and hold, VBG',s:'ed'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Remove heat, cool, then analgesia</h2><p>Cooling with running water limits tissue damage and pain. Hydrogel is only for when water isn’t available, and can cause hypothermia. ${T('ph')}</p>
+<h2>Airway injury worsens over time</h2><p>Keep watching any face or neck burn. Restlessness or drowsiness may mean hypoxia, carbon monoxide, shock or intoxication. ${T('ed')}</p>
+<h2>Pulse oximetry and CO</h2><p>Oximetry can’t tell carboxyhaemoglobin from oxyhaemoglobin, so it reads normal even when the patient is hypoxic. ${T('ed')}</p>
+<h2>Frostbite</h2><p>A burn from freezing. Minor cases need analgesia, rewarming and simple wound care. ${T('ed')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>History</h3><ul><li>Enclosed space, explosion or house fire</li><li>Smoke inhalation</li><li>Pregnancy</li><li>Possible non-accidental injury</li></ul></div>
+<div><h3>Clinical</h3><ul><li>Reduced consciousness</li><li>Face, mouth, neck or inhalation burns; stridor; hoarse voice</li><li>Circumferential burns</li><li>Hands, feet, perineum, genitals or major joints</li><li>Deep dermal or full thickness</li><li>Over 10% TBSA</li><li>Associated trauma</li><li>Electrical, lightning, chemical or hydrofluoric acid</li></ul></div>
+</div>`,
+medNote:'(H) hepatic, (R) renal caution: escalate to a medical or nurse practitioner.',
+meds:[
+ ['Sodium chloride 0.9%','10 mL/kg aliquots (max 250 mL) up to 20 mL/kg','IV/IO','Poor perfusion','ph'],
+ ['Hartmann’s (R)','1000 mL over 2 h','IV/IO','Burns over 20%, once','ed'],
+ ['Sodium chloride 0.9%','250 mL, max 1000 mL','IV/IO','Shock','ed'],
+ ['Calcium gluconate 2.5% gel','cover area','Topical','HF acid, every 10–15 min','ed'],
+ ['Fentanyl (H, R)','50 microg (65+: 25), max 100 (65+: 50)','IV/IN','Pain 7–10','ed'],
+ ['Morphine (H, R)','5 mg (65+: 2.5), max 10 (65+: 5)','IV/IM','Pain 7–10','ed'],
+ ['Methoxyflurane (R)','3 mL','Inhaled','Pain 7–10, once','ed'],
+ ['Oxycodone IR (H, R)','5 mg (65+: 2.5)','Oral','Pain 4–6','ed'],
+ ['Oxygen','100% if CO; humidified NRB if airway burn','Inhaled','',''],
+ ['dTpa vaccine','0.5 mL','IM','Tetanus-prone wound','ed']],
+calc:{start:70,note:'Pre-hospital fluid limits; the hospital Hartmann’s dose is fixed.',fn:w=>[
+ {hot:1,label:'Saline aliquot 10 mL/kg (max 250 mL)',value:`${Math.min(Math.round(w*10),250)} mL`,note:'Pre-hospital.'},
+ {label:'Saline limit 20 mL/kg',value:`${Math.round(w*20)} mL`,note:'Consult beyond this (pre-hospital).'},
+ {label:'Hartmann’s, burns over 20% TBSA',value:'1000 mL',note:'Over 2 hours, fixed dose (hospital).'}]},
+diffs:[
+ ['No water','hydrogel dressing, time-limited','not an option: running water only'],
+ ['Chemical irrigation','at least 20 min','1–2 hours'],
+ ['Fluids','saline by weight for poor perfusion','Hartmann’s 1000 mL if over 20% TBSA'],
+ ['Pain','per pain guideline','pain-score ladder incl. methoxyflurane']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

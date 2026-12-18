@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Severe haemorrhage combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Severe haemorrhage',
+crumb:'Trauma › Haemorrhage',
+code:'TRA-007 · prototype v0.6',
+intro:'Merges the ambulance severe haemorrhage guideline (damage control resuscitation, targeted fluids, TXA) with the bleeding and shock steps of the hospital ED nurse traumatic injury protocol (16 and over). Both use tranexamic acid within 3 hours and small fluid volumes rather than aggressive resuscitation.',
+noMatch:'ECAT has no separate haemorrhage protocol; hospital steps come from A12.3 Traumatic injury.',
+sources:[
+ {s:'ph',name:'Severe Haemorrhage, CPG-133-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/trauma/page/severe-haemorrhage-p',meta:'SA Ambulance Service · v1.1, 30 Jun 2021'},
+ {s:'ed',name:'Traumatic injury, A12.3',url:'https://aci.health.nsw.gov.au/ecat/adult/traumatic-injury',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over'}],
+guide:[
+ {h:'First',alert:1,items:[
+  {t:'Request clinical support',s:'ph'},
+  {t:'Escalate immediately; consider trauma response; activate critical blood loss, massive transfusion or Code Crimson early',s:'ed',pri:1},
+  {t:'Major trauma: oxygen, two 18 g cannulas, cardiac monitor and 12-lead ECG',s:'ed'}]},
+ {h:'Stop the bleeding',alert:1,items:[
+  {t:'Direct pressure (and elevation)'},
+  {t:'Indirect pressure proximal to the site',s:'ph'},
+  {t:'Arterial tourniquet for limb haemorrhage',sub:[{t:'keep a pre-hospital tourniquet on until the trauma team says otherwise',s:'ed'}]},
+  {t:'Immobilise fractures and splint the pelvis',s:'ph'},
+  {t:'Pelvic binder if shock, severe pain or high-risk mechanism; splint long bones',s:'ed'},
+  {t:'External abdominal aortic compression (CPPRO-024)',s:'ph'}]},
+ {h:'Tranexamic acid',items:[
+  {t:'Blunt or penetrating trauma: TXA 1 g IV slow push over 2–3 minutes if 16 or over, under 3 hours since injury, and HR over 120 and/or SBP under 90',s:'ph'},
+  {t:'Ongoing haemodynamic instability: escalate for blood products and give TXA 1 g IV once',s:'ed'},
+  {t:'Hand over pre-hospital TXA clearly',s:'ph'}]},
+ {h:'Fluids',items:[
+  {t:'Not responding appropriately to voice: IV saline 10 mL/kg aliquots (max 250 mL) up to 20 mL/kg, aiming for an appropriate response to voice (or a radial pulse); consult if more than 20 mL/kg needed',s:'ph'},
+  {t:'Shock or SBP under 90: 250 mL Hartmann’s (preferred) or saline, warmed, every 10 minutes up to 1000 mL until SBP over 90',s:'ed'},
+  {t:'Blood products are the best fluid if available',s:'ed'},
+  {t:'Suspected head injury: don’t use permissive hypotension; treat for the brain injury'}]},
+ {h:'Keep warm, keep still',items:[
+  {t:'Warm the ambulance, remove wet clothing, insulate with blankets',s:'ph'},
+  {t:'Aim for normothermia; warm fluids, forced air; core temperature if actively warming',s:'ed'},
+  {t:'Minimise scene time and patient movement',s:'ph'}]},
+ {h:'Transport and handover',items:[
+  {t:'Early ISBAR notification with a detailed description of the bleeding',s:'ph'},
+  {t:'Second half of pregnancy: left lateral or manual uterine displacement',s:'ph'},
+  {t:'Non-traumatic external bleeding with shock: consult EOC clinician; postpartum haemorrhage has its own guideline',s:'ph'},
+  {t:'FBC, UEC, coags, lipase, group and hold, VBG with lactate; alert blood bank',s:'ed'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>The lethal triad</h2><p>Coagulopathy, hypothermia and acidosis each make bleeding worse, and together they compound. ${T('ph')}</p>
+<h2>Damage control resuscitation</h2><p>Control bleeding, keep the patient warm, move them as little as possible, get blood early, give only the fluid needed, and transport fast. ${T('ph')}</p>
+<h2>TXA</h2><p>Early TXA reduces death from bleeding, but its benefit fades with delay. It must start within 3 hours and should never delay haemorrhage control or transport.</p>
+<h2>Permissive hypotension</h2><p>Tolerate a lower BP to protect clots. Unnecessary crystalloid worsens the triad. Seek advice if definitive care is more than an hour away. Not for head injury. ${T('ph')} Large saline volumes can cause metabolic acidosis, so Hartmann’s is preferred when blood isn’t available. ${T('ed')}</p>
+<h2>Watch for</h2><p>Tachycardia may be absent in athletes, older people, those on beta blockers or with spinal cord injury. Distracting injuries can hide others. ${T('ed')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>High-risk groups</h3><ul><li>Over 65 with low-impact mechanism</li><li>Pregnant over 20 weeks</li><li>Anticoagulants, antiplatelets or clotting disorder</li><li>Hard to assess</li></ul></div>
+<div><h3>Clinical</h3><ul><li>Major blood loss</li><li>SBP under 100</li><li>Haemodynamic instability; persistent tachycardia</li><li>Pelvic pain or deformity</li><li>Proximal long bone fractures</li><li>Degloving or amputation</li><li>Chest or abdominal bruising (seatbelt sign)</li></ul></div>
+<div><h3>Mechanism</h3><ul><li>All penetrating injuries</li><li>Ejection; death in same vehicle</li><li>Vehicle vs pedestrian</li><li>Falls over 3 m</li><li>Entrapment with compression</li></ul></div>
+</div>`,
+medNote:'(H) hepatic, (R) renal caution: escalate to a medical or nurse practitioner.',
+meds:[
+ ['Tranexamic acid','1 g','IV slow push 2–3 min','Within 3 h, HR > 120 and/or SBP < 90','ph'],
+ ['Tranexamic acid (R)','1 g','IV','Once, ongoing instability','ed'],
+ ['Sodium chloride 0.9%','10 mL/kg aliquots (max 250 mL) up to 20 mL/kg','IV','To response to voice','ph'],
+ ['Hartmann’s or saline','250 mL, max 1000 mL','IV/IO','Every 10 min to SBP > 90','ed'],
+ ['Oxygen','as needed','Inhaled','Major trauma','']],
+calc:{start:70,note:'Pre-hospital targeted fluid limits. TXA is a fixed 1 g in both settings.',fn:w=>[
+ {hot:1,label:'Saline aliquot 10 mL/kg (max 250 mL)',value:`${Math.min(Math.round(w*10),250)} mL`,note:'Pre-hospital.'},
+ {label:'Saline limit 20 mL/kg',value:`${Math.round(w*20)} mL`,note:'Consult EOC clinician beyond this (pre-hospital).'}]},
+diffs:[
+ ['TXA trigger','HR > 120 and/or SBP < 90, within 3 h','ongoing instability, within 3 h'],
+ ['Fluid','saline, weight-based, to response to voice','Hartmann’s preferred, 250 mL to SBP > 90'],
+ ['Blood','early access via clinical support','massive transfusion or Code Crimson']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

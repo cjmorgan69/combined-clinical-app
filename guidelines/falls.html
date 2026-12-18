@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falls combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Falls',
+crumb:'Trauma › Falls',
+code:'TRA-005 · prototype v0.6',
+intro:'Merges the ambulance falls guideline (lifting, falls and pressure-injury screening, referral if staying home) with the hospital ED nurse suspected hip fracture protocol (16 and over), the commonest serious injury after a fall in older people.',
+noMatch:'ECAT has no falls protocol. Hospital steps come from A9.2 Hip fracture (suspected). Low-impact falls in over-65s are also a major trauma flag in A12.3 Traumatic injury.',
+sources:[
+ {s:'ph',name:'Falls, CPG-111-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/trauma/page/falls-p',meta:'SA Ambulance Service · v1.0, 29 Dec 2016'},
+ {s:'ed',name:'Hip fracture (suspected), A9.2',url:'https://aci.health.nsw.gov.au/ecat/adult/hip-fracture',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'First',items:[
+  {t:'Full observations and the full story of the fall'},
+  {t:'Look for a cause: syncope, chest pain, dizziness'},
+  {t:'Treat urgent medical problems or injuries found'},
+  {t:'Mobility assessment if safe; plan the lift and call for more help if needed',s:'ph'},
+  {t:'Major trauma criteria met: switch to traumatic injury',s:'ed'}]},
+ {h:'Suspected hip fracture',items:[
+  {t:'Shortened or rotated leg, hip deformity, bony tenderness, unable to bear weight'},
+  {t:'Hourly neurovascular checks; compare limbs; look for other injuries',s:'ed'},
+  {t:'Activate local hip fracture pathway; hip and pelvis x-ray, CXR',s:'ed'},
+  {t:'Pain 1–3: paracetamol and/or ibuprofen. 4–6: oxycodone 5 mg (65+: 2.5 mg). 7–10: fentanyl, morphine or methoxyflurane',s:'ed'},
+  {t:'Consider an IDC if pain prevents movement',s:'ed'},
+  {t:'Waterlow score and pressure-relieving mattress; delirium screen',s:'ed'},
+  {t:'FBC, UEC, coags, group and hold; urinalysis',s:'ed'}]},
+ {h:'Transport or refer',items:[
+  {t:'Transport or refer if: medical cause, injury, clinical or social concern, needs investigation, or on anticoagulants',s:'ph'},
+  {t:'Non-ambulant and not safe at home: transport',s:'ph'}]},
+ {h:'Staying home',items:[
+  {t:'Falls screening for normally ambulant patients: 0–3 non-urgent referral; 4–9 urgent referral',s:'ph'},
+  {t:'Long lie (over 1 hour on the ground): pressure injury screening and advice; GP follow-up for medium risk, appointment for high risk',s:'ph'},
+  {t:'Ensure supervision, advise when to call back, give the falls handout',s:'ph'}]},
+ {h:'Fall during ambulance care',items:[
+  {t:'Report in SLS; IRQA form if due to equipment or staff were injured',s:'ph'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Why people fall</h2><p>Besides medical causes, contributors include cognitive impairment, medicines, balance and mobility, continence, feet and footwear, vision and the home environment. A fall is itself a strong risk for future falls. ${T('ph')}</p>
+<h2>Long lie</h2><p>Over an hour on the ground raises mortality in older people and risks muscle damage, pneumonia, pressure sores, dehydration, hypothermia and fear of falling. ${T('ph')}</p>
+<h2>Hip fracture</h2><p>A major injury in older people with high morbidity and mortality. Timely pain relief, imaging and specialist review prevent complications. ${T('ed')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>History</h3><ul><li>Bleeding disorder</li><li>Dementia</li><li>Anticoagulant or antiplatelet therapy</li></ul></div>
+<div><h3>Clinical</h3><ul><li>Delirium</li><li>Pain beyond what’s expected despite analgesia</li><li>Haemorrhage</li><li>Neurovascular compromise</li><li>Gross deformity or dislocation</li><li>Open fracture</li><li>Compartment syndrome</li><li>Intoxication</li></ul></div>
+</div>`,
+medNote:'(H) hepatic, (R) renal caution: escalate to a medical or nurse practitioner.',
+meds:[
+ ['Paracetamol (H)','1000 mg','Oral','Pain 1–10, once','ed'],
+ ['Ibuprofen (H, R)','400 mg','Oral','Once','ed'],
+ ['Oxycodone IR (H, R)','5 mg (65+: 2.5), max 10 (65+: 5)','Oral','Pain 4–6','ed'],
+ ['Fentanyl (H, R)','50 microg (65+: 25), max 100 (65+: 50)','IV/IN','Pain 7–10','ed'],
+ ['Morphine (H, R)','5 mg (65+: 2.5), max 10 (65+: 5)','IV/IM','Pain 7–10','ed'],
+ ['Methoxyflurane (R)','3 mL','Inhaled','Pain 7–10, once','ed']],
+diffs:[
+ ['Focus','cause, mobility, safe to stay home','suspected hip fracture'],
+ ['Pressure injury','screen after a long lie','Waterlow score, pressure mattress']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
