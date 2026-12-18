@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meningitis or encephalitis (child) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Meningitis or encephalitis (child)',
+crumb:'Hospital only (children) › Meningitis or encephalitis (child)',
+code:'HOS-P4.3 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline. Related: Sepsis (paediatric) combined page.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Meningitis or encephalitis, P4.3',url:'https://aci.health.nsw.gov.au/ecat/paediatric/meningitis-or-encephalitis',meta:'NSW ACI Paediatric ECAT · Oct 2026, review due 2030 · 4 weeks to 15 years'}],
+guide:[
+ {h:'First',items:[
+  {t:'Escalate immediately; single room or isolation',s:'ed',pri:1},
+  {t:'Cardiorespiratory monitor; oxygen; BGL',s:'ed'},
+  {t:'Look for non-blanching rash and neck stiffness',s:'ed'}]},
+ {h:'Circulation and seizures',alert:1,items:[
+  {t:'Shock: saline 10 mL/kg (max 1000 mL); no more fluid without a medical order',s:'ed'},
+  {t:'Seizure: midazolam 0.15 mg/kg IV (repeat once after 5 min) or IM once; or 0.3 mg/kg buccal/IN (repeat once); max 10 mg single, 20 mg total',s:'ed'},
+  {t:'No more than 2 benzodiazepine doses per episode, including ambulance doses',s:'ed'}]},
+ {h:'Antibiotics within 60 minutes (no doctor or NP available)',items:[
+  {t:'Cultures first, but don’t delay',s:'ed'},
+  {t:'Dexamethasone 0.15 mg/kg IV (max 10 mg) just before ceftriaxone 50 mg/kg IV/IM (max 2 g)',s:'ed',pri:1},
+  {t:'Plus aciclovir IV: 20 mg/kg (1–3 months), 15 mg/kg (3 months–12 years), 10 mg/kg (12+)',s:'ed'},
+  {t:'Severe penicillin allergy: moxifloxacin 10 mg/kg (max 400 mg) instead of ceftriaxone',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'FBC, UEC, blood cultures, LFT, coags, glucose, CRP or procalcitonin, VBG with lactate',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Children 4 weeks to 15 years with signs of meningitis or encephalitis.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Contact with infection; rapid onset; under 6 months; multi-resistant organism alert</li><li>Altered consciousness, photophobia, seizure, irritability, focal signs</li><li>Bulging fontanelle, high-pitched cry, apnoea</li><li>Neck stiffness; non-blanching rash</li></ul>`,
+medNote:'Weight is mandatory. Standard ECAT steps also apply: paracetamol 15 mg/kg, ibuprofen 10 mg/kg (3 months+), ondansetron by weight, glucose gel by age for low BGL. Shaded ECAT sections need extra education.',
+meds:[['Dexamethasone','0.15 mg/kg, max 10 mg','IV','Before antibiotics','ed'],
+['Ceftriaxone','50 mg/kg, max 2 g','IV/IM','Once','ed'],
+['Aciclovir','10–20 mg/kg by age','IV','Once','ed'],
+['Moxifloxacin','10 mg/kg, max 400 mg','IV','Severe allergy','ed'],
+['Midazolam','0.15 mg/kg IV/IM or 0.3 mg/kg buccal/IN','As listed','Seizure','ed']],
+calc:{start:20,note:'Hospital doses by weight.',fn:w=>[{hot:1,label:'Saline 10 mL/kg (max 1 L)',value:`${Math.min(Math.round(w*10),1000)} mL`,note:'Shock bolus.'},{label:'Dexamethasone 0.15 mg/kg (max 10)',value:`${Math.min(Math.round(w*1.5)/10,10)} mg`,note:'Before antibiotics.'},{label:'Ceftriaxone 50 mg/kg (max 2 g)',value:`${Math.min(Math.round(w*50),2000)} mg`,note:'Once.'},{label:'Aciclovir 15 mg/kg (3 months–12 years)',value:`${Math.round(w*15)} mg`,note:'20 mg/kg under 3 months; 10 mg/kg 12+.'}]}
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

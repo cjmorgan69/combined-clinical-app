@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compromising bradycardia (adult) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Compromising bradycardia (adult)',
+crumb:'Hospital only (adults) › Compromising bradycardia (adult)',
+code:'HOS-A3.3 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Compromising bradycardia, A3.3',url:'https://aci.health.nsw.gov.au/ecat/adult/compromising-bradycardia',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'Monitor',items:[
+  {t:'Continuous cardiac monitoring; consider monitoring through defibrillator pads with pads applied',s:'ed',pri:1},
+  {t:'Lie flat as tolerated; oxygen to SpO2 over 93%',s:'ed'},
+  {t:'IV access; BP every 5–10 minutes until stable',s:'ed'},
+  {t:'Serial ECGs and rhythm strips to help interpret the rhythm',s:'ed'}]},
+ {h:'SBP under 90 or poor perfusion',alert:1,items:[
+  {t:'12-lead ECG',s:'ed'},
+  {t:'ALS2-accredited nurses: atropine 0.6 mg IV/IO every 3–5 minutes to keep HR over 60 and SBP over 90; max 3 mg',s:'ed',pri:1},
+  {t:'Still SBP under 90: saline 250 mL every 10 minutes, up to 1000 mL',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'CXR',s:'ed'},
+  {t:'FBC, UEC, Ca/Mg/PO4; VBG for urgent potassium',s:'ed'},
+  {t:'Troponin if ACS is possible',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Adults with a heart rate under 40 and symptoms such as dizziness, syncope, chest pain or low blood pressure.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Cardiac device, heart failure, pregnancy, recent head injury</li><li>Altered consciousness, syncope, dizziness, breathlessness</li><li>Chest pain, sweating, SBP under 90, seizure-like activity</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[['Atropine','0.6 mg, max 3 mg total','IV/IO','Every 3–5 min (ALS2 nurses)','ed'],
+['Sodium chloride 0.9%','250 mL, max 1000 mL','IV/IO','Every 10 min if SBP < 90','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

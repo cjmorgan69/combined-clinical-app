@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presyncope or syncope (adult) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Presyncope or syncope (adult)',
+crumb:'Hospital only (adults) › Presyncope or syncope (adult)',
+code:'HOS-A4.4 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Presyncope or syncope, A4.4',url:'https://aci.health.nsw.gov.au/ecat/adult/presyncope-or-syncope',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'Assess',items:[
+  {t:'Lie flat if blood pressure keeps dropping on standing',s:'ed'},
+  {t:'Protect the C-spine if injured',s:'ed'},
+  {t:'12-lead ECG; ACS signs: switch to chest pain protocol',s:'ed',pri:1},
+  {t:'Blood pressure in both arms (escalate if over 20 mmHg apart); lying and standing BP and HR',s:'ed'},
+  {t:'Hypotensive and bradycardic: switch to bradycardia protocol',s:'ed'},
+  {t:'Serial ECGs may be needed: discuss with a doctor or NP',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'FBC, UEC; urinalysis',s:'ed'},
+  {t:'βHCG if of child-bearing age; other tests as indicated',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Adults with a brief loss of consciousness, or warning symptoms, followed by full spontaneous recovery.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Over 65; structural or coronary heart disease; known AAA; known arrhythmia</li><li>Syncope on exertion, lying or sitting; palpitations first; family history of sudden cardiac death</li><li>Severe anaemia; sudden headache</li><li>Persistent hypotension, arrhythmia, chest pain, confusion</li><li>Suspected AAA, GI bleed, PE or ectopic pregnancy; head injury</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

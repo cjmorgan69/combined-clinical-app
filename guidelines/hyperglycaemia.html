@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyperglycaemia with dehydration (adult) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Hyperglycaemia with dehydration (adult)',
+crumb:'Hospital only (adults) › Hyperglycaemia with dehydration (adult)',
+code:'HOS-A5.2 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Hyperglycaemia with dehydration, A5.2',url:'https://aci.health.nsw.gov.au/ecat/adult/hyperglycaemia-with-dehydration',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'Fluids',alert:1,items:[
+  {t:'Saline 1000 mL IV over 60 minutes once (caution in heart failure or dialysis)',s:'ed',pri:1},
+  {t:'Shock: saline 250 mL boluses; no response: think of sepsis or a cardiac cause',s:'ed'},
+  {t:'Strict fluid balance',s:'ed'}]},
+ {h:'Glucose and ketones',items:[
+  {t:'Measure BGL and ketones; ketones over 3.0 mmol/L: escalate immediately, consider DKA',s:'ed'},
+  {t:'Insulin pump: check the line for kinks; re-site if the patient can',s:'ed'},
+  {t:'Deep sighing (Kussmaul) breathing is a sign of severe DKA',s:'ed'},
+  {t:'GCS at least hourly',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'FBC, UEC, LFT, VBG, Ca/Mg/PO4, glucose, serum ketones; urinalysis',s:'ed'},
+  {t:'Blood cultures if temperature under 35 °C or over 38.5 °C; βHCG if of child-bearing age',s:'ed'},
+  {t:'CXR if a chest or cardiac cause is suspected',s:'ed'},
+  {t:'Thiamine 300 mg before glucose if at risk of deficiency',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Adults with BGL over 15 mmol/L and at least one sign of dehydration or a red flag.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Cardiac disease; poorly controlled diabetes</li><li>Altered consciousness, Kussmaul breathing, fever</li><li>CRT 3 seconds or more, tachycardia, hypotension</li><li>pH under 7.3; ketones over 1.0 mmol/L</li><li>Possible underlying cause such as AMI, pneumonia, sepsis or acute abdomen</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[['Sodium chloride 0.9%','1000 mL over 60 min','IV','Once','ed'],
+['Thiamine','300 mg','IV/IM','Once, if at risk','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulled elbow reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Pulled elbow',
+crumb:'Hospital only (children) › Pulled elbow',
+code:'HOS-P9.2 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline. If there is deformity, swelling or bony tenderness, see Fractures and Joint dislocations.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Pulled elbow, P9.2',url:'https://aci.health.nsw.gov.au/ecat/paediatric/pulled-elbow',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 1 to 5 years'}],
+guide:[
+ {h:'Reduce',items:[
+  {t:'Trained nurses may make one attempt, by hyperpronation-flexion or supination-flexion',s:'ed',pri:1},
+  {t:'Still not using the arm afterwards: wait for doctor, NP or physio review',s:'ed'}]},
+ {h:'Watch for',items:[
+  {t:'History that doesn’t fit the child’s development: consider non-accidental injury',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Children 1 to 5 years with a likely pulled elbow, often after a pull on the arm, and no deformity, swelling or bruising.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Delayed presentation</li><li>History inconsistent or not matching developmental age</li><li>Bony tenderness; red, hot or swollen elbow</li><li>Deformity; neurovascular compromise; severe pain at rest</li></ul>`,
+medNote:'Weight is mandatory. Standard ECAT steps also apply: paracetamol 15 mg/kg, ibuprofen 10 mg/kg (3 months+), ondansetron by weight, glucose gel by age for low BGL. Shaded ECAT sections need extra education.',
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

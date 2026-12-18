@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neutropenic sepsis or febrile neutropenia (child) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Neutropenic sepsis or febrile neutropenia (child)',
+crumb:'Hospital only (children) › Neutropenic sepsis or febrile neutropenia (child)',
+code:'HOS-P3.4 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline. Related: Sepsis (paediatric) combined page.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Neutropenic sepsis or febrile neutropenia, P3.4',url:'https://aci.health.nsw.gov.au/ecat/paediatric/febrile-neutropenia',meta:'NSW ACI Paediatric ECAT · Oct 2026, review due 2030 · 4 weeks to 15 years'}],
+guide:[
+ {h:'First',items:[
+  {t:'Protective isolation; follow the child’s neutropenia plan',s:'ed',pri:1},
+  {t:'Access the central line if trained, and/or insert an IV',s:'ed'},
+  {t:'Strict fluid balance',s:'ed'}]},
+ {h:'Shock',alert:1,items:[
+  {t:'Saline 20 mL/kg IV/IO once (max 1000 mL) and give antibiotics',s:'ed'}]},
+ {h:'Antibiotics within 60 minutes (no doctor or NP available)',items:[
+  {t:'Cultures first (each central line lumen) but don’t delay',s:'ed'},
+  {t:'No allergy: piperacillin + tazobactam 100 mg/kg (max 4 g piperacillin)',s:'ed',pri:1},
+  {t:'Non-severe penicillin allergy: cefepime 50 mg/kg (max 2 g); severe or uncertain allergy: meropenem 40 mg/kg (max 2 g)',s:'ed'},
+  {t:'MRSA risk or central line: add vancomycin 15 mg/kg (max 900 mg)',s:'ed'},
+  {t:'Shock only: gentamicin or tobramycin 7 mg/kg (max 560 mg)',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'FBC, UEC, LFT, VBG, Ca/Mg/PO4, group and hold, blood cultures',s:'ed'},
+  {t:'CXR if chest source or source unclear',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Children who had chemotherapy or immunotherapy in the last 30 days and are unwell, with or without fever.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Bone marrow transplant or cellular therapy; indwelling device</li><li>Concurrent chemo, immunotherapy or radiotherapy; recent surgery or wound</li><li>Parent or clinician concern; multi-resistant organism alert</li><li>Floppy, grunting, fast breathing, hypoxia, poor perfusion, tachycardia</li><li>Hypotension (late); abdominal pain or rigidity; non-blanching rash</li></ul>`,
+medNote:'Weight is mandatory. Standard ECAT steps also apply: paracetamol 15 mg/kg, ibuprofen 10 mg/kg (3 months+), ondansetron by weight, glucose gel by age for low BGL. Shaded ECAT sections need extra education.',
+meds:[['Piperacillin + tazobactam','100 mg/kg (piperacillin), max 4 g','IV','Once','ed'],
+['Cefepime','50 mg/kg, max 2 g','IV','Non-severe allergy','ed'],
+['Meropenem','40 mg/kg, max 2 g','IV','Severe allergy','ed'],
+['Vancomycin','15 mg/kg, max 900 mg','IV','MRSA risk or CVAD','ed'],
+['Gentamicin or tobramycin','7 mg/kg, max 560 mg','IV','Shock only','ed'],
+['Sodium chloride 0.9%','20 mL/kg, max 1000 mL','IV/IO','Shock, once','ed']],
+calc:{start:20,note:'Hospital doses by weight.',fn:w=>[{hot:1,label:'Saline 20 mL/kg (max 1 L)',value:`${Math.min(Math.round(w*20),1000)} mL`,note:'Shock, once.'},{label:'Piperacillin 100 mg/kg (max 4 g)',value:`${Math.min(Math.round(w*100),4000)} mg`,note:'No allergy.'},{label:'Cefepime 50 mg/kg (max 2 g)',value:`${Math.min(Math.round(w*50),2000)} mg`,note:'Non-severe allergy.'},{label:'Meropenem 40 mg/kg (max 2 g)',value:`${Math.min(Math.round(w*40),2000)} mg`,note:'Severe allergy.'},{label:'Vancomycin 15 mg/kg (max 900 mg)',value:`${Math.min(Math.round(w*15),900)} mg`,note:'MRSA risk or CVAD.'},{label:'Gentamicin 7 mg/kg (max 560 mg)',value:`${Math.min(Math.round(w*7),560)} mg`,note:'Shock only.'}]}
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afebrile loin pain (adult) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Afebrile loin pain (adult)',
+crumb:'Hospital only (adults) › Afebrile loin pain (adult)',
+code:'HOS-A7.2 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Afebrile loin pain, A7.2',url:'https://aci.health.nsw.gov.au/ecat/adult/afebrile-loin-pain',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'Renal colic',items:[
+  {t:'Indometacin 100 mg PR once, or ketorolac 10 mg IM once (check renal and hepatic function)',s:'ed',pri:1},
+  {t:'Plus the standard pain ladder as needed',s:'ed'}]},
+ {h:'Also',items:[
+  {t:'Fever: consider the sepsis protocol',s:'ed'},
+  {t:'Bladder scan if retention is a concern',s:'ed'},
+  {t:'ECG if observations are abnormal',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'FBC, UEC; urinalysis; INR if on warfarin',s:'ed'},
+  {t:'Imaging only on medical or NP request',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Adults without fever who have loin or flank pain.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Previous abdominal, urological or gynaecological surgery; female of child-bearing age; pregnancy</li><li>Over 50; known aortic aneurysm; recent trauma</li><li>Dizziness, syncope, hypotension; distended or rigid abdomen</li><li>Urinary retention; fever; severe pain not settling with analgesia</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[['Indometacin','100 mg','PR','Renal colic, once','ed'],
+['Ketorolac','10 mg','IM','Renal colic, once','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

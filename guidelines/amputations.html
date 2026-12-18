@@ -15,12 +15,13 @@ window.G={
 title:'Amputations',
 crumb:'Trauma › Amputations',
 code:'TRA-001 · prototype v0.6',
-intro:'Merges the ambulance amputation guideline (bleeding control, tourniquet rules, storing the part) with the amputation steps in the hospital ED nurse traumatic injury and isolated limb injury protocols (16 and over).',
+intro:'Merges the ambulance amputation guideline (bleeding control, tourniquet rules, storing the part) with the amputation steps in the hospital ED nurse traumatic injury and isolated limb injury protocols (16 and over). Children in hospital follow the amputation steps in ECAT P9.1.',
 noMatch:'ECAT has no separate amputation protocol; hospital steps come from A12.3 Traumatic injury and A9.3 Isolated limb injury.',
 sources:[
  {s:'ph',name:'Amputations, CPG-003-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/trauma/page/amputations-p',meta:'SA Ambulance Service · v3.1, 29 Apr 2015'},
  {s:'ed',name:'Traumatic injury, A12.3',url:'https://aci.health.nsw.gov.au/ecat/adult/traumatic-injury',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over'},
- {s:'ed',name:'Isolated limb injury, A9.3',url:'https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over'}],
+ {s:'ed',name:'Isolated limb injury, A9.3',url:'https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over'},
+ {s:'ed',name:'Isolated limb injury, P9.1',url:'https://aci.health.nsw.gov.au/ecat/paediatric/isolated-limb-injury',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
 guide:[
  {h:'Bleeding',alert:1,items:[
   {t:'Direct pressure (and elevation)'},
@@ -38,7 +39,13 @@ guide:[
   {t:'Consider clinical support; pain per CPG-021-P',s:'ph'},
   {t:'Pain 7–10: fentanyl 50 microg IV/IN (65+: 25), morphine, or methoxyflurane',s:'ed'},
   {t:'Consider tetanus booster',s:'ed'},
-  {t:'Transport and notify; consider Major Trauma CPG-139-P',s:'ph'}]}],
+  {t:'Transport and notify; consider Major Trauma CPG-139-P',s:'ph'}]},
+ {h:'Children in hospital (P9.1)',items:[
+  {t:'Complete amputation: wrap the part in saline-soaked gauze, put in a clean bag, then inside a second bag of ice slurry (never directly in the slurry)',s:'ed',pri:1},
+  {t:'Partial amputation: neurovascular check; irrigate; saline-soaked dressing',s:'ed'},
+  {t:'Ask the radiographer to include the amputated part in the x-ray',s:'ed'},
+  {t:'Escalate urgently (CERS)',s:'ed'},
+  {t:'Pain: paracetamol 15 mg/kg and/or ibuprofen 10 mg/kg; oxycodone 0.1 mg/kg (max 5 mg) for moderate; severe: fentanyl IN 1.5 microg/kg (12 months+, max 75 microg) or morphine IV 0.1 mg/kg (max 5 mg), each repeat once',s:'ed'}]}],
 prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
 <h2>Aim: save the part</h2><p>Complete amputation needs care aimed at possible reattachment. Partial amputations can bleed heavily. ${T('ph')}</p>
 <h2>Tourniquets are a last resort</h2><p>Direct pressure and elevation control most external bleeding. Use a tourniquet only for life-threatening bleeding that pressure can’t control. ${T('ph')}</p>`,
@@ -52,7 +59,16 @@ meds:[
  ['Morphine (H, R)','5 mg (65+: 2.5), max 10 (65+: 5)','IV/IM','Pain 7–10','ed'],
  ['Methoxyflurane (R)','3 mL','Inhaled','Pain 7–10, once','ed'],
  ['Oxycodone IR (H, R)','5 mg (65+: 2.5)','Oral','Pain 4–6','ed'],
- ['dTpa vaccine','0.5 mL','IM','Tetanus-prone wound','ed']],
+ ['dTpa vaccine','0.5 mL','IM','Tetanus-prone wound','ed'],
+['Paracetamol (child)','15 mg/kg, max 1000 mg','Oral','Once','ed'],
+['Fentanyl (child)','1.5 microg/kg, max 75 microg; total 3 microg/kg or 150 microg','IN','12 months+, pain 7–10, repeat once','ed'],
+['Morphine (child)','0.1 mg/kg, max 5 mg; total 0.2 mg/kg or 10 mg (1–12 months 0.05 mg/kg)','IV','Pain 7–10, repeat once','ed']],
+calc:{start:20,note:'Hospital paediatric analgesia (P9.1).',fn:w=>[
+ {hot:1,label:'Paracetamol 15 mg/kg (max 1 g)',value:`${Math.min(Math.round(w*15),1000)} mg`,note:'Oral.'},
+ {label:'Ibuprofen 10 mg/kg (max 400 mg)',value:`${Math.min(Math.round(w*10),400)} mg`,note:'3 months and over.'},
+ {label:'Oxycodone 0.1 mg/kg (max 5 mg)',value:`${Math.min(w*0.1,5).toFixed(1)} mg`,note:'12 months and over.'},
+ {hot:1,label:'Fentanyl IN 1.5 microg/kg (max 75)',value:`${Math.min(Math.round(w*1.5),75)} microg`,note:`Total max ${Math.min(Math.round(w*3),150)} microg.`},
+ {label:'Morphine IV 0.1 mg/kg (max 5 mg)',value:`${Math.min(w*0.1,5).toFixed(1)} mg`,note:`Total max ${Math.min(w*0.2,10).toFixed(1)} mg.`}]},
 diffs:[
  ['Storing the part','sealed bag in ice-cooled water','saline gauze, double bag, ice slurry'],
  ['Tourniquet','apply, time, don’t remove','leave on until trauma team advises']]

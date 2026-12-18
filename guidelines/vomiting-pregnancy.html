@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nausea and vomiting in pregnancy reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Nausea and vomiting in pregnancy',
+crumb:'Hospital only (adults) › Nausea and vomiting in pregnancy',
+code:'HOS-A7.5 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline. The SAAS Nausea and vomiting page covers antiemetics pre-hospital.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Nausea and vomiting in pregnancy, A7.5',url:'https://aci.health.nsw.gov.au/ecat/adult/nausea-and-vomiting-in-pregnancy',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over, under 20 weeks'}],
+guide:[
+ {h:'Score severity',items:[
+  {t:'Complete the PUQE-24 score (hours of nausea, vomits and retches in 24 hours, each scored 1–5)',s:'ed',pri:1},
+  {t:'Record weight: loss over 5% means more severe illness',s:'ed'}]},
+ {h:'Rehydrate by score',items:[
+  {t:'Mild (6 or less): oral rehydration solution 0.5 mL/kg every 5 minutes, or a fluid of choice',s:'ed'},
+  {t:'Moderate or severe (7+): saline 1000 mL IV over 1 hour once',s:'ed'},
+  {t:'Moderate or severe: antacid (e.g. Gastrogel) 20 mL orally once',s:'ed'},
+  {t:'Antiemetics as per the standard ECAT section',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'Urinalysis',s:'ed'},
+  {t:'Severe (PUQE over 13) or suspected hyperemesis: bloods as per protocol',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Pregnant people 16 and over, under 20 weeks, with nausea and vomiting only.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Diabetes; first presentation with vomiting in pregnancy</li><li>Altered consciousness, seizure, fast breathing, severe dehydration</li><li>Chest pain or arrhythmia; abdominal or epigastric pain; vomiting blood</li><li>Severe headache or visual change; signs of pre-eclampsia</li><li>Urine output under 80 mL/h for 4 hours; fever; muscle weakness or cramps</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[['Oral rehydration solution','0.5 mL/kg','Oral','Every 5 min','ed'],
+['Sodium chloride 0.9%','1000 mL over 60 min','IV','PUQE 7+, once','ed'],
+['Antacid suspension','20 mL','Oral','Once','ed']],
+calc:{start:60,note:'Hospital oral rehydration.',fn:w=>[{hot:1,label:'ORS 0.5 mL/kg',value:`${Math.round(w*0.5)} mL`,note:'Every 5 minutes (mild).'}]}
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

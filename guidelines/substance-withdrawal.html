@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Substance withdrawal (adult) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Substance withdrawal (adult)',
+crumb:'Hospital only (adults) › Substance withdrawal (adult)',
+code:'HOS-A8.2 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline. Related: Acute behavioural disturbance and Narcotic overdose combined pages.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Substance withdrawal, A8.2',url:'https://aci.health.nsw.gov.au/ecat/adult/substance-withdrawal',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'Environment',items:[
+  {t:'Quiet, calm, safe, private space; de-escalate if agitated',s:'ed'},
+  {t:'Watch intoxicated patients closely; look for aspiration and breathing depression',s:'ed'},
+  {t:'Encourage oral fluids; keep warm',s:'ed'}]},
+ {h:'Treat',items:[
+  {t:'Score symptoms hourly with an opioid or alcohol withdrawal scale',s:'ed'},
+  {t:'Under 65 and not pregnant: diazepam 10 mg orally once; escalate for ongoing care',s:'ed',pri:1},
+  {t:'Thiamine 300 mg IV/IM if alcohol withdrawal or at risk (before glucose)',s:'ed'},
+  {t:'Refer to the drug and alcohol service early',s:'ed'},
+  {t:'Behavioural disturbance: switch to that protocol',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'FBC, UEC, LFT; coags in alcohol withdrawal',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Adults with actual or likely alcohol or drug withdrawal.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Frequent presentations; past severe withdrawal or seizures</li><li>Recent heavy use; polysubstance use; pregnancy</li><li>Over 65 (over 55 if Aboriginal or Torres Strait Islander)</li><li>Altered consciousness, seizures, hallucinations, trauma</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[['Diazepam','10 mg','Oral','Once, under 65 and not pregnant','ed'],
+['Thiamine','300 mg','IV/IM','Once, if at risk','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

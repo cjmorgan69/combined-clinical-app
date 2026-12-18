@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acute lower back pain (adult) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Acute lower back pain (adult)',
+crumb:'Hospital only (adults) › Acute lower back pain (adult)',
+code:'HOS-A9.1 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Acute lower back pain, A9.1',url:'https://aci.health.nsw.gov.au/ecat/adult/acute-lower-back-pain',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over, no trauma activation'}],
+guide:[
+ {h:'Pain',items:[
+  {t:'Paracetamol and an NSAID first; non-drug measures',s:'ed',pri:1},
+  {t:'Severe pain (7–10): ketorolac 10 mg IM once is an option',s:'ed'},
+  {t:'Bladder scan to check for retention',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'Urinalysis',s:'ed'},
+  {t:'Signs of infection or fever: further bloods as per protocol',s:'ed'},
+  {t:'Imaging only on medical or NP request',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Adults with acute lower back pain who don’t meet trauma criteria.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>IV drug use (epidural abscess risk); cancer treatment or history of cancer with new pain</li><li>Immunosuppressed or on steroids; pregnancy; unexplained weight loss</li><li>Suspected aortic aneurysm or dissection; hypotension</li><li>Cauda equina signs; reduced sensation; pain in both legs</li><li>Severe pain not settling; fever</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[['Ketorolac','10 mg','IM','Pain 7–10, once','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

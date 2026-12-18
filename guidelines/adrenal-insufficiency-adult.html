@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adrenal insufficiency (adult) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Adrenal insufficiency (adult)',
+crumb:'Hospital only (adults) › Adrenal insufficiency (adult)',
+code:'HOS-A5.1 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline. Use alongside the protocol for the presenting problem.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Adrenal insufficiency, A5.1',url:'https://aci.health.nsw.gov.au/ecat/adult/adrenal-insufficiency',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'Hydrocortisone first',alert:1,items:[
+  {t:'Document a full set of observations first',s:'ed'},
+  {t:'Give hydrocortisone per the patient’s management plan, even if already given pre-hospital; no plan: 100 mg IV or IM once',s:'ed',pri:1},
+  {t:'Don’t delay: use IM if there’s no IV access',s:'ed'}]},
+ {h:'Then',items:[
+  {t:'Treat the presenting problem with a second ECAT protocol',s:'ed'},
+  {t:'Tests: FBC, UEC, VBG, glucose',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Adults with known adrenal insufficiency who present unwell.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Management plan not reviewed in 12 months; recent or long-term oral steroids</li><li>Drowsiness, confusion, altered consciousness, pallor, seizures</li><li>Diarrhoea and vomiting, dehydration, hypoglycaemia, major injury</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[['Hydrocortisone','per plan, or 100 mg','IV (IM if no IV)','Once','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

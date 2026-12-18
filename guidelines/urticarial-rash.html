@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urticarial rash (child) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Urticarial rash (child)',
+crumb:'Hospital only (children) › Urticarial rash (child)',
+code:'HOS-P11.2 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline. Breathing or circulation signs: see Anaphylaxis.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Urticarial rash, P11.2',url:'https://aci.health.nsw.gov.au/ecat/paediatric/urticarial-rash',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
+guide:[
+ {h:'Care',items:[
+  {t:'Remove any obvious trigger; check the mouth',s:'ed'},
+  {t:'Non-blanching petechial or purpuric rash: escalate',s:'ed',pri:1},
+  {t:'Antihistamine, once daily: desloratadine 1 mg (6–12 months), 1.25 mg (1–6 years), 2.5 mg (6–12 years), 5 mg (12+); or loratadine 10 mg if 12+, over 30 kg and can swallow tablets',s:'ed'},
+  {t:'Cool compress; avoid aspirin, NSAIDs and topical steroids',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Children 4 weeks to 15 years with hives and no breathing or anaphylaxis symptoms.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Past anaphylaxis; under 6 months</li><li>Fever over 5 days; hives for over 6 weeks</li><li>Unwell; non-blanching rash; bruising</li><li>Painful rather than itchy lesions; joint pain or swelling; mouth or eye involvement</li></ul>`,
+medNote:'Weight is mandatory. Standard ECAT steps also apply: paracetamol 15 mg/kg, ibuprofen 10 mg/kg (3 months+), ondansetron by weight, glucose gel by age for low BGL. Shaded ECAT sections need extra education.',
+meds:[['Desloratadine','1–5 mg by age','Oral','Once daily','ed'],
+['Loratadine','10 mg (12+, over 30 kg)','Oral','Once daily','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

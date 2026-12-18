@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdominal pain (adult) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Abdominal pain (adult)',
+crumb:'Hospital only (adults) › Abdominal pain (adult)',
+code:'HOS-A7.1 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Abdominal pain, A7.1',url:'https://aci.health.nsw.gov.au/ecat/adult/abdominal-pain',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'Care',items:[
+  {t:'Offer analgesia and nausea treatment to everyone; definitive treatment depends on the diagnosis',s:'ed',pri:1},
+  {t:'Stool chart; check any stoma bag output',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'FBC, UEC; urinalysis',s:'ed'},
+  {t:'βHCG if of child-bearing age',s:'ed'},
+  {t:'Imaging only on medical or NP request',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Adults with abdominal pain or discomfort.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Bleeding disorder, anticoagulant or antiplatelet; over 50; known AAA or cardiac disease</li><li>Recent abdominal or gynaecological surgery; pregnancy</li><li>Syncope, bilious vomiting, severe pain or guarding, peritonism, rigid or distended abdomen, mass</li><li>Abdominal trauma; signs of GI bleeding; possible ectopic pregnancy</li><li>Inguinoscrotal pain or swelling; fever; lethargy</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[['Thiamine','300 mg','IV/IM','Once, if at risk','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

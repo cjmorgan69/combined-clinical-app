@@ -15,11 +15,12 @@ window.G={
 title:'Joint dislocations',
 crumb:'Trauma › Dislocations',
 code:'TRA-006 · prototype v0.6',
-intro:'Merges the ambulance joint dislocation guideline (only lateral patellar dislocations reduced pre-hospital) with the hospital ED nurse isolated limb injury protocol (16 and over), which covers splinting, neurovascular checks and pain relief but not reduction.',
+intro:'Merges the ambulance joint dislocation guideline (only lateral patellar dislocations reduced pre-hospital) with the hospital ED nurse isolated limb injury protocol (16 and over), which covers splinting, neurovascular checks and pain relief but not reduction. Children in hospital follow ECAT P9.1.',
 noMatch:'ECAT has no dislocation protocol; hospital steps come from A9.3 Isolated limb injury, which lists dislocation as a red flag.',
 sources:[
  {s:'ph',name:'Joint Dislocations, CPG-142-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/trauma/page/joint-dislocations-p',meta:'SA Ambulance Service · v1.0, 20 Oct 2020 · reduction procedure CPPRO-030'},
- {s:'ed',name:'Isolated limb injury, A9.3',url:'https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over'}],
+ {s:'ed',name:'Isolated limb injury, A9.3',url:'https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over'},
+ {s:'ed',name:'Isolated limb injury, P9.1',url:'https://aci.health.nsw.gov.au/ecat/paediatric/isolated-limb-injury',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years · excludes hip, pelvis, pulled elbow'}],
 guide:[
  {h:'First',alert:1,items:[
   {t:'New neurological symptoms with a dislocation are time critical: consult EOC clinician for SAAS medical practitioner advice',s:'ph',pri:1},
@@ -41,7 +42,13 @@ guide:[
   {t:'Ice where appropriate',s:'ed'}]},
  {h:'Tests',items:[
   {t:'X-ray as indicated (Ottawa ankle and knee rules)',s:'ed'},
-  {t:'Group and hold if bleeding; INR if on warfarin',s:'ed'}]}],
+  {t:'Group and hold if bleeding; INR if on warfarin',s:'ed'}]},
+ {h:'Children in hospital (P9.1)',items:[
+  {t:'Remove jewellery and tight clothing; firm splint or sling over the joints above and below; ice where suitable',s:'ed'},
+  {t:'Regular neurovascular checks: pain, sensation, movement, pulses, colour, warmth, swelling, capillary refill',s:'ed'},
+  {t:'Open fracture: irrigate and cover with saline-soaked dressing; don’t push bone back; stabilise; escalate urgently',s:'ed',pri:1},
+  {t:'Mid-shaft femur: traction splint with neurovascular checks before and after',s:'ed'},
+  {t:'Pain: paracetamol 15 mg/kg and/or ibuprofen 10 mg/kg; oxycodone 0.1 mg/kg (max 5 mg) for moderate; severe: fentanyl IN 1.5 microg/kg (12 months+, max 75 microg) or morphine IV 0.1 mg/kg (max 5 mg), each repeat once',s:'ed'}]}],
 prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
 <h2>Reduction carries risk</h2><p>Assessment and reduction can cause or worsen musculoskeletal and neurovascular injury. Most dislocations need x-rays before and after reduction, and always a thorough neurovascular check. ${T('ph')}</p>
 <h2>Splinting</h2><p>Elevation and splinting reduce movement and pain and protect against further neurovascular damage. ${T('ed')}</p>
@@ -58,10 +65,22 @@ meds:[
  ['Oxycodone IR (H, R)','5 mg (65+: 2.5), max 10 (65+: 5)','Oral','Pain 4–6','ed'],
  ['Fentanyl (H, R)','50 microg (65+: 25), max 100 (65+: 50)','IV/IN','Pain 7–10','ed'],
  ['Morphine (H, R)','5 mg (65+: 2.5), max 10 (65+: 5)','IV/IM','Pain 7–10','ed'],
- ['Methoxyflurane (R)','3 mL','Inhaled','Pain 7–10, once','ed']],
+ ['Methoxyflurane (R)','3 mL','Inhaled','Pain 7–10, once','ed'],
+['Paracetamol (child)','15 mg/kg, max 1000 mg','Oral','Once','ed'],
+['Ibuprofen (child)','10 mg/kg, max 400 mg (3 months+)','Oral','Once','ed'],
+['Oxycodone IR (child)','0.1 mg/kg, max 5 mg (1–12 months 0.05 mg/kg, max 0.5 mg)','Oral','Pain 4–6, once','ed'],
+['Fentanyl (child)','1.5 microg/kg, max 75 microg; total 3 microg/kg or 150 microg','IN','12 months+, pain 7–10, repeat once','ed'],
+['Morphine (child)','0.1 mg/kg, max 5 mg; total 0.2 mg/kg or 10 mg (1–12 months 0.05 mg/kg)','IV','Pain 7–10, repeat once','ed']],
+calc:{start:20,note:'Hospital paediatric analgesia (P9.1).',fn:w=>[
+ {hot:1,label:'Paracetamol 15 mg/kg (max 1 g)',value:`${Math.min(Math.round(w*15),1000)} mg`,note:'Oral.'},
+ {label:'Ibuprofen 10 mg/kg (max 400 mg)',value:`${Math.min(Math.round(w*10),400)} mg`,note:'3 months and over.'},
+ {label:'Oxycodone 0.1 mg/kg (max 5 mg)',value:`${Math.min(w*0.1,5).toFixed(1)} mg`,note:'12 months and over.'},
+ {hot:1,label:'Fentanyl IN 1.5 microg/kg (max 75)',value:`${Math.min(Math.round(w*1.5),75)} microg`,note:`Total max ${Math.min(Math.round(w*3),150)} microg.`},
+ {label:'Morphine IV 0.1 mg/kg (max 5 mg)',value:`${Math.min(w*0.1,5).toFixed(1)} mg`,note:`Total max ${Math.min(w*0.2,10).toFixed(1)} mg.`}]},
 diffs:[
  ['Reduction','lateral patella only (others on medical advice)','not in nurse protocol'],
- ['Pain','short-acting agents preferred','pain-score ladder']]
+ ['Pain','short-acting agents preferred','pain-score ladder'],
+['Children in hospital','same guideline','P9.1 Isolated limb injury']]
 };
 </script>
 <script src="../assets/app.js"></script>

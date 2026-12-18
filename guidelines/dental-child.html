@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dental presentations (child) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Dental presentations (child)',
+crumb:'Hospital only (children) › Dental presentations (child)',
+code:'HOS-P10.1 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Dental presentations, P10.1',url:'https://aci.health.nsw.gov.au/ecat/paediatric/dental-presentations',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
+guide:[
+ {h:'Knocked-out adult tooth',items:[
+  {t:'Urgent: best within 60 minutes',s:'ed',pri:1},
+  {t:'Hold by the crown, rinse with saline, reinsert, bite on gauze',s:'ed'},
+  {t:'Or store in dairy milk or saline',s:'ed'},
+  {t:'Baby teeth are not reinserted',s:'ed'},
+  {t:'Tooth not found: think of swallowed, inhaled or embedded',s:'ed'}]},
+ {h:'Other injuries',items:[
+  {t:'Fractured tooth: fragments in milk; exposed pink pulp is painful, give analgesia',s:'ed'},
+  {t:'Pushed-in or displaced teeth: analgesia and dental review',s:'ed'},
+  {t:'Breathing difficulty after injury may mean an inhaled tooth',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Children 4 weeks to 15 years with a dental injury or dental pain.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Late presentation; recent dental surgery</li><li>Uncontrolled bleeding; head strike with loss of consciousness; neck injury; facial fracture</li><li>Airway problems or inhaled tooth</li><li>Face or neck swelling, trouble swallowing or opening the mouth</li><li>Sepsis signs or fever</li></ul>`,
+medNote:'Weight is mandatory. Standard ECAT steps also apply: paracetamol 15 mg/kg, ibuprofen 10 mg/kg (3 months+), ondansetron by weight, glucose gel by age for low BGL. Shaded ECAT sections need extra education.',
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

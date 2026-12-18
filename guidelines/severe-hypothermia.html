@@ -15,11 +15,12 @@ window.G={
 title:'Severe hypothermia',
 crumb:'Environmental › Hypothermia',
 code:'ENV-001 · prototype v0.8',
-intro:'The ambulance severe hypothermia guideline, with the hospital rewarming steps from the ED nurse immersion or submersion protocol. ECAT has no stand-alone hypothermia protocol.',
-noMatch:'No stand-alone NSW ECAT hypothermia protocol. The rewarming and escalation steps shown come from A12.2 Immersion or submersion episode.',
+intro:'The ambulance severe hypothermia guideline, with the hospital rewarming steps from the ED nurse immersion or submersion protocol. ECAT has no stand-alone hypothermia protocol. Children’s rewarming steps come from ECAT P12.2.',
+noMatch:'No stand-alone NSW ECAT hypothermia protocol. The rewarming and escalation steps shown come from A12.2 (adults) and P12.2 (children) Immersion or submersion episode.',
 sources:[
  {s:'ph',name:'Severe Hypothermia, CPG-010-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/environmental/page/severe-hypothermia-p',meta:'SA Ambulance Service · v4.0, 22 Aug 2018'},
- {s:'ed',name:'Immersion or submersion episode, A12.2',url:'https://aci.health.nsw.gov.au/ecat/adult/immersion-or-submersion',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over · rewarming steps only'}],
+ {s:'ed',name:'Immersion or submersion episode, A12.2',url:'https://aci.health.nsw.gov.au/ecat/adult/immersion-or-submersion',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over · rewarming steps only'},
+ {s:'ed',name:'Immersion or submersion episode, P12.2',url:'https://aci.health.nsw.gov.au/ecat/paediatric/immersion-or-submersion-episode',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
 guide:[
  {h:'Stop further heat loss',items:[
   {t:'Handle gently: severely hypothermic patients can be very unstable'},
@@ -37,11 +38,20 @@ guide:[
   {t:'Request clinical support; transport under CPR and notify',s:'ph'},
   {t:'Arrest in hospital: switch to cardiorespiratory arrest protocol',s:'ed'}]},
  {h:'Transport',items:[
-  {t:'Transport and notify receiving facility',s:'ph'}]}],
+  {t:'Transport and notify receiving facility',s:'ph'}]},
+ {h:'Children after immersion (P12.2)',items:[
+  {t:'Priorities: oxygenation, preventing aspiration, stabilising temperature',s:'ed'},
+  {t:'Measure core temperature; remove wet clothing; blankets or warmed room; consider forced-air warming',s:'ed'},
+  {t:'Under 34 °C: external and internal rewarming together, including warmed IV fluids and humidified oxygen',s:'ed',pri:1},
+  {t:'Avoid unnecessary handling',s:'ed'},
+  {t:'Poor breathing effort: consider non-invasive ventilation and escalate',s:'ed'},
+  {t:'CXR; FBC, UEC, VBG; shock: saline 20 mL/kg once',s:'ed'}]}],
 prin:`<h2>Gentle handling</h2><p>Focus on gentle handling and preventing further heat loss. Standard treatments may not work until the patient is rewarmed. ${T('ph')}</p>
 <h2>Death is hard to confirm</h2><p>Normal signs of death are unreliable when hypothermic. Without obvious signs of death, continue resuscitation until core temperature can be assessed. ${T('ph')}</p>`,
-medNote:'No hypothermia-specific medicines. Arrest drug changes are in the guide.',
-meds:[]
+medNote:'Arrest drug changes are in the guide.',
+meds:[
+['Sodium chloride 0.9% (child)','20 mL/kg, max 1000 mL (warmed if under 34 °C)','IV/IO','Shock, once','ed'],
+['Oxygen','humidified if under 34 °C','Inhaled','As needed','ed']]
 };
 </script>
 <script src="../assets/app.js"></script>

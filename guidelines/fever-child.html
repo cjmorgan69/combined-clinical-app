@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fever (child) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Fever (child)',
+crumb:'Hospital only (children) › Fever (child)',
+code:'HOS-P3.2 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline. Unwell or shocked children go to Sepsis (paediatric).',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Fever, P3.2',url:'https://aci.health.nsw.gov.au/ecat/paediatric/fever',meta:'NSW ACI Paediatric ECAT · Jun 2024, review due Jan 2026 · 4 weeks to 15 years'}],
+guide:[
+ {h:'Switch protocol if',items:[
+  {t:'Wheeze: bronchiolitis or wheeze protocol',s:'ed'},
+  {t:'Barking cough or stridor: croup protocol',s:'ed'},
+  {t:'Unwell, systemic features, or petechial or purpuric rash: sepsis protocol, urgently',s:'ed',pri:1}]},
+ {h:'Care',items:[
+  {t:'Shock: saline 20 mL/kg once (max 1000 mL)',s:'ed'},
+  {t:'Infants under 3 months may be cold or unstable rather than hot',s:'ed'},
+  {t:'Paracetamol or ibuprofen for comfort',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'Urine MC&S',s:'ed'},
+  {t:'Further tests as per protocol',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Children 4 weeks to 15 years with fever or a history of fever.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Under 3 months; fever over 5 days; premature; central line</li><li>Immunosuppressed; previous sepsis; not fully immunised</li><li>Aboriginal, Torres Strait Islander, Pacific Islander or Māori</li><li>Altered consciousness, floppy, stiff neck, bulging fontanelle</li><li>Mottled or blue; CRT 3 seconds or more; non-blanching rash</li><li>Fever over 5 days with Kawasaki features (red tongue, rash, red eyes, swollen hands)</li></ul>`,
+medNote:'Weight is mandatory. Standard ECAT steps also apply: paracetamol 15 mg/kg, ibuprofen 10 mg/kg (3 months+), ondansetron by weight, glucose gel by age for low BGL. Shaded ECAT sections need extra education.',
+meds:[['Sodium chloride 0.9%','20 mL/kg, max 1000 mL','IV/IO','Shock, once','ed']],
+calc:{start:15,note:'Hospital doses by weight.',fn:w=>[{hot:1,label:'Saline 20 mL/kg (max 1 L)',value:`${Math.min(Math.round(w*20),1000)} mL`,note:'Shock, once.'},{label:'Paracetamol 15 mg/kg (max 1 g)',value:`${Math.min(Math.round(w*15),1000)} mg`,note:'For comfort.'}]}
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

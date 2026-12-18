@@ -14,11 +14,12 @@ const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
 window.G={
 title:'Seizures',
 crumb:'Neurological › Seizures',
-code:'NEU-003 · adults · prototype v0.5',
-intro:'Merges the ambulance seizure guideline (weight-based IM midazolam after 5 minutes) with the hospital ED nurse seizure protocol (16 and over; fixed-dose midazolam after 3 minutes). Both allow two benzodiazepine doses in total, counting ambulance doses, before second-line treatment.',
+code:'NEU-003 · adults and children · prototype v0.5',
+intro:'Merges the ambulance seizure guideline (weight-based IM midazolam after 5 minutes) with the hospital ED nurse seizure protocol (16 and over; fixed-dose midazolam after 3 minutes). Both allow two benzodiazepine doses in total, counting ambulance doses, before second-line treatment. Children in hospital follow ECAT P4.4 (weight-based midazolam after 5 minutes).',
 sources:[
  {s:'ph',name:'Seizures, CPG-022-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/neurological/page/seizures-p',meta:'SA Ambulance Service · v6.0, 2 Dec 2024'},
- {s:'ed',name:'Seizures, A4.5',url:'https://aci.health.nsw.gov.au/ecat/adult/seizures',meta:'NSW ACI Adult ECAT · Dec 2023, updated Apr 2024, review due Jan 2026 · 16 and over'}],
+ {s:'ed',name:'Seizures, A4.5',url:'https://aci.health.nsw.gov.au/ecat/adult/seizures',meta:'NSW ACI Adult ECAT · Dec 2023, updated Apr 2024, review due Jan 2026 · 16 and over'},
+ {s:'ed',name:'Seizures, P4.4',url:'https://aci.health.nsw.gov.au/ecat/paediatric/seizures',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
 guide:[
  {h:'First',items:[
   {t:'Protect from injury; maintain the airway; oxygen if actively seizing',sub:[{t:'universal care and life support',s:'ph'}]},
@@ -45,7 +46,15 @@ guide:[
   {t:'FBC, UEC, LFT, Ca/Mg/PO4; discuss antiepileptic drug levels',s:'ed'}]},
  {h:'Transport',items:[
   {t:'Follow the seizure management plan, or use the Major Trauma Triage Tool for trauma-related seizures',s:'ph'},
-  {t:'Closest ED if regional, seizure unresolved, or it stopped within 5 minutes of the first midazolam dose',s:'ph'}]}],
+  {t:'Closest ED if regional, seizure unresolved, or it stopped within 5 minutes of the first midazolam dose',s:'ph'}]},
+ {h:'Children in hospital (P4.4)',alert:1,items:[
+  {t:'Seizing over 5 minutes or unknown duration: IV access (IO if not possible)',s:'ed'},
+  {t:'Midazolam 0.15 mg/kg IV (max 10 mg), repeat once after 5 minutes (max 20 mg); no IV: 0.15 mg/kg IM once (max 10 mg) or 0.3 mg/kg buccal or intranasal (max 10 mg), repeat once',s:'ed',pri:1},
+  {t:'No more than 2 benzodiazepine doses per episode, counting pre-hospital doses; still seizing: escalate for second-line treatment',s:'ed'},
+  {t:'Low BGL: glucose 10% 2 mL/kg slow IV, or glucagon 0.5 mg (under 25 kg) or 1 mg IM; glucose gel by age if able to swallow',s:'ed'},
+  {t:'Shock: saline 20 mL/kg IV/IO once (max 1000 mL)',s:'ed'},
+  {t:'Seriously unwell, prolonged seizure or under 6 months: cultures, FBC, UEC, LFT, Ca/Mg/PO4, VBG, glucose; urinalysis; ask about drug levels if on antiepileptics',s:'ed'},
+  {t:'Afterwards: recovery position, reorientate, watch neurological status until fully recovered',s:'ed'}]}],
 prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
 <h2>What a seizure is</h2><p>A sudden, brief change in neurological function from abnormal neuronal activity. It can be focal or generalised, convulsive or not, and is a symptom of something else. ${T('ph')}</p>
 <h2>Status epilepticus</h2><p>Five minutes or more of continuous seizure activity, or repeated seizures without recovery in between. Up to 40% of convulsive status doesn’t respond to the first drug. ${T('ph')}</p>
@@ -70,16 +79,24 @@ meds:[
  ['Glucagon','1 mg','IM','Once','ed'],
  ['Paracetamol (H)','1000 mg','Oral','Once','ed'],
  ['Ibuprofen (H, R)','400 mg','Oral','Once','ed'],
- ['Ondansetron','4 mg, max 8 mg','Oral/IV/IM','Repeat once after 60 min','ed']],
+ ['Ondansetron','4 mg, max 8 mg','Oral/IV/IM','Repeat once after 60 min','ed'],
+['Midazolam (child)','0.15 mg/kg, max 10 mg (total 20 mg)','IV','Repeat once after 5 min','ed'],
+['Midazolam (child)','0.15 mg/kg, max 10 mg','IM','Once','ed'],
+['Midazolam (child)','0.3 mg/kg, max 10 mg (total 20 mg)','Buccal/IN','Repeat once after 5 min','ed'],
+['Glucose 10% (child)','2 mL/kg','Slow IV','Once','ed'],
+['Glucagon (child)','0.5 mg under 25 kg; 1 mg 25 kg+','IM','Once','ed'],
+['Sodium chloride 0.9% (child)','20 mL/kg, max 1000 mL','IV/IO','Shock, once','ed']],
 calc:{start:70,note:'Pre-hospital IM midazolam. Hospital doses are fixed, not weight-based.',fn:w=>[
  {hot:1,label:'Midazolam 0.15 mg/kg (max 10 mg)',value:`${Math.min(w*0.15,10).toFixed(1)} mg`,note:'IM, adult under 65 (pre-hospital).'},
- {label:'Half dose, 65+ or frail (max 5 mg)',value:`${Math.min(w*0.075,5).toFixed(1)} mg`,note:'IM (pre-hospital).'}]},
+ {label:'Half dose, 65+ or frail (max 5 mg)',value:`${Math.min(w*0.075,5).toFixed(1)} mg`,note:'IM (pre-hospital).'},
+{label:'Child midazolam buccal/IN 0.3 mg/kg (max 10 mg)',value:`${Math.min(w*0.3,10).toFixed(1)} mg`,note:'Hospital, P4.4. IV/IM dose is 0.15 mg/kg as above.'}]},
 diffs:[
  ['When to treat','generalised seizure over 5 min','over 3 min or unknown duration'],
  ['Midazolam dose','0.15 mg/kg IM, max 10 mg','5 mg fixed (2.5 mg if 65+)'],
  ['Routes','IM','IV, IM, buccal or intranasal'],
  ['Older patients','half dose if 65+ or under 40 kg','half dose if 65+'],
- ['Thiamine','not included','300 mg if at risk']]
+ ['Thiamine','not included','300 mg if at risk'],
+['Children in hospital','0.15 mg/kg IM','P4.4: 0.15 mg/kg IV/IM or 0.3 mg/kg buccal/IN, after 5 min']]
 };
 </script>
 <script src="../assets/app.js"></script>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urinary tract infection (child) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Urinary tract infection (child)',
+crumb:'Hospital only (children) › Urinary tract infection (child)',
+code:'HOS-P7.4 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Urinary tract infection, P7.4',url:'https://aci.health.nsw.gov.au/ecat/paediatric/urinary-tract-infection',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
+guide:[
+ {h:'Care',items:[
+  {t:'Suspected sepsis: switch to sepsis protocol',s:'ed'},
+  {t:'Check any catheter for blockage, kinks or sediment',s:'ed'},
+  {t:'Collect a clean urine sample (mid-stream, clean catch or catheter) for MC&S',s:'ed',pri:1}]},
+ {h:'Retention',items:[
+  {t:'Bladder scan; analgesia',s:'ed'},
+  {t:'A warm bath may help the child pass urine',s:'ed'},
+  {t:'Still unable: a catheter may be needed; escalate for advice',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'Urine MC&S',s:'ed'},
+  {t:'Seriously unwell: FBC, UEC, blood cultures',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Children with urinary symptoms suggesting infection: pain passing urine, frequency, smelly urine or blood, with or without fever.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Under 6 months; urinary tract abnormality or neurogenic bladder</li><li>Kidney disease or single kidney; recent urological surgery</li><li>Immunocompromised or on steroids</li><li>Retention; frank haematuria; pain needing opioids</li><li>Purulent discharge (think of another cause)</li></ul>`,
+medNote:'Weight is mandatory. Standard ECAT steps also apply: paracetamol 15 mg/kg, ibuprofen 10 mg/kg (3 months+), ondansetron by weight, glucose gel by age for low BGL. Shaded ECAT sections need extra education.',
+meds:[['Nitrous oxide 50%','self-administered','Inhaled','Procedures, 12 months+','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

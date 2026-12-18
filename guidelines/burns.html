@@ -15,10 +15,11 @@ window.G={
 title:'Burns',
 crumb:'Trauma › Burns',
 code:'TRA-002 · prototype v0.6',
-intro:'Merges the ambulance burns guideline (cooling, hydrogel, fluids for poor perfusion, Adelaide destinations) with the hospital ED nurse burns protocol (16 and over). Both cool with running water for 20 minutes and put a threatened airway ahead of cooling.',
+intro:'Merges the ambulance burns guideline (cooling, hydrogel, fluids for poor perfusion, Adelaide destinations) with the hospital ED nurse burns protocol (16 and over). Both cool with running water for 20 minutes and put a threatened airway ahead of cooling. Children in hospital follow ECAT P12.1.',
 sources:[
  {s:'ph',name:'Burns, CPG-069-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/trauma/page/burns-p',meta:'SA Ambulance Service · v2.2, 25 Nov 2021'},
- {s:'ed',name:'Burns, A12.1',url:'https://aci.health.nsw.gov.au/ecat/adult/burns',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over · red flags meet NSW Burn Transfer referral criteria'}],
+ {s:'ed',name:'Burns, A12.1',url:'https://aci.health.nsw.gov.au/ecat/adult/burns',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over · red flags meet NSW Burn Transfer referral criteria'},
+ {s:'ed',name:'Burns, P12.1',url:'https://aci.health.nsw.gov.au/ecat/paediatric/burns',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
 guide:[
  {h:'Airway first',alert:1,items:[
   {t:'Suspected airway burn: airway and urgent transport come before cooling',pri:1},
@@ -55,7 +56,15 @@ guide:[
   {t:'Consider tetanus booster for tetanus-prone wounds',s:'ed'}]},
  {h:'Destination',items:[
   {t:'Near Adelaide: Royal Adelaide (adults) or Women’s and Children’s (children and neonates) directly',s:'ph'},
-  {t:'TBSA over 20% or surgery: FBC, UEC, BSL, group and hold, VBG',s:'ed'}]}],
+  {t:'TBSA over 20% or surgery: FBC, UEC, BSL, group and hold, VBG',s:'ed'}]},
+ {h:'Children in hospital (P12.1)',items:[
+  {t:'Give analgesia and let it work before cleaning or dressing',s:'ed',pri:1},
+  {t:'Remove jewellery and clothing touching the burn; leave bitumen or stuck material for theatre or burns advice',s:'ed'},
+  {t:'Cool the burn, not the child: prevent hypothermia',s:'ed'},
+  {t:'Wipe away loose skin; de-roof blisters over 5 mm or over joints; clean with saline',s:'ed'},
+  {t:'Severe burns: cling film laid lengthways, never wrapped around; not on the face (paraffin) or chemical burns; paraffin gauze or silver dressing if transfer is delayed over 8 hours',s:'ed'},
+  {t:'Limbs: elevate; dress each digit separately; check for circumferential burns; hourly neurovascular checks',s:'ed'},
+  {t:'Pain: fentanyl IN 1.5 microg/kg (12 months+, max 75 microg), morphine IV 0.1 mg/kg (max 5 mg), or oxycodone 0.1 mg/kg for moderate pain',s:'ed'}]}],
 prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
 <h2>Remove heat, cool, then analgesia</h2><p>Cooling with running water limits tissue damage and pain. Hydrogel is only for when water isn’t available, and can cause hypothermia. ${T('ph')}</p>
 <h2>Airway injury worsens over time</h2><p>Keep watching any face or neck burn. Restlessness or drowsiness may mean hypoxia, carbon monoxide, shock or intoxication. ${T('ed')}</p>
@@ -77,7 +86,11 @@ meds:[
  ['Methoxyflurane (R)','3 mL','Inhaled','Pain 7–10, once','ed'],
  ['Oxycodone IR (H, R)','5 mg (65+: 2.5)','Oral','Pain 4–6','ed'],
  ['Oxygen','100% if CO; humidified NRB if airway burn','Inhaled','',''],
- ['dTpa vaccine','0.5 mL','IM','Tetanus-prone wound','ed']],
+ ['dTpa vaccine','0.5 mL','IM','Tetanus-prone wound','ed'],
+['Fentanyl (child)','1.5 microg/kg, max 75 microg; total 3 microg/kg or 150 microg','IN','12 months+, pain 7–10, repeat once','ed'],
+['Morphine (child)','0.1 mg/kg, max 5 mg; total 0.2 mg/kg or 10 mg (1–12 months 0.05 mg/kg)','IV','Pain 7–10, repeat once','ed'],
+['Oxycodone IR (child)','0.1 mg/kg, max 5 mg (1–12 months 0.05 mg/kg, max 0.5 mg)','Oral','Pain 4–6, once','ed'],
+['Paracetamol (child)','15 mg/kg, max 1000 mg','Oral','Once','ed']],
 calc:{start:70,note:'Pre-hospital fluid limits; the hospital Hartmann’s dose is fixed.',fn:w=>[
  {hot:1,label:'Saline aliquot 10 mL/kg (max 250 mL)',value:`${Math.min(Math.round(w*10),250)} mL`,note:'Pre-hospital.'},
  {label:'Saline limit 20 mL/kg',value:`${Math.round(w*20)} mL`,note:'Consult beyond this (pre-hospital).'},
@@ -86,7 +99,8 @@ diffs:[
  ['No water','hydrogel dressing, time-limited','not an option: running water only'],
  ['Chemical irrigation','at least 20 min','1–2 hours'],
  ['Fluids','saline by weight for poor perfusion','Hartmann’s 1000 mL if over 20% TBSA'],
- ['Pain','per pain guideline','pain-score ladder incl. methoxyflurane']]
+ ['Pain','per pain guideline','pain-score ladder incl. methoxyflurane'],
+['Children in hospital','same guideline','P12.1: analgesia first, cool the burn not the child']]
 };
 </script>
 <script src="../assets/app.js"></script>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neutropenic sepsis or febrile neutropenia (adult) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Neutropenic sepsis or febrile neutropenia (adult)',
+crumb:'Hospital only (adults) › Neutropenic sepsis or febrile neutropenia (adult)',
+code:'HOS-A3.5 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline. Related: Sepsis (adult) combined page.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Neutropenic sepsis or febrile neutropenia, A3.5',url:'https://aci.health.nsw.gov.au/ecat/adult/febrile-neutropenia',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over'}],
+guide:[
+ {h:'First',items:[
+  {t:'Protective isolation if available; follow the patient’s own neutropenia plan if they have one',s:'ed',pri:1},
+  {t:'Access the central line if trained, and/or insert an IV',s:'ed'},
+  {t:'Strict fluid balance',s:'ed'}]},
+ {h:'Shock or SBP under 90',alert:1,items:[
+  {t:'Saline 20 mL/kg IV/IO once (max 1000 mL) and give antibiotics',s:'ed'},
+  {t:'No improvement: escalate for further fluids',s:'ed'}]},
+ {h:'Antibiotics within 60 minutes (no doctor or NP available)',items:[
+  {t:'Take cultures first (from each central line lumen and a peripheral site) but don’t delay antibiotics',s:'ed'},
+  {t:'No allergy: piperacillin + tazobactam 4 g + 0.5 g IV',s:'ed',pri:1},
+  {t:'Non-severe penicillin allergy: cefepime 2 g IV; severe or uncertain allergy: meropenem 1 g IV',s:'ed'},
+  {t:'MRSA risk or central line: add vancomycin 25 mg/kg (max 3 g)',s:'ed'},
+  {t:'Only with systemic compromise or shock: gentamicin or tobramycin 7 mg/kg (ECAT calculator)',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'FBC, UEC, LFT, VBG with lactate, Ca/Mg/PO4, group and hold; urine MC&S',s:'ed'},
+  {t:'CXR if chest source or source unclear',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Adults who had chemotherapy or immunotherapy in the last 30 days and are unwell, with or without fever.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Bone marrow transplant or cellular therapy; indwelling device; recent surgery or wound</li><li>Concurrent chemo, immunotherapy or radiotherapy; returned traveller; pregnancy</li><li>Re-presentation within 48 hours; multi-resistant organism alert</li><li>Altered consciousness, breathlessness, poor perfusion, tachycardia, hypotension</li><li>Abdominal pain or peritonism; non-blanching rash; older people may be shocked without fever</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[['Piperacillin + tazobactam','4 g + 0.5 g','IV','Once','ed'],
+['Cefepime','2 g','IV','Non-severe penicillin allergy','ed'],
+['Meropenem','1 g','IV','Severe penicillin allergy','ed'],
+['Vancomycin','25 mg/kg, max 3 g','IV','MRSA risk or CVAD','ed'],
+['Gentamicin or tobramycin','7 mg/kg (lean weight over 18), max 680 mg','IV/IM','Shock only','ed'],
+['Sodium chloride 0.9%','20 mL/kg, max 1000 mL','IV/IO','Shock, once','ed']],
+calc:{start:70,note:'Hospital doses.',fn:w=>[{hot:1,label:'Saline 20 mL/kg (max 1 L)',value:`${Math.min(Math.round(w*20),1000)} mL`,note:'Shock, once.'},{label:'Vancomycin 25 mg/kg (max 3 g)',value:`${Math.min(Math.ceil(w*25/125)*125,3000)} mg`,note:'If MRSA risk or central line.'}]}
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

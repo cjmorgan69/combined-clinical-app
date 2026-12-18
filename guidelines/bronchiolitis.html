@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bronchiolitis reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Bronchiolitis',
+crumb:'Hospital only (children) › Bronchiolitis',
+code:'HOS-P2.1 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline. From 12 months, use the wheeze protocol (see Asthma).',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Bronchiolitis, P2.1',url:'https://aci.health.nsw.gov.au/ecat/paediatric/bronchiolitis',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 12 months'}],
+guide:[
+ {h:'Airway',items:[
+  {t:'Handle as little as possible; gentle nasal suction',s:'ed'},
+  {t:'Saline nose drops help clear the nose before feeds',s:'ed'}]},
+ {h:'Oxygen',alert:1,items:[
+  {t:'Keep SpO2 at 90% or above',s:'ed'},
+  {t:'Still under 90% on oxygen: prepare high-flow nasal cannula if the site supports it (NG tube for decompression)',s:'ed',pri:1},
+  {t:'Severe distress with ongoing hypoxia: escalate; assist with BVM or T-piece; stop oral feeds',s:'ed'}]},
+ {h:'Feeding and fluids',items:[
+  {t:'Mild: small, frequent feeds',s:'ed'},
+  {t:'Tiring or not feeding: NG feeds; severe illness needs NG or IV fluids',s:'ed'},
+  {t:'Shock: saline 20 mL/kg once',s:'ed'},
+  {t:'A period of observation may be needed',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Infants 4 weeks to 12 months with increased work of breathing after a cold.</p><p>Mild bronchiolitis: normal or slightly fast breathing, little chest recession, SpO2 over 92% in room air, feeding well.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Corrected age 10 weeks or less; born at 37 weeks or less</li><li>Chronic lung or heart disease; neuromuscular disease; immunodeficiency; trisomy 21</li><li>Aboriginal or Torres Strait Islander; poor weight gain</li><li>Altered consciousness, hypoxia, cyanosis, marked accessory muscle use, severe distress</li><li>Dehydration; lethargy or floppiness</li></ul>`,
+medNote:'Weight is mandatory. Standard ECAT steps also apply: paracetamol 15 mg/kg, ibuprofen 10 mg/kg (3 months+), ondansetron by weight, glucose gel by age for low BGL. Shaded ECAT sections need extra education.',
+meds:[['Sodium chloride 0.9%','20 mL/kg, max 1000 mL','IV/IO','Shock, once','ed']],
+calc:{start:6,note:'Hospital doses by weight.',fn:w=>[{hot:1,label:'Saline 20 mL/kg (max 1 L)',value:`${Math.min(Math.round(w*20),1000)} mL`,note:'Shock, once.'}]}
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

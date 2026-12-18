@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earache (child) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Earache (child)',
+crumb:'Hospital only (children) › Earache (child)',
+code:'HOS-P10.2 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Earache, P10.2',url:'https://aci.health.nsw.gov.au/ecat/paediatric/earache',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
+guide:[
+ {h:'Assess',items:[
+  {t:'Look at the outer ear and behind it',s:'ed'},
+  {t:'Red, swollen or tender mastoid may mean mastoiditis: escalate',s:'ed',pri:1}]},
+ {h:'Care',items:[
+  {t:'Regular pain relief; clean discharge from the outer ear',s:'ed'},
+  {t:'High-risk groups need senior review and antibiotics: Aboriginal or Torres Strait Islander, under 6 months, unwell, immunocompromised',s:'ed'}]},
+ {h:'Foreign body or insect',items:[
+  {t:'Ask an experienced clinician to attempt removal; a second try may need sedation',s:'ed'},
+  {t:'Live insect: if no grommets or perforation, lie with the ear up and drip in olive oil',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Children 4 weeks to 15 years with pain in one or both ears.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Under 6 months; Aboriginal or Torres Strait Islander</li><li>Immunocompromised; cochlear implant; hearing impairment</li><li>Systemically unwell or sepsis signs</li><li>Mastoid swelling; ear pushed forward; severe pain</li></ul>`,
+medNote:'Weight is mandatory. Standard ECAT steps also apply: paracetamol 15 mg/kg, ibuprofen 10 mg/kg (3 months+), ondansetron by weight, glucose gel by age for low BGL. Shaded ECAT sections need extra education.',
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

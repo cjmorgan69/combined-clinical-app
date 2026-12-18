@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altered conscious state (child) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Altered conscious state (child)',
+crumb:'Hospital only (children) › Altered conscious state (child)',
+code:'HOS-P4.1 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline. Related: Seizures and Brain injury combined pages.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Altered conscious state, P4.1',url:'https://aci.health.nsw.gov.au/ecat/paediatric/altered-conscious-state',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
+guide:[
+ {h:'Airway and breathing',items:[
+  {t:'Supine or recovery position; head up 30°; protect the C-spine if injured',s:'ed'},
+  {t:'No effective breathing or signs of life: CPR, arrest protocol',s:'ed'},
+  {t:'Hypoxic or slow breathing and opioid possible: escalate and give naloxone 10 microg/kg IV/IM (max 400 microg), every 2 minutes as needed, max 2 mg total',s:'ed',pri:1}]},
+ {h:'Circulation',alert:1,items:[
+  {t:'Monitor and attach defibrillator',s:'ed'},
+  {t:'Shock: saline 10 mL/kg bolus (max 1000 mL), repeat once if needed',s:'ed'},
+  {t:'High BP with slow pulse and irregular breathing (Cushing’s triad): escalate now',s:'ed'}]},
+ {h:'Disability',items:[
+  {t:'BGL and treat if low',s:'ed'},
+  {t:'Seizure: midazolam 0.15 mg/kg IV/IM or 0.3 mg/kg buccal/IN (max 10 mg single)',s:'ed'},
+  {t:'Treat the underlying cause',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'FBC, UEC, LFT, glucose, Ca/Mg/PO4, VBG with lactate, blood cultures; urine',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Children 4 weeks to 15 years with reduced level of consciousness.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Possible toxin exposure or ingestion</li><li>Airway compromise, slow breathing, snoring</li><li>Ketotic or alcohol smell; head injury</li><li>Unequal pupils, weakness, raised ICP signs</li><li>Non-blanching rash</li></ul>`,
+medNote:'Weight is mandatory. Standard ECAT steps also apply: paracetamol 15 mg/kg, ibuprofen 10 mg/kg (3 months+), ondansetron by weight, glucose gel by age for low BGL. Shaded ECAT sections need extra education.',
+meds:[['Naloxone','10 microg/kg, max 400 microg (2 mg total)','IV/IM','Every 2 min as needed','ed'],
+['Midazolam','0.15 mg/kg IV/IM or 0.3 mg/kg buccal/IN, max 10 mg','As listed','Seizure','ed'],
+['Sodium chloride 0.9%','10 mL/kg, max 1000 mL','IV/IO','Shock','ed']],
+calc:{start:20,note:'Hospital doses by weight.',fn:w=>[{hot:1,label:'Saline 10 mL/kg (max 1 L)',value:`${Math.min(Math.round(w*10),1000)} mL`,note:'Shock bolus.'},{label:'Naloxone 10 microg/kg (max 400)',value:`${Math.min(Math.round(w*10),400)} microg`,note:'Repeat every 2 min, max 2 mg.'},{label:'Midazolam buccal 0.3 mg/kg (max 10)',value:`${Math.min(Math.round(w*3)/10,10)} mg`,note:'Seizure.'}]}
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

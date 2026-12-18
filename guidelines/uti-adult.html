@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urinary tract infection (adult) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Urinary tract infection (adult)',
+crumb:'Hospital only (adults) › Urinary tract infection (adult)',
+code:'HOS-A7.7 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Urinary tract infection, A7.7',url:'https://aci.health.nsw.gov.au/ecat/adult/urinary-tract-infection',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'Care',items:[
+  {t:'Meets sepsis criteria: switch to sepsis protocol',s:'ed'},
+  {t:'Check catheters for blockage, clots or sediment and the insertion site',s:'ed'},
+  {t:'Ask about bleeding and discharge',s:'ed'},
+  {t:'Dysuria: urinary alkaliniser (e.g. Ural) 2 sachets orally once',s:'ed',pri:1},
+  {t:'Bladder scan if retention is possible',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'Urine MC&S',s:'ed'},
+  {t:'Suspected pyelonephritis: FBC, UEC; blood cultures if temperature under 35 °C or 38.5 °C+',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Adults with urinary symptoms suggesting infection.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Kidney disease or single kidney; recent abdominal or urological surgery</li><li>Immunocompromised or on steroids; pregnancy; recent urethral instrumentation</li><li>Sexual or domestic assault</li><li>Confusion; retention; frank haematuria or clots; purulent discharge</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[['Sodium citrotartate (Ural)','2 sachets','Oral','Once','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

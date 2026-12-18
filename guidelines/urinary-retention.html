@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urinary retention (adult) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Urinary retention (adult)',
+crumb:'Hospital only (adults) › Urinary retention (adult)',
+code:'HOS-A7.6 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Urinary retention, A7.6',url:'https://aci.health.nsw.gov.au/ecat/adult/urinary-retention',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'Assess',items:[
+  {t:'Bladder scan, or feel for a painful, palpable bladder',s:'ed'},
+  {t:'Check any existing catheter for blockage, kinks, blood or sediment, and the insertion site',s:'ed'}]},
+ {h:'Catheterise if',alert:1,items:[
+  {t:'Painful or palpable bladder, or over 450 mL, and unable to void: insert or change an IDC',s:'ed',pri:1},
+  {t:'Don’t catheterise after urological, gynaecological or spinal surgery in the last 6 weeks, or urinary diversion surgery',s:'ed'},
+  {t:'Record residual volume, then hourly output',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'FBC, UEC; urinalysis; INR if on warfarin',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Adults who cannot fully or partly empty their bladder.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Recent pelvic trauma or suspected urethral or bladder injury</li><li>Recent urological, gynaecological or spinal surgery; spinal or epidural anaesthesia; spinal cord injury</li><li>Previous obstruction needing a catheter</li><li>Cauda equina signs: saddle numbness, leg weakness, new bowel or bladder dysfunction</li><li>Haematuria or clots; faecal incontinence; urinary sepsis</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

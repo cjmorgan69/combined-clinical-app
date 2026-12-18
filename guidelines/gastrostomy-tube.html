@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastric or nasogastric tube replacement (child) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Gastric or nasogastric tube replacement (child)',
+crumb:'Hospital only (children) › Gastric or nasogastric tube replacement (child)',
+code:'HOS-P7.3 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Gastric or nasogastric tube replacement, P7.3',url:'https://aci.health.nsw.gov.au/ecat/paediatric/gastric-nasogastric-tube-replacement',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
+guide:[
+ {h:'Assess',items:[
+  {t:'Dehydration: saline 20 mL/kg once if moderate to severe',s:'ed'},
+  {t:'BGL if one or more feeds missed; check the stoma site',s:'ed'}]},
+ {h:'Gastric tube (PEG over 2 months old)',alert:1,items:[
+  {t:'Only nurses with the training may reinsert',s:'ed'},
+  {t:'Replace within 4 hours; one attempt only; lidocaine 2% gel to the site first',s:'ed',pri:1},
+  {t:'Out over 4 hours or no replacement: put a same-size or smaller Foley in the stoma and tape it, to keep the tract open',s:'ed'}]},
+ {h:'Nasogastric tube',items:[
+  {t:'Reinsert if trained; confirm position per local policy',s:'ed'},
+  {t:'Nitrous oxide 50% for procedural pain in children 12 months and over',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Children with a dislodged established gastrostomy (over 2 months) or long-term NG tube.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Long delay in feeds or medicines; previous hard insertions</li><li>First tube change; traumatic removal with bleeding or pain; gastrostomy under 2 months old</li><li>Stoma infection, fever, hypoglycaemia, acute abdomen</li><li>For NG tubes: low platelets, poor cough or gag, anatomical abnormality</li></ul>`,
+medNote:'Weight is mandatory. Standard ECAT steps also apply: paracetamol 15 mg/kg, ibuprofen 10 mg/kg (3 months+), ondansetron by weight, glucose gel by age for low BGL. Shaded ECAT sections need extra education.',
+meds:[['Lidocaine 2% gel','small amount','Topical','Before reinsertion','ed'],
+['Nitrous oxide 50%','self-administered','Inhaled','12 months and over','ed'],
+['Sodium chloride 0.9%','20 mL/kg, max 1000 mL','IV/IO','Dehydration, once','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

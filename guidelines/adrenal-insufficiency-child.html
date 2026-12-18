@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adrenal insufficiency (child) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Adrenal insufficiency (child)',
+crumb:'Hospital only (children) › Adrenal insufficiency (child)',
+code:'HOS-P5.1 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline. Use alongside the protocol for the presenting problem.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Adrenal insufficiency, P5.1',url:'https://aci.health.nsw.gov.au/ecat/paediatric/adrenal-insufficiency',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
+guide:[
+ {h:'Hydrocortisone first',alert:1,items:[
+  {t:'Document full observations first; consider ECG',s:'ed'},
+  {t:'Give hydrocortisone per the child’s plan; no plan: under 8 kg 25 mg, 8–12 kg 50 mg, 12–30 kg 75 mg, over 30 kg 100 mg, IV or IM once',s:'ed',pri:1},
+  {t:'Don’t delay: IM if no IV; consider sepsis in an unstable child',s:'ed'}]},
+ {h:'Then',items:[
+  {t:'Shock or moderate to severe dehydration: saline 20 mL/kg once',s:'ed'},
+  {t:'Vomiting persists: treat as imminent adrenal crisis',s:'ed'},
+  {t:'Tests: FBC, UEC, VBG, glucose',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Children with known adrenal insufficiency who present unwell (not new diagnoses).</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Plan not reviewed in 12 months; recent or long-term oral steroids</li><li>Altered consciousness, confusion, drowsiness, seizure</li><li>Pallor, hypotension, dehydration, diarrhoea and vomiting</li><li>Hypoglycaemia; major injury</li></ul>`,
+medNote:'Weight is mandatory. Standard ECAT steps also apply: paracetamol 15 mg/kg, ibuprofen 10 mg/kg (3 months+), ondansetron by weight, glucose gel by age for low BGL. Shaded ECAT sections need extra education.',
+meds:[['Hydrocortisone','per plan, or 25/50/75/100 mg by weight band','IV (IM if no IV)','Once','ed'],
+['Sodium chloride 0.9%','20 mL/kg, max 1000 mL','IV/IO','Shock, once','ed']],
+calc:{start:20,note:'Hospital doses by weight.',fn:w=>[{hot:1,label:'Hydrocortisone (no plan)',value:`${w<8?25:w<=12?50:w<=30?75:100} mg`,note:'IV or IM, once.'},{label:'Saline 20 mL/kg (max 1 L)',value:`${Math.min(Math.round(w*20),1000)} mL`,note:'Shock, once.'}]}
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

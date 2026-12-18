@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocular presentations (adult) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Ocular presentations (adult)',
+crumb:'Hospital only (adults) › Ocular presentations (adult)',
+code:'HOS-A10.2 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Ocular presentations, A10.2',url:'https://aci.health.nsw.gov.au/ecat/adult/ocular',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over, excludes sudden vision loss'}],
+guide:[
+ {h:'All patients',items:[
+  {t:'Check visual acuity in each eye (Snellen, finger count, light perception) and pupils, including swinging torch test',s:'ed',pri:1},
+  {t:'Record on the eye emergencies form',s:'ed'}]},
+ {h:'Chemical injury',alert:1,items:[
+  {t:'Start irrigating immediately without checking pH; wash the face too',s:'ed'},
+  {t:'Anaesthetic drop (oxybuprocaine or tetracaine), then irrigate with saline through an IV giving set for at least 30 minutes; patient looks in all directions',s:'ed'},
+  {t:'Evert the lid and clear debris; Morgan lens if available',s:'ed'},
+  {t:'Check pH after the first litre and keep going until pH 6.5–8.5; recheck acuity',s:'ed'}]},
+ {h:'Injuries',items:[
+  {t:'Blunt injury: eye shield, never a pad or pressure; check for hyphaema (urgent ophthalmology)',s:'ed'},
+  {t:'Suspected blowout fracture: don’t blow the nose',s:'ed'},
+  {t:'Penetrating injury: lie flat',s:'ed'},
+  {t:'Corneal foreign body: anaesthetic drop, then remove as per protocol; fluorescein to stain',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Adults with an eye injury or eye symptoms, but not sudden loss of vision.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Diabetes; recent eye surgery</li><li>Welding, snow or water glare or strong UV in the last 24 hours; no eye protection</li><li>Penetrating injury or foreign body; reduced vision</li><li>Chemical (especially alkali) injury</li><li>Full-thickness lid laceration; hyphaema or hypopyon; rust ring</li><li>Restricted eye movement or numbness after trauma; suspected orbital fracture</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[['Oxybuprocaine 0.4% drops','1 drop','Topical','Once, or every 10 min during irrigation (max 3)','ed'],
+['Tetracaine 0.5% or 1% drops','1 drop','Topical','As above','ed'],
+['Fluorescein 1% or 2% drops','1 drop','Topical','Once','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meningitis or encephalitis (adult) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Meningitis or encephalitis (adult)',
+crumb:'Hospital only (adults) › Meningitis or encephalitis (adult)',
+code:'HOS-A4.2 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline. Pre-hospital, suspected meningococcal disease is in the Sepsis (adult) page.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Meningitis or encephalitis, A4.2',url:'https://aci.health.nsw.gov.au/ecat/adult/meningitis-or-encephalitis',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over'}],
+guide:[
+ {h:'First',items:[
+  {t:'Escalate immediately; assess in a single room or isolation',s:'ed',pri:1},
+  {t:'Look for a non-blanching rash and neck stiffness',s:'ed'},
+  {t:'Oxygen; check BGL',s:'ed'}]},
+ {h:'Seizures',alert:1,items:[
+  {t:'Midazolam 5 mg IV or IM (2.5 mg if 65+), repeat once after 5 minutes; or 5 mg buccal or intranasal, repeat once after 10 minutes',s:'ed'},
+  {t:'No more than 2 benzodiazepine doses per episode, including ambulance doses; then escalate',s:'ed'}]},
+ {h:'Antibiotics within 60 minutes (no doctor or NP available)',items:[
+  {t:'Cultures first, but don’t delay',s:'ed'},
+  {t:'Dexamethasone 10 mg IV just before the first antibiotic, then ceftriaxone 2 g IV',s:'ed',pri:1},
+  {t:'Over 50, immunocompromised, pregnant or hazardous alcohol use: add benzylpenicillin 2.4 g IV',s:'ed'},
+  {t:'Severe or uncertain penicillin allergy: moxifloxacin 400 mg IV instead (plus trimethoprim-sulfamethoxazole 5/25 mg/kg for the higher-risk groups)',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'FBC, UEC, LFT, glucose, coags, VBG; two sets of blood cultures',s:'ed'},
+  {t:'Imaging only on medical or NP request',s:'ed'},
+  {t:'Headache: simple analgesia works better than opioids',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Adults with signs or symptoms of meningitis or encephalitis.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Contact with infectious people; rapid onset; multi-resistant organism alert</li><li>Altered consciousness, seizure, confusion (may be the only sign in older people)</li><li>Purpuric or petechial non-blanching rash</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[['Dexamethasone','10 mg','IV','Once, before antibiotics','ed'],
+['Ceftriaxone','2 g','IV','Once','ed'],
+['Benzylpenicillin','2.4 g','IV','Higher-risk groups','ed'],
+['Moxifloxacin','400 mg','IV','Severe penicillin allergy','ed'],
+['Trimethoprim-sulfamethoxazole','5/25 mg/kg, max 480/2400 mg','IV','Allergy + higher risk','ed'],
+['Midazolam','5 mg (65+: 2.5 mg), max 10 mg','IV/IM/buccal/IN','Seizure, repeat once','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

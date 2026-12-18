@@ -15,10 +15,11 @@ window.G={
 title:'Anaphylaxis and allergy',
 crumb:'Medical › Allergy',
 code:'MED-001 · adults and children · prototype v0.2',
-intro:'Merges the ambulance anaphylaxis guideline (all ages, weight-based adrenaline) with the hospital ED nurse protocol (adults 16 and over, fixed doses). Pick a setting at the top and the other setting’s steps fade back.',
+intro:'Merges the ambulance anaphylaxis guideline (all ages, weight-based adrenaline) with the hospital ED nurse protocol (adults 16 and over, fixed doses). Pick a setting at the top and the other setting’s steps fade back. Children in hospital follow ECAT P1.1 (4 weeks to 15 years).',
 sources:[
  {s:'ph',name:'Anaphylaxis and Allergy, CPG-004-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/anaphylaxis-and-allergy-p',meta:'SA Ambulance Service · v4.2, 25 Nov 2021 · adults and children'},
- {s:'ed',name:'Anaphylaxis or allergic reactions, A1.1',url:'https://aci.health.nsw.gov.au/ecat/adult/anaphylaxis-allergic-reactions',meta:'NSW ACI Adult ECAT · published Oct 2026, review 2030 · 16 and over'}],
+ {s:'ed',name:'Anaphylaxis or allergic reactions, A1.1',url:'https://aci.health.nsw.gov.au/ecat/adult/anaphylaxis-allergic-reactions',meta:'NSW ACI Adult ECAT · published Oct 2026, review 2030 · 16 and over'},
+ {s:'ed',name:'Anaphylaxis, P1.1',url:'https://aci.health.nsw.gov.au/ecat/paediatric/anaphylaxis',meta:'NSW ACI Paediatric ECAT · Oct 2026, review due 2030 · 4 weeks to 15 years'}],
 guide:[
  {h:'Universal care',items:[
   {t:'Remove the allergen, including any sting'},
@@ -57,7 +58,14 @@ guide:[
  {h:'Disposition',items:[
   {t:'Prompt transport to an appropriate facility with early notification',s:'ph'},
   {t:'Observe: most reactions start within 30 minutes of exposure but can be delayed several hours',s:'ed'},
-  {t:'Radiology and pathology not usually indicated; escalate if urgent concern',s:'ed'}]}],
+  {t:'Radiology and pathology not usually indicated; escalate if urgent concern',s:'ed'}]},
+ {h:'Children in hospital (P1.1)',items:[
+  {t:'Keep the child lying flat or on their side; never let them walk, sit up or stand suddenly',s:'ed',pri:1},
+  {t:'IM adrenaline 10 microg/kg (0.01 mL/kg of 1:1000, max 500 microg) into the lateral thigh, every 5 minutes as needed; or their own auto-injector (150, 300 or 500 microg)',s:'ed'},
+  {t:'Upper airway obstruction: nebulised adrenaline 5 mg undiluted with 8–10 L oxygen as an add-on to IM; repeat once after 30 minutes',s:'ed'},
+  {t:'Wheeze (treat anaphylaxis first): salbutamol 6 puffs (1–6 years) or 12 puffs (6+) by spacer, or a 2.5 or 5 mg nebule, every 20 minutes up to 3 doses',s:'ed'},
+  {t:'Shock: saline 20 mL/kg IV/IO bolus once (max 1000 mL)',s:'ed'},
+  {t:'Itch once stable: desloratadine by age (1 mg 6–12 months, 1.25 mg 1–6 years, 2.5 mg 6–12 years, 5 mg 12+), or loratadine 10 mg if 12+ and over 30 kg',s:'ed'}]}],
 prin:`<p class="note">Background shared by both sources, tagged where only one says it.</p>
 <h2>What anaphylaxis is</h2><p>A serious, potentially life-threatening allergic or acute hypersensitivity reaction, caused by sudden release of mast cell mediators into the circulation. Usually IgE-mediated, to foods, drugs or insect stings, but almost any agent can trigger it.</p>
 <h2>When to suspect it</h2><p>Sudden illness with typical skin features (urticaria, flushing or angioedema, present in up to 90% of episodes) plus breathing involvement, low blood pressure, or persistent severe gut symptoms. It can mimic asthma, fainting or a panic attack. ${T('ph')}</p>
@@ -89,18 +97,25 @@ meds:[
  ['Paracetamol (H)','1000 mg','Oral','Once only','ed'],
  ['Metoclopramide (R)','10 mg, over 20 years','Oral/IV/IM','Once only','ed'],
  ['Ondansetron','4 mg, max 8 mg','Oral/IV/IM','Repeat once after 60 min','ed'],
- ['Prochlorperazine','5 mg oral or 12.5 mg IV/IM','Oral/IV/IM','Once only','ed']],
+ ['Prochlorperazine','5 mg oral or 12.5 mg IV/IM','Oral/IV/IM','Once only','ed'],
+['Adrenaline (child)','10 microg/kg (0.01 mL/kg of 1:1000), max 500 microg','IM, lateral thigh','Every 5 min prn','ed'],
+['Adrenaline (nebulised, child)','5 mg (5 mL of 1:1000) undiluted','Nebuliser','Airway obstruction; repeat once after 30 min','ed'],
+['Salbutamol (child)','1–6 y: 6 puffs or 2.5 mg nebule; 6+: 12 puffs or 5 mg','Spacer or nebuliser','Every 20 min, up to 3 doses','ed'],
+['Sodium chloride 0.9% (child)','20 mL/kg, max 1000 mL','IV/IO','Shock, once','ed'],
+['Desloratadine','1–5 mg by age','Oral','Once daily, children','ed']],
 calc:{note:'Pre-hospital weight-based doses from CPG-004-P. Adrenaline 1:1000 is 1 mg/mL.',fn:w=>{const a=Math.min(w*10,500);return[
  {hot:1,label:'IM adrenaline 10 microg/kg',value:`${Math.round(a)} microg · ${(a/1000).toFixed(2)} mL`,note:(w*10>500?'Capped at the 500 microg maximum. ':'')+'Repeat every 5 minutes as needed.'},
  {label:'Saline aliquot 10 mL/kg (max 250 mL)',value:`${Math.round(Math.min(w*10,250))} mL`,note:`Up to ${Math.round(w*20)} mL in total (20 mL/kg).`},
- {label:'Prednisolone, persistent wheeze',value:`${Math.min(Math.round(w),50)} mg`,note:'1 mg/kg to 50 mg; adults 50 mg.'}]}},
+ {label:'Prednisolone, persistent wheeze',value:`${Math.min(Math.round(w),50)} mg`,note:'1 mg/kg to 50 mg; adults 50 mg.'},
+{label:'Child saline bolus 20 mL/kg (max 1 L)',value:`${Math.min(Math.round(w*20),1000)} mL`,note:'Hospital, P1.1.'}]}},
 diffs:[
  ['IM adrenaline','10 microg/kg, max 500 microg','0.5 mg fixed'],
  ['Fluid target','SBP 100 or more','SBP over 90'],
  ['Fluid volume','up to 20 mL/kg','up to 1000 mL'],
  ['Antihistamine','fexofenadine 180 mg','loratadine 10 mg'],
  ['Angioedema','nebulised adrenaline','airway manoeuvres, escalate'],
- ['Steroid','prednisolone for persistent wheeze','not included']]
+ ['Steroid','prednisolone for persistent wheeze','not included'],
+['Children in hospital','10 microg/kg IM','P1.1: 10 microg/kg IM (same); saline 20 mL/kg']]
 };
 </script>
 <script src="../assets/app.js"></script>

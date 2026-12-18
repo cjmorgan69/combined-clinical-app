@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortness of breath (adult) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Shortness of breath (adult)',
+crumb:'Hospital only (adults) › Shortness of breath (adult)',
+code:'HOS-A2.1 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline. For asthma, COPD or cardiac causes see those combined pages.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Shortness of breath, A2.1',url:'https://aci.health.nsw.gov.au/ecat/adult/shortness-of-breath',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'Position and oxygen',items:[
+  {t:'Sit upright or semi-reclined',s:'ed'},
+  {t:'Oxygen if breathless, aiming for SpO2 over 93% (88–92% if at risk of hypercapnia)',s:'ed'},
+  {t:'Poor breathing effort: consider non-invasive ventilation and escalate',s:'ed',pri:1}]},
+ {h:'Switch protocol if',items:[
+  {t:'Wheeze or quiet breath sounds: asthma protocol (A2.2)',s:'ed'},
+  {t:'Crackles with raised JVP or peripheral oedema: cardiac protocol (A2.3)',s:'ed'},
+  {t:'Meets sepsis criteria: sepsis protocol (A3.4)',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'CXR if life-threatening or pneumothorax suspected',s:'ed'},
+  {t:'FBC, UEC; ABG or VBG if moderate to severe distress; troponin if cardiac cause; INR if on warfarin',s:'ed'},
+  {t:'Temperature under 35 °C or 38.5 °C and over: two sets of blood cultures',s:'ed'},
+  {t:'Respiratory viral PCR, sputum culture, urinary antigens if indicated',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Adults with shortness of breath or a flu-like illness, where no more specific protocol fits.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Suspected foreign body aspiration, anaphylaxis</li><li>Malignancy; pregnant or within 3 months postpartum; recent long-haul travel</li><li>Previous intubation or ICU admission; not responding to pre-hospital treatment</li><li>Altered consciousness, tripod position, stridor, oropharyngeal swelling</li><li>Severe distress, talking in words only, silent chest, slow breathing, cyanosis</li><li>Chest pain, presyncope, arrhythmia, fever, urticarial rash</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[['Oxygen','2–15 L/min, device dependent','Inhaled','To SpO2 over 93%','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -15,11 +15,12 @@ window.G={
 title:'Traumatic or hypoxic brain injury',
 crumb:'Neurological › Head injury',
 code:'NEU-005 · prototype v0.5',
-intro:'Merges the ambulance traumatic or hypoxic brain injury guideline (preventing secondary injury with oxygen, blood pressure and head position) with the hospital ED nurse mild head injury protocol (16 and over, GCS 13–15).',
-noMatch:'ECAT has no protocol for severe brain injury. Its mild head injury protocol covers GCS 13–15 only and sends GCS 12 or less, or major trauma, to the broader Traumatic injury protocol, which isn’t merged here.',
+intro:'Merges the ambulance traumatic or hypoxic brain injury guideline (preventing secondary injury with oxygen, blood pressure and head position) with the hospital ED nurse mild head injury protocol (16 and over, GCS 13–15). Children in hospital follow ECAT P4.2 Head injury.',
+noMatch:'ECAT has no protocol for severe brain injury. Its mild head injury protocol covers adults with GCS 13–15 only and sends GCS 12 or less, or major trauma, to the broader Traumatic injury protocol, which isn’t merged here. Children’s head injury of any severity is covered by P4.2, shown here.',
 sources:[
  {s:'ph',name:'Traumatic or Hypoxic Brain Injury, CPG-144-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/neurological/page/traumatic-or-hypoxic-brain-injury-p',meta:'SA Ambulance Service · v1.0, 30 Jun 2021'},
- {s:'ed',name:'Mild head injury, A4.3',url:'https://aci.health.nsw.gov.au/ecat/adult/mild-head-injury',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over, GCS 13–15'}],
+ {s:'ed',name:'Mild head injury, A4.3',url:'https://aci.health.nsw.gov.au/ecat/adult/mild-head-injury',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over, GCS 13–15'},
+ {s:'ed',name:'Head injury, P4.2',url:'https://aci.health.nsw.gov.au/ecat/paediatric/head-injury',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
 guide:[
  {h:'First',items:[
   {t:'GCS 12 or less, or major trauma criteria: use the traumatic injury protocol',s:'ed',pri:1},
@@ -48,7 +49,15 @@ guide:[
   {t:'Nausea: metoclopramide 10 mg (over 20), ondansetron 4 mg or prochlorperazine; persistent vomiting: escalate',s:'ed'},
   {t:'INR if on warfarin',s:'ed'}]},
  {h:'Transport',items:[
-  {t:'Rapid transport and notify per the Major Trauma Triage Tool, DTT or local regional arrangement',s:'ph'}]}],
+  {t:'Rapid transport and notify per the Major Trauma Triage Tool, DTT or local regional arrangement',s:'ph'}]},
+ {h:'Children in hospital (P4.2)',items:[
+  {t:'Covers any head trauma from 4 weeks to 15 years; treatment depends on severity',s:'ed'},
+  {t:'Pain 1–3: paracetamol 15 mg/kg (max 1000 mg) and/or ibuprofen 10 mg/kg (3 months and over, max 400 mg)',s:'ed'},
+  {t:'Pain 4–6: oxycodone 0.1 mg/kg (max 5 mg; 1–12 months 0.05 mg/kg, max 0.5 mg); severe pain: give analgesia and escalate',s:'ed'},
+  {t:'Vomiting: ondansetron over 6 months: 2 mg (8–15 kg), 4 mg (15–30 kg) or 8 mg (over 30 kg) orally',s:'ed'},
+  {t:'Moderate, severe or deteriorating: FBC, UEC, VBG, coags, group and hold; minor injury: no bloods unless the cause is a concern',s:'ed'},
+  {t:'Imaging is ordered by a medical or nurse practitioner; escalate if urgent',s:'ed'},
+  {t:'Shock: saline 10 mL/kg IV/IO, repeat once if needed',s:'ed'}]}],
 prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
 <h2>Secondary brain injury</h2><p>After the initial injury, further damage comes from hypoxia, high CO2, low blood pressure, low glucose, bleeding, swelling and seizures. Hypoxia and hypotension most strongly predict a poor outcome. ${T('ph')}</p>
 <h2>Keep the brain perfused</h2><p>Maintain ventilation and blood pressure and prevent rises in intracranial pressure. Autoregulation may be lost, so the BP target is higher than usual. Straining, gagging, a bent neck, lying flat and tight ties all raise pressure. ${T('ph')}</p>
@@ -70,15 +79,23 @@ meds:[
  ['Ibuprofen (H, R)','400 mg','Oral','Once','ed'],
  ['Metoclopramide (R)','10 mg (over 20)','Oral/IV/IM','Once','ed'],
  ['Ondansetron','4 mg, max 8 mg','Oral/IV/IM','Repeat once after 60 min','ed'],
- ['Prochlorperazine','5 mg oral or 12.5 mg IV/IM','Oral/IV/IM','Once','ed']],
+ ['Prochlorperazine','5 mg oral or 12.5 mg IV/IM','Oral/IV/IM','Once','ed'],
+['Paracetamol (child)','15 mg/kg, max 1000 mg','Oral','Once','ed'],
+['Ibuprofen (child)','10 mg/kg, max 400 mg (3 months+)','Oral','Once','ed'],
+['Oxycodone IR (child)','0.1 mg/kg, max 5 mg (1–12 months 0.05 mg/kg, max 0.5 mg)','Oral','Pain 4–6, once','ed'],
+['Ondansetron (child)','2 mg (8–15 kg), 4 mg (15–30 kg), 8 mg (over 30 kg)','Oral','Over 6 months, once','ed'],
+['Sodium chloride 0.9% (child)','10 mL/kg, max 1000 mL','IV/IO','Bolus, repeat once','ed']],
 calc:{start:70,note:'Pre-hospital IV saline limits.',fn:w=>[
  {hot:1,label:'Total saline 20 mL/kg',value:`${Math.round(w*20)} mL`,note:'Both age groups (pre-hospital).'},
- {label:'Aliquot under 14 years: 10 mL/kg (max 250 mL)',value:`${Math.min(Math.round(w*10),250)} mL`,note:'14 and over: 250 mL aliquots.'}]},
+ {label:'Aliquot under 14 years: 10 mL/kg (max 250 mL)',value:`${Math.min(Math.round(w*10),250)} mL`,note:'14 and over: 250 mL aliquots.'},
+{label:'Child paracetamol 15 mg/kg (max 1 g)',value:`${Math.min(Math.round(w*15),1000)} mg`,note:'Hospital, children.'},
+{label:'Child saline 10 mL/kg',value:`${Math.min(Math.round(w*10),1000)} mL`,note:'Hospital, P4.2; repeat once.'}]},
 diffs:[
  ['Scope','severe traumatic or hypoxic injury','mild head injury, GCS 13–15'],
  ['BP target','MAP ≥ 90 or SBP ≥ 110','treat shock if SBP < 90'],
  ['SpO2 target','over 94%','over 93%'],
- ['Monitoring','GCS, EtCO2, ECG, BGL','GCS, A-WPTAS']]
+ ['Monitoring','GCS, EtCO2, ECG, BGL','GCS, A-WPTAS'],
+['Children in hospital','same guideline','P4.2 Head injury, any severity']]
 };
 </script>
 <script src="../assets/app.js"></script>

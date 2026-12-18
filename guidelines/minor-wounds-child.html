@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minor wounds (child) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Minor wounds (child)',
+crumb:'Hospital only (children) › Minor wounds (child)',
+code:'HOS-P11.1 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Minor wounds, P11.1',url:'https://aci.health.nsw.gov.au/ecat/paediatric/minor-wounds',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
+guide:[
+ {h:'Clean',items:[
+  {t:'Direct pressure for bleeding; manage procedural pain first (nitrous oxide 12 months+, topical anaesthetic gel)',s:'ed'},
+  {t:'Irrigate thoroughly with saline or running water under pressure; remove surface debris',s:'ed',pri:1}]},
+ {h:'Close and dress',items:[
+  {t:'Photograph with parental consent',s:'ed'},
+  {t:'Steri-strips for straight, low-tension cuts; not skin tears',s:'ed'},
+  {t:'Sutures or staples only by trained nurses; tissue adhesive is an option',s:'ed'},
+  {t:'Non-adherent dressing; calcium alginate for local bleeding; tetanus if due',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Children 4 weeks to 15 years with minor wounds.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Bleeding disorder; unimmunised; immunodeficiency</li><li>Over 24 hours old; bite; high-energy injury</li><li>Uncontrolled bleeding; embedded foreign body; nerve or vessel damage</li><li>Cuts to genitals, hands, feet, lips, eyelids or ears; over 10 cm</li><li>Possible fracture or tendon injury; several areas injured</li></ul>`,
+medNote:'Weight is mandatory. Standard ECAT steps also apply: paracetamol 15 mg/kg, ibuprofen 10 mg/kg (3 months+), ondansetron by weight, glucose gel by age for low BGL. Shaded ECAT sections need extra education.',
+meds:[['Laceraine gel (adrenaline/lidocaine/tetracaine)','0.1 mL/kg, max 3 mL','Topical','Once','ed'],
+['Nitrous oxide 50%','self-administered','Inhaled','12 months+','ed']],
+calc:{start:20,note:'Hospital doses by weight.',fn:w=>[{hot:1,label:'Laceraine gel 0.1 mL/kg (max 3 mL)',value:`${Math.min(Math.round(w)/10,3)} mL`,note:'Topical, once.'}]}
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

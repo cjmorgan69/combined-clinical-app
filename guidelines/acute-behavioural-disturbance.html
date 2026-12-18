@@ -14,11 +14,12 @@ const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
 window.G={
 title:'Acute behavioural disturbance',
 crumb:'Neurological › Behaviour',
-code:'NEU-001 · adults · prototype v0.5',
-intro:'Merges the ambulance acute behavioural disturbance guideline (de-escalation, oral then IM sedation, Mental Health Act powers) with the hospital ED nurse protocol (16–65, or 16–55 for Aboriginal and Torres Strait Islander people; nurses with violence-prevention training only). Both put de-escalation first and oral medicines before injections.',
+code:'NEU-001 · adults and 10–15 years · prototype v0.5',
+intro:'Merges the ambulance acute behavioural disturbance guideline (de-escalation, oral then IM sedation, Mental Health Act powers) with the hospital ED nurse protocol (16–65, or 16–55 for Aboriginal and Torres Strait Islander people; nurses with violence-prevention training only). Both put de-escalation first and oral medicines before injections. Young people aged 10–15 in hospital follow ECAT P8.1.',
 sources:[
  {s:'ph',name:'Acute Behavioural Disturbance, CPG-027-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/neurological/page/acute-behavioural-disturbance-p',meta:'SA Ambulance Service · v10.3, 22 Jan 2025 · links to CTL-011, 052, 053, 056, 122, 123'},
- {s:'ed',name:'Acute behavioural disturbance, A8.1',url:'https://aci.health.nsw.gov.au/ecat/adult/acute-behavioural-disturbance',meta:'NSW ACI Adult ECAT · Jul 2024, review due Jan 2026 · 16–65 (16–55 if Aboriginal or Torres Strait Islander) · EDVPM training required'}],
+ {s:'ed',name:'Acute behavioural disturbance, A8.1',url:'https://aci.health.nsw.gov.au/ecat/adult/acute-behavioural-disturbance',meta:'NSW ACI Adult ECAT · Jul 2024, review due Jan 2026 · 16–65 (16–55 if Aboriginal or Torres Strait Islander) · EDVPM training required'},
+ {s:'ed',name:'Acute behavioural disturbance, P8.1',url:'https://aci.health.nsw.gov.au/ecat/paediatric/acute-behavioural-disturbance',meta:'NSW ACI Paediatric ECAT · Jul 2024, review due Jan 2026 · 10 to 15 years'}],
 guide:[
  {h:'Safety first',alert:1,items:[
   {t:'Don’t manage without enough support; escalate (code black) if risk continues or restraint is needed',pri:1},
@@ -49,7 +50,12 @@ guide:[
  {h:'Document',items:[
   {t:'MSE and SAT scores, Mental Health Act powers, restraint or sedation, statement of rights, consent, VIRCA',s:'ph'},
   {t:'Reason for sedation, drugs and doses, what worked; IMS+, Restraint Register',s:'ed'},
-  {t:'First presentation: FBC, UEC, LFT, TSH, glucose; βHCG if relevant; urine drug screen if indicated',s:'ed'}]}],
+  {t:'First presentation: FBC, UEC, LFT, TSH, glucose; βHCG if relevant; urine drug screen if indicated',s:'ed'}]},
+ {h:'Children 10–15 in hospital (P8.1)',items:[
+  {t:'Search the young person or belongings only with consent or under the Mental Health Act; two staff, in private',s:'ed'},
+  {t:'Verbal de-escalation first; involve family or carer',s:'ed'},
+  {t:'If that fails: diazepam 0.2 mg/kg orally (max 10 mg), or olanzapine 2.5 mg (under 40 kg) or 5 mg (40 kg+); olanzapine preferred if on regular antipsychotics',s:'ed',pri:1},
+  {t:'Watch them at all times after sedation; document reasons, medicines and response',s:'ed'}]}],
 prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
 <h2>Find the cause</h2><p>Behavioural disturbance can come from many conditions. Suspect a medical cause with new onset at 45 or over, abnormal vital signs, disorientation or altered consciousness. ${T('ph')}</p>
 <h2>Least restrictive care</h2><p>Use the least restrictive, least invasive option for the shortest time. Verbal de-escalation is essential. Record why restraint or sedation was needed. Restraint risks trauma and injury, and removes autonomy. Avoid the prone position.</p>
@@ -73,12 +79,14 @@ meds:[
  ['Paracetamol (H)','1000 mg','Oral','Once','ed'],
  ['Ibuprofen (H, R)','400 mg','Oral','Once','ed'],
  ['Ondansetron','4 mg, max 8 mg','Oral/IV/IM','Repeat once after 60 min','ed'],
- ['Sodium chloride 0.9%','250 mL, max 1000 mL','IV/IO','Shock, every 10 min','ed']],
+ ['Sodium chloride 0.9%','250 mL, max 1000 mL','IV/IO','Shock, every 10 min','ed'],
+['Diazepam (10–15 y)','0.2 mg/kg, max 10 mg','Oral','Once','ed'],
+['Olanzapine (10–15 y)','2.5 mg under 40 kg; 5 mg 40 kg+','Oral','Once','ed']],
 diffs:[
  ['Oral benzodiazepine','lorazepam 1–3 mg (max 4)','diazepam 10 mg once'],
  ['Olanzapine','5–10 mg, can repeat','5 mg once'],
  ['IM sedation','droperidol 5–10 mg','not in protocol: escalate'],
- ['Age range','16–64 for sedation','16–65 (16–55 Aboriginal and Torres Strait Islander)']]
+ ['Age range','16–64 for sedation','16–65 (16–55 Aboriginal and Torres Strait Islander); 10–15 in P8.1']]
 };
 </script>
 <script src="../assets/app.js"></script>

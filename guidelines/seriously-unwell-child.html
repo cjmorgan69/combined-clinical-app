@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recognition of the seriously unwell child reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Recognition of the seriously unwell child',
+crumb:'Hospital only (children) › Recognition of the seriously unwell child',
+code:'HOS-P13.2 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline. Related: Sepsis (paediatric) combined page.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Recognition of the seriously unwell child, P13.2',url:'https://aci.health.nsw.gov.au/ecat/paediatric/recognition-seriously-unwell-child',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
+guide:[
+ {h:'First',items:[
+  {t:'Continuous cardiorespiratory monitoring; bare or near-bare weight',s:'ed',pri:1},
+  {t:'Minimal handling; keep calm if there is stridor; infant warmer if available',s:'ed'},
+  {t:'Inadequate breathing: start CPR and switch to the arrest protocol',s:'ed'}]},
+ {h:'Circulation',alert:1,items:[
+  {t:'Bradycardia and low blood pressure are late, pre-terminal signs',s:'ed'},
+  {t:'Persistent tachycardia, weak pulses: think of sepsis',s:'ed'},
+  {t:'Shock: saline 20 mL/kg IV/IO once (max 1000 mL)',s:'ed'}]},
+ {h:'Disability and exposure',items:[
+  {t:'Reduced AVPU: go on to GCS, pupils and limb strength',s:'ed'},
+  {t:'BGL; if over 10 mmol/L check ketones',s:'ed'},
+  {t:'Warm actively (skin-to-skin for infants); look for injury, rash, infection',s:'ed'},
+  {t:'Then switch to the protocol that fits',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'FBC, UEC, CRP or procalcitonin, VBG with lactate; urine MC&S',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Children 4 weeks to 15 years who are unwell without a clear cause.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Under 3 months; immunosuppressed; premature or low birth weight</li><li>High parental or carer concern</li><li>Seizure, abnormal posture, floppy, lethargic, high-pitched cry, bulging fontanelle</li><li>Apnoea, grunting, severe distress; bradycardia or hypotension</li><li>Pale, mottled or blue; bilious vomiting; distended abdomen; red-currant stool; hypothermia</li></ul>`,
+medNote:'Weight is mandatory. Standard ECAT steps also apply: paracetamol 15 mg/kg, ibuprofen 10 mg/kg (3 months+), ondansetron by weight, glucose gel by age for low BGL. Shaded ECAT sections need extra education.',
+meds:[['Sodium chloride 0.9%','20 mL/kg, max 1000 mL','IV/IO','Shock, once','ed']],
+calc:{start:15,note:'Hospital doses by weight.',fn:w=>[{hot:1,label:'Saline 20 mL/kg (max 1 L)',value:`${Math.min(Math.round(w*20),1000)} mL`,note:'Shock, once.'}]}
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

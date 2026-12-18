@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdominal pain (child) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Abdominal pain (child)',
+crumb:'Hospital only (children) › Abdominal pain (child)',
+code:'HOS-P7.1 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Abdominal pain, P7.1',url:'https://aci.health.nsw.gov.au/ecat/paediatric/abdominal-pain',meta:'NSW ACI Paediatric ECAT · Dec 2023, review due Jan 2026 · 4 weeks to 15 years'}],
+guide:[
+ {h:'Care',items:[
+  {t:'Offer analgesia (and antiemetic if needed) to every child',s:'ed',pri:1},
+  {t:'Shock: saline 20 mL/kg once',s:'ed'},
+  {t:'BGL; if over 10 mmol/L check ketones',s:'ed'}]},
+ {h:'Causes to consider',items:[
+  {t:'Appendicitis, constipation, gastroenteritis, trauma',s:'ed'},
+  {t:'Adolescents: ectopic pregnancy, ovarian torsion or cyst, pelvic infection, testicular torsion',s:'ed'},
+  {t:'Less common: gallstones, pancreatitis, renal stones, inflammatory bowel disease',s:'ed'}]},
+ {h:'Tests',items:[
+  {t:'Urinalysis; βHCG if relevant',s:'ed'},
+  {t:'Imaging on medical or NP request',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Children 4 weeks to 15 years with abdominal pain or discomfort.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Recent abdominal surgery; swallowed foreign body (e.g. magnets, battery)</li><li>Pain not relieved by usual measures; weight loss; pregnancy</li><li>Syncope, systemically unwell, bilious or projectile vomiting</li><li>Episodic pain with pallor; guarding; mass; distension; GI bleeding</li><li>Red jelly stool; inguinoscrotal pain or swelling; fever; won’t walk</li></ul>`,
+medNote:'Weight is mandatory. Standard ECAT steps also apply: paracetamol 15 mg/kg, ibuprofen 10 mg/kg (3 months+), ondansetron by weight, glucose gel by age for low BGL. Shaded ECAT sections need extra education.',
+meds:[['Sodium chloride 0.9%','20 mL/kg, max 1000 mL','IV/IO','Shock, once','ed']],
+calc:{start:20,note:'Hospital doses by weight.',fn:w=>[{hot:1,label:'Saline 20 mL/kg (max 1 L)',value:`${Math.min(Math.round(w*20),1000)} mL`,note:'Shock, once.'}]}
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

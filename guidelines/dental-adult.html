@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dental presentations (adult) reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Dental presentations (adult)',
+crumb:'Hospital only (adults) › Dental presentations (adult)',
+code:'HOS-A10.1 · hospital only · prototype v0.9',
+intro:'The NSW ECAT ED nurse protocol on its own. SA Ambulance has no pre-hospital equivalent guideline.',
+noMatch:'No SA Ambulance (pre-hospital) equivalent. Before hospital, universal care and related SAAS guidelines apply.',
+sources:[
+ {s:'ed',name:'Dental presentations, A10.1',url:'https://aci.health.nsw.gov.au/ecat/adult/dental-presentations',meta:'NSW ACI Adult ECAT · Oct 2026, review due 2030 · 16 and over'}],
+guide:[
+ {h:'Knocked-out adult tooth',items:[
+  {t:'An emergency: best within 60 minutes',s:'ed',pri:1},
+  {t:'Hold by the crown, not the root; rinse with saline; push back into the socket; bite on gauze',s:'ed'},
+  {t:'Or store in milk or saline; keep broken fragments in milk',s:'ed'}]},
+ {h:'Bleeding socket',items:[
+  {t:'Gauze in the socket and bite firmly for 15 minutes',s:'ed'},
+  {t:'Still bleeding: rinse, then gauze soaked in tranexamic acid (500 mg tablet in 10 mL water)',s:'ed'}]},
+ {h:'Also',items:[
+  {t:'Breathing difficulty after a dental injury may mean an inhaled tooth',s:'ed'},
+  {t:'INR if on warfarin; imaging on medical or NP request',s:'ed'}]}],
+prin:`<h2>Scope</h2><p>Adults with a dental injury or dental pain.</p> ${T('ed')}`,
+flags:`<h2>Red flags: escalate (CERS)</h2><ul><li>Late presentation; anticoagulants; recent dental surgery</li><li>Uncontrolled bleeding; head strike with loss of consciousness; neck injury; facial fracture</li><li>Airway problems or possible inhaled tooth</li><li>Face or neck swelling, trouble swallowing or opening the mouth, can’t poke tongue out</li><li>Sepsis signs or fever</li></ul>`,
+medNote:'Standard ECAT steps also apply: pain-score analgesia ladder (see Pain management), antiemetics, low BGL treatment and saline 250 mL boluses for shock (max 1000 mL). Shaded ECAT sections need extra education.',
+meds:[['Tranexamic acid solution','500 mg tablet in 10 mL water','Topical (soaked gauze)','Once','ed']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
