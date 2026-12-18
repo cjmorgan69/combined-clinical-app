@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chest pain and ACS combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Chest pain and acute coronary syndromes',
+crumb:'Cardiac › Chest pain',
+code:'CAR-001 · adults · prototype v0.4',
+intro:'Merges the ambulance chest pain and ACS guideline (Code STEMI, PCI destination, IV opioids) with the hospital ED nurse chest pain protocol (16 and over, used with the NSW PACSA pathway). Both start with an ECG within 10 minutes, aspirin and sublingual GTN.',
+sources:[
+ {s:'ph',name:'Chest Pain/Acute Coronary Syndromes, CPG-132-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/cardiac/page/chest-pain-p',meta:'SA Ambulance Service · v2.2, 16 Jun 2022 · Code STEMI Tool is in the app'},
+ {s:'ed',name:'Chest pain, A3.2',url:'https://aci.health.nsw.gov.au/ecat/adult/chest-pain',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over · use with PACSA flowchart'}],
+guide:[
+ {h:'First',alert:1,items:[
+  {t:'12-lead ECG within 10 minutes of first contact',pri:1},
+  {t:'Universal care',s:'ph'},
+  {t:'Cardiac monitor; ECG reviewed by a senior clinician or ECG reading service; position of comfort',s:'ed'},
+  {t:'Oxygen only if needed',sub:[{t:'not routine if SpO2 94% or more; target 94–98% (COPD 88–92%)',s:'ph'},{t:'if breathless, keep SpO2 over 93% (88–92% if at risk of hypercapnia)',s:'ed'}]},
+  {t:'Possible STEMI or high-risk ACS with haemodynamic compromise: resus area and/or defibrillator pads',s:'ed'}]},
+ {h:'Aspirin',items:[
+  {t:'Aspirin 300 mg orally, chewed or dissolved, unless already given or contraindicated'}]},
+ {h:'GTN',items:[
+  {t:'Do not give GTN after PDE-5 inhibitors',pri:1,sub:[{t:'sildenafil or vardenafil in the last 24 hours; tadalafil in the last 48 hours'},{t:'avanafil in the last 24 hours',s:'ph'},{t:'avanafil in the last 12 hours; riociguat currently; known severe anaemia',s:'ed'}]},
+  {t:'Sublingual GTN 300 microg, repeat every 5 minutes as needed, if BP is adequate and rate and rhythm are appropriate',s:'ph'},
+  {t:'First-ever nitrate, SBP 100–120 mmHg, or 65 and over',s:'ed',sub:[{t:'tablet 300 microg (max 1800 microg) or spray 400 microg (max 1200 microg)'}]},
+  {t:'All other patients',s:'ed',sub:[{t:'tablet 300–600 microg (max 1800 microg) or spray 400–800 microg (max 1200 microg)'}]},
+  {t:'Wait 5 minutes, check BP and pain; repeat only if SBP over 100 mmHg and pain persists',s:'ed'},
+  {t:'Caution in right ventricular infarction and severe aortic stenosis',s:'ph'}]},
+ {h:'Pain not relieved',items:[
+  {t:'Continue GTN; consider clinical support',s:'ph'},
+  {t:'Severe pain, stable GCS 15 (or normal) and SBP 100 mmHg or more',s:'ph',sub:[{t:'IV fentanyl 25–50 microg slow push over at least 1 minute, every 5 minutes, total max 300 microg'},{t:'or IV morphine 2.5–5 mg every 5 minutes, total max 30 mg, if fentanyl is unavailable or unsuitable'},{t:'monitor EtCO2 after opioids'}]},
+  {t:'By pain score',s:'ed',sub:[{t:'1–3: paracetamol 1000 mg orally once'},{t:'4–6: oxycodone IR 5 mg orally (2.5 mg if 65+), repeat once after 30 min'},{t:'7–10: fentanyl 50 microg IV/IN (25 microg if 65+), repeat once after 5 min; or morphine 5 mg IV (2.5 mg if 65+)'},{t:'no fentanyl or morphine if SBP under 100 mmHg'}]},
+  {t:'Use lower opioid doses first in frail or older patients (65 and over)'}]},
+ {h:'STEMI',alert:1,items:[
+  {t:'Assess with the Code STEMI Tool; apply defibrillation pads',s:'ph'},
+  {t:'Inferior STEMI: record right-sided leads (V4R) and mark them on the printout',s:'ph'},
+  {t:'Consider urgent clinical support. Rapid transport to a PCI facility if under 60 minutes away; unstable, closest appropriate hospital',s:'ph'},
+  {t:'Call the SA Code Notification Line (select Code STEMI and destination); ISBAR handover stating “Code STEMI” and ETA. No answer: notify via the receiving ED on SAGRN',s:'ph'},
+  {t:'STEMI criteria met: escalate per local pathway; nurse-administered thrombolysis if accredited',s:'ed'}]},
+ {h:'Cardiogenic shock',alert:1,items:[
+  {t:'Presumed cardiac pain with ischaemic ECG changes and SBP under 90 mmHg',s:'ph',sub:[{t:'urgent clinical support; IV access; posture; prepare for deterioration'},{t:'PCI facility if clinical support is present and under 60 minutes; otherwise closest appropriate hospital'},{t:'Code STEMI notification if applicable'}]},
+  {t:'Shock or SBP under 90 mmHg: 250 mL sodium chloride 0.9% bolus every 10 minutes, up to 1000 mL; watch for fluid overload if heart failure',s:'ed'}]},
+ {h:'High-risk chest pain without STEMI',items:[
+  {t:'Chest pain on arrival plus either',s:'ph',sub:[{t:'ECG: ST depression over 0.5 mm or transient ST elevation over 0.5 mm in 2+ contiguous leads'},{t:'risk factors: diabetes, chronic renal failure, previous PCI, AMI, stent or CABG'}]},
+  {t:'Transport to a PCI facility if under 60 minutes; regional or unstable, closest appropriate hospital',s:'ph'},
+  {t:'Ischaemic ECG changes: escalate. Repeat ECG every 30 minutes while symptoms continue',s:'ed'}]},
+ {h:'Disposition and tests',items:[
+  {t:'Resolved chest pain: closest appropriate hospital',s:'ph'},
+  {t:'CXR; FBC, UEC, troponin (repeat per PACSA); INR if on warfarin',s:'ed'},
+  {t:'Nausea: metoclopramide 10 mg (over 20), ondansetron 4 mg (max 8 mg) or prochlorperazine',s:'ed'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Treat chest pain as cardiac</h2><p>No single feature rules ACS in or out, so treat chest pain as ischaemic unless there is an obvious other cause. Also consider aortic dissection, pulmonary embolism and tension pneumothorax. ${T('ph')}</p>
+<h2>Atypical presentations</h2><p>People with diabetes, older people, women and young patients may present with breathlessness, nausea, abdominal pain, palpitations, syncope or cardiac arrest. ${T('ed')}</p>
+<h2>A normal ECG doesn’t rule it out</h2><p>Take serial ECGs (every 10–15 minutes until pain-free pre-hospital) and compare with old ones. Diagnosis rests on history, serial ECGs and troponin.</p>
+<h2>GTN</h2><p>Nitrates relieve ischaemic pain but can drop BP sharply, especially the first time. Avoid where hypotension would be dangerous. After 3 doses without relief, consider other therapy. ${T('ph')}</p>
+<h2>Opioids</h2><p>Reserve for unacceptable pain: they slow gastric emptying and delay oral ACS drugs. Fentanyl is preferred pre-hospital. Start low in frail or older patients. ${T('ph')} Ongoing pain may mean ongoing myocardial damage, so relieve it effectively. ${T('ed')}</p>
+<h2>Early PCI</h2><p>Early primary PCI improves STEMI outcomes, and early notification cuts time to treatment. Where PCI isn’t available, timely thrombolysis helps. ${T('ph')}</p>
+<h2>Adelaide PCI facilities</h2><p>Public: FMC, LMH, RAH, TQEH. Private: Ashford, Flinders Private Chest Pain Centre, Calvary Adelaide, St Andrews. ${T('ph')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>History</h3><ul><li>Cardiac history</li><li>Cardiac risk factors: over 55, family history, hypertension, high cholesterol, diabetes, smoking, Aboriginal and Torres Strait Islander</li></ul></div>
+<div><h3>Clinical</h3><ul><li>Altered consciousness</li><li>Syncope</li><li>Shortness of breath</li><li>Active chest pain or ischaemic symptoms</li><li>Ischaemic ECG changes</li><li>Arrhythmia</li><li>Hypotension</li><li>Sweating</li></ul></div>
+<div><h3>Adult at risk</h3><ul><li>Patient or carer concern</li><li>Frailty</li><li>Multiple comorbidities</li><li>Unplanned return</li></ul></div>
+</div>
+<h2>Symptoms</h2><p>Pain, discomfort or heaviness, spreading to jaw, shoulder, arm or epigastrium; breathlessness; palpitations; nausea; pallor; sweating; fatigue.</p>
+<h2>History prompts</h2><ul class="g"><li>Recent vaccinations, including COVID-19</li><li>Pre-hospital treatment; current medicines</li></ul>`,
+medNote:'(H) hepatic, (R) renal caution: escalate to a medical or nurse practitioner.',
+meds:[
+ ['Aspirin (H, R)','300 mg','Oral, chewed','Once unless given',''],
+ ['GTN','300 microg','Sublingual','Every 5 min prn','ph'],
+ ['GTN tablet','300 microg (cautious group) or 300–600 microg; max 1800 microg','Sublingual','Every 5 min if SBP > 100','ed'],
+ ['GTN spray','400 microg (cautious group) or 400–800 microg; max 1200 microg','Sublingual','Every 5 min if SBP > 100','ed'],
+ ['Fentanyl','25–50 microg, max 300 microg','IV slow push','Every 5 min prn','ph'],
+ ['Fentanyl (H, R)','50 microg (65+: 25), max 100 (65+: 50)','IV/IN','Pain 7–10, repeat once after 5 min','ed'],
+ ['Morphine','2.5–5 mg, max 30 mg','IV','Every 5 min prn','ph'],
+ ['Morphine (H, R)','5 mg (65+: 2.5), max 10 (65+: 5)','IV/IM','Pain 7–10, repeat once','ed'],
+ ['Oxycodone IR (H, R)','5 mg (65+: 2.5), max 10 (65+: 5)','Oral','Pain 4–6, repeat once after 30 min','ed'],
+ ['Paracetamol (H)','1000 mg','Oral','Pain 1–3, once','ed'],
+ ['Oxygen','to SpO2 94–98% (ph) / over 93% (ed)','Inhaled','Only if low',''],
+ ['Sodium chloride 0.9%','250 mL, max 1000 mL','IV/IO','Shock, every 10 min','ed']],
+diffs:[
+ ['GTN dose','300 microg every 5 min','300–600 microg by group; capped totals'],
+ ['Avanafil window','24 h','12 h (also riociguat, severe anaemia)'],
+ ['Opioid','fentanyl to 300 microg or morphine to 30 mg','by pain score; one repeat; lower if 65+'],
+ ['STEMI','Code STEMI, PCI within 60 min','escalate; nurse thrombolysis if accredited'],
+ ['Destination','PCI facility for STEMI, shock, high risk','in hospital; PACSA pathway']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
