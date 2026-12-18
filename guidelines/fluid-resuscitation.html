@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluid resuscitation combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Fluid resuscitation in medical emergencies',
+crumb:'Medical › Circulation',
+code:'MED-004 · adults and children · prototype v0.2',
+intro:'The ambulance guideline for fluid resuscitation in medical (non-trauma, non-cardiac) hypovolaemia, alongside the hospital fluid steps that repeat across the NSW ECAT adult protocols. ECAT has no standalone fluid protocol, so the hospital steps here come from the shock and dehydration sections of A7.3.',
+sources:[
+ {s:'ph',name:'Fluid Resuscitation in Medical Emergencies, CPG-011-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/fluid-resuscitation-in-medical-emergencies-p',meta:'SA Ambulance Service · v3.2, 25 Nov 2021 · adults and children'},
+ {s:'ed',name:'Diarrhoea and/or vomiting, A7.3 (shock and dehydration steps)',url:'https://aci.health.nsw.gov.au/ecat/adult/diarrhoea-vomiting',meta:'NSW ACI Adult ECAT · published Dec 2023 · the same shock bolus appears in A1.1, A5.3 and other ECAT protocols'}],
+noMatch:'No standalone NSW ECAT fluid protocol. Hospital steps are the shock and dehydration fluid steps shared across ECAT protocols; use the protocol for the patient’s condition.',
+guide:[
+ {h:'General approach',items:[
+  {t:'Universal care and life support; consider clinical support',s:'ph'},
+  {t:'Treat the cause and use posture alongside fluids'},
+  {t:'Regularly reassess response; stop if signs of fluid overload',pri:1},
+  {t:'IV cannula if trained; intraosseous if IV access fails; fluid balance chart',s:'ed'},
+  {t:'Does not apply to hypotension from a primary cardiac cause',s:'ph'}]},
+ {h:'Recognise shock',items:[
+  {t:'Tachycardia with capillary refill 3 seconds or more, and/or abnormal skin perfusion, and/or hypotension',s:'ed'},
+  {t:'Children: aim for SBP at the lower end of normal for age (RDR chart)',s:'ph'}]},
+ {h:'Fluid strategy',alert:1,items:[
+  {t:'Adults: IV saline 250 mL aliquots up to 20 mL/kg',s:'ph'},
+  {t:'Children: IV saline 10 mL/kg aliquots (max 250 mL) up to 20 mL/kg',s:'ph'},
+  {t:'Not improving after 20 mL/kg: consult EOC Clinician',s:'ph'},
+  {t:'Signs of shock or SBP under 90 mmHg: 250 mL sodium chloride 0.9% IV/IO bolus',s:'ed',sub:[{t:'repeat every 10 minutes, up to 1000 mL, until SBP over 90 mmHg or shock resolves'}]},
+  {t:'Prompt transport',s:'ph'}]},
+ {h:'By cause',items:[
+  {t:'Haemorrhage with hypotension: Severe Haemorrhage guideline, CPG-133-P',s:'ph'},
+  {t:'Sepsis causing or likely to cause hypotension: Sepsis guidelines, CPG-143-P (adult) and CPG-173-P (paediatric)',s:'ph'},
+  {t:'Suspected sepsis: ECAT Sepsis protocol, A3.4',s:'ed'},
+  {t:'Obstructive shock: find and correct reversible causes, such as asthma or tension pneumothorax',s:'ph'}]},
+ {h:'Dehydration',items:[
+  {t:'Symptomatic dehydration with hypotension: general approach above',s:'ph'},
+  {t:'From hyperthermia',s:'ph',sub:[{t:'remove excess clothing'},{t:'wet the skin and increase evaporation'},{t:'cold packs to groin and armpits if available'}]},
+  {t:'Mild: oral rehydration solution 50 mL every 15–30 minutes',s:'ed'},
+  {t:'Moderate or ongoing losses, not tolerating oral: 250 mL sodium chloride 0.9% IV over 60 minutes, repeat once, maximum 500 mL',s:'ed'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Fluids are one part of treatment</h2><p>Use fluids for hypovolaemia together with universal care, posture and, where possible, treatment of the cause. ${T('ph')}</p>
+<h2>Not for cardiac hypotension</h2><p>The guideline does not cover hypotension from a primary cardiac cause. ${T('ph')}</p>
+<h2>Transport</h2><p>Transport to hospital is the intended outcome in every case. ${T('ph')}</p>
+<h2>Shock targets in hospital</h2><p>ECAT protocols give a 250 mL bolus every 10 minutes, up to 1000 mL, aiming for SBP over 90 mmHg or resolution of shock, and escalate per the local CERS protocol. ${T('ed')}</p>`,
+medNote:'Sodium chloride 0.9% throughout.',
+meds:[
+ ['Sodium chloride 0.9% (adult)','250 mL aliquots, up to 20 mL/kg','IV','Reassess after each','ph'],
+ ['Sodium chloride 0.9% (child)','10 mL/kg aliquots (max 250 mL), up to 20 mL/kg','IV','To lower-normal SBP for age','ph'],
+ ['Sodium chloride 0.9%','250 mL, max 1000 mL','IV/IO bolus','Shock, every 10 min','ed'],
+ ['Sodium chloride 0.9%','250 mL, max 500 mL','IV over 60 min','Moderate dehydration, repeat once','ed'],
+ ['Oral rehydration solution','50 mL','Oral','Mild dehydration, every 15–30 min','ed']],
+calc:{start:70,note:'Pre-hospital volumes from CPG-011-P. Adults use fixed 250 mL aliquots; children 10 mL/kg (max 250 mL).',fn:w=>{const tot=Math.round(w*20),ped=Math.round(Math.min(w*10,250));return[
+ {hot:1,label:'Total ceiling, 20 mL/kg',value:`${tot} mL`,note:'Consult EOC Clinician if perfusion has not improved by this volume.'},
+ {label:'Adult aliquots of 250 mL',value:`${Math.ceil(tot/250)} aliquots`,note:'Reassess after each one.'},
+ {label:'Child aliquot, 10 mL/kg (max 250 mL)',value:`${ped} mL`,note:`About ${Math.ceil(tot/ped)} aliquots to reach 20 mL/kg.`},
+ {label:'Hospital shock bolus ceiling',value:'1000 mL',note:'250 mL every 10 minutes, adults 16 and over.'}]}},
+diffs:[
+ ['Bolus','250 mL aliquots (child 10 mL/kg)','250 mL every 10 min'],
+ ['Ceiling','20 mL/kg','1000 mL'],
+ ['Target','child: lower-normal SBP for age','SBP over 90 mmHg'],
+ ['Dehydration','general approach; cooling if hyperthermic','oral ORS; slow 250 mL IV, max 500 mL']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

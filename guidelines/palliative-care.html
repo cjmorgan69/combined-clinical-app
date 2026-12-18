@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palliative care combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Palliative care',
+crumb:'Medical › Palliative',
+code:'MED-005 · adults · prototype v0.2',
+intro:'The ambulance palliative care guideline on its own: NSW ECAT has no matching nurse-initiated protocol. Medicines are given only on Extended Care Paramedic (ECP) or prescriber advice, so this page lists them without doses.',
+sources:[
+ {s:'ph',name:'Palliative Care, CPG-152-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/palliative-care-p',meta:'SA Ambulance Service · v1.3, 15 May 2026'}],
+noMatch:'No matching NSW ECAT protocol. In hospital, follow local palliative care and end-of-life care pathways and the treating team’s plan.',
+guide:[
+ {h:'General approach',items:[
+  {t:'Universal care and life support, focused on goals of care and the patient’s wishes',s:'ph'},
+  {t:'Problem not related to the palliative illness: treat as per the relevant guideline',s:'ph'},
+  {t:'Problem related to the palliative illness: treat symptoms in line with the goals of care',s:'ph'},
+  {t:'Consult the ECP before starting treatment, to form a care plan',s:'ph',pri:1},
+  {t:'Request clinical support from an ECP or Community Paramedic',s:'ph'},
+  {t:'Transport or refer in line with the patient’s wishes',s:'ph'}]},
+ {h:'Pain',items:[
+  {t:'Review the current analgesic regimen and the cause of pain, such as incident or breakthrough pain',s:'ph'},
+  {t:'Focus on goals of care where end-of-life care is relevant',s:'ph'},
+  {t:'ECP may advise',s:'ph',sub:[{t:'subcutaneous catheter (CPPRO-019)'},{t:'s/c morphine or fentanyl'}]}]},
+ {h:'Breathlessness',items:[
+  {t:'Position for comfort',s:'ph'},
+  {t:'Increase cool air movement: open doors or windows, use a fan',s:'ph'},
+  {t:'ECP may advise, via s/c catheter',s:'ph',sub:[{t:'s/c morphine (or fentanyl) for breathlessness'},{t:'s/c midazolam or oral clonazepam for distress or anxiety'},{t:'s/c hyoscine butylbromide for noisy breathing'}]}]},
+ {h:'Delirium or agitation',items:[
+  {t:'Position for comfort; manage pain; lighting to suit the time of day',s:'ph'},
+  {t:'Non-drug measures first',s:'ph'},
+  {t:'ECP may advise: s/c midazolam, s/c haloperidol or oral clonazepam',s:'ph'}]},
+ {h:'Nausea, vomiting and diarrhoea',items:[
+  {t:'Look for the cause: poor gastric emptying, infection, bowel obstruction',s:'ph'},
+  {t:'Consult the ECP before treating. Options may include',s:'ph',sub:[{t:'s/c metoclopramide for poor gastric emptying, <b>not</b> if bowel obstruction is suspected'},{t:'s/c ondansetron'},{t:'s/c haloperidol for suspected mechanical bowel obstruction'}]}]},
+ {h:'After death',items:[
+  {t:'Declare life extinct as per CPG-007-P',s:'ph'},
+  {t:'Call the community palliative team’s on-call number so family support can begin',s:'ph'},
+  {t:'Follow PRO-269 Reporting Deaths; contact the medical practitioner for certification',s:'ph'},
+  {t:'If certification is confirmed within 24 hours, tell EOC that police attendance is not needed',s:'ph'}]},
+ {h:'Telephone and standing orders',items:[
+  {t:'Telephone orders for stat medicines and IV fluid only in extenuating circumstances; enrolled patients near end of life should have standing PRN orders',s:'ph'},
+  {t:'Discuss with the treating palliative medical officer via the ECP, in ISBAR format',s:'ph'},
+  {t:'Two clinicians must receive a telephone order (on speaker, or the ECP as second clinician for a single responder)',s:'ph'},
+  {t:'Standing orders on scene: contact the ECP via EOC before giving',s:'ph'},
+  {t:'Record on the PCR and give the family a hospital copy: times, drug, route and dose, that it was a phone order, prescriber’s name and title, and both clinicians’ names, IDs and signatures; prescriber sends a signed order within 24 hours',s:'ph'}]}],
+prin:`<p class="note">From the pre-hospital source only. ${T('ph')}</p>
+<h2>What palliative care is</h2><p>Care that improves quality of life for people with a life-limiting illness and their families, by preventing and relieving suffering. It can start early, alongside treatments aimed at prolonging life.</p>
+<h2>Shared decisions</h2><p>Decisions are shared between the specialist palliative care service or treating doctor and the ECP. Early ECP contact through EOC means an ECP or Community Paramedic can take over care where that suits.</p>
+<h2>Recognising the terminal phase</h2><p>Reduced responsiveness or unconsciousness, unable to swallow, little or no urine, changed breathing (agonal, Cheyne-Stokes, panting or rattly), pale or mottled skin with cold hands and feet in the last hours, and restlessness that distresses family. Treatment then follows the prescribed plan, such as a 7-step pathway, through the ECP and a medical practitioner.</p>
+<h2>Common problems</h2><p>Pain choices depend on pain type and severity and on liver and kidney function, which may favour morphine over fentanyl. New, sudden breathlessness is more likely to be reversible. Delirium is common and can worsen pain; start with non-drug measures. Nausea, vomiting and diarrhoea can have many causes and may need transport for treatment.</p>`,
+medNote:'Given only on ECP or prescriber advice, usually through a subcutaneous catheter. No doses are set in the guideline.',
+meds:[
+ ['Morphine','As advised','s/c','Pain, breathlessness','ph'],
+ ['Fentanyl','As advised','s/c','Pain, breathlessness','ph'],
+ ['Midazolam','As advised','s/c','Distress, anxiety, agitation','ph'],
+ ['Clonazepam','As advised','Oral','Distress, anxiety, agitation','ph'],
+ ['Hyoscine butylbromide','As advised','s/c','Noisy breathing','ph'],
+ ['Haloperidol','As advised','s/c','Delirium; suspected mechanical bowel obstruction','ph'],
+ ['Metoclopramide','As advised','s/c','Poor gastric emptying; not in bowel obstruction','ph'],
+ ['Ondansetron','As advised','s/c','Nausea','ph']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

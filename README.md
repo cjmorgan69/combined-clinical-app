@@ -8,12 +8,16 @@ An app-style reference that merges pre-hospital and hospital guidance for the sa
 
 | Page | Sources |
 |---|---|
-| [Anaphylaxis and allergy](guidelines/anaphylaxis.html) | [SA Ambulance Service CPG-004-P](https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/anaphylaxis-and-allergy-p) (v4.2, Nov 2021) · [NSW ACI Adult ECAT A1.1](https://aci.health.nsw.gov.au/ecat/adult/anaphylaxis-allergic-reactions) (Oct 2026) |
+| [Anaphylaxis and allergy](guidelines/anaphylaxis.html) | [SAAS CPG-004-P](https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/anaphylaxis-and-allergy-p) (v4.2, Nov 2021) · [ECAT A1.1](https://aci.health.nsw.gov.au/ecat/adult/anaphylaxis-allergic-reactions) (Oct 2026) |
+| [Fluid resuscitation](guidelines/fluid-resuscitation.html) | [SAAS CPG-011-P](https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/fluid-resuscitation-in-medical-emergencies-p) (v3.2, Nov 2021) · ECAT has no fluid protocol; shock and dehydration steps from [A7.3](https://aci.health.nsw.gov.au/ecat/adult/diarrhoea-vomiting) |
+| [Hypoglycaemia](guidelines/hypoglycaemia.html) | [SAAS CPG-009-P](https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/hypoglycaemia-p) (v5.1, Mar 2022) · [ECAT A5.3](https://aci.health.nsw.gov.au/ecat/adult/hypoglycaemia) (Dec 2023, upd. Mar 2024) |
+| [Nausea and vomiting](guidelines/nausea-vomiting.html) | [SAAS CPG-016-P](https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/nausea-and-vomiting-p) (v6.1, Jun 2025) · [ECAT A7.3](https://aci.health.nsw.gov.au/ecat/adult/diarrhoea-vomiting) (Dec 2023) |
+| [Palliative care](guidelines/palliative-care.html) | [SAAS CPG-152-P](https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/palliative-care-p) (v1.3, May 2026) · no matching ECAT protocol |
 
 ## How each page works
 
 - **Setting switch:** Both / Pre-hospital / Hospital. Steps from the other setting fade back.
-- **Source tags:** blue = pre-hospital source, purple = hospital source, untagged = both agree.
+- **Source tags:** green = pre-hospital source, blue = hospital source, untagged = both agree.
 - **Tabs:** Guideline, Principle, Red flags.
 - **Bottom bar:** Medicines (merged table), Calculators (weight-based doses), Sources (links and differences).
 
@@ -21,8 +25,13 @@ An app-style reference that merges pre-hospital and hospital guidance for the sa
 
 Each page is a single self-contained HTML file. Open `index.html` in a browser, or turn on GitHub Pages (Settings → Pages → Deploy from branch → `main`, folder `/ (root)`) to get a test link.
 
+## Structure
+
+- `assets/app.css` and `assets/app.js`: shared look and renderer for every guideline page.
+- `guidelines/*.html`: one file per guideline, holding only its content in `window.G` (format described at the top of `app.js`).
+
 ## Adding a guideline
 
-1. Copy `guidelines/anaphylaxis.html` to a new file in `guidelines/`.
-2. Replace the `guide`, `prin`, `flags`, `meds` and `tools` content in its script.
+1. Copy a file in `guidelines/` to a new name.
+2. Replace the content in its `window.G` (title, sources, guide, prin, flags, meds, calc, diffs). Leave out `flags`, `calc` or `diffs` if not needed; add `noMatch` if one setting has no source.
 3. Add a card for it in `index.html` and a row in the table above.

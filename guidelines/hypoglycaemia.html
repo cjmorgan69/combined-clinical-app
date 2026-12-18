@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypoglycaemia combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Hypoglycaemia',
+crumb:'Medical › Endocrine',
+code:'MED-002 · adults, children and neonates · prototype v0.2',
+intro:'Merges the ambulance hypoglycaemia guideline (adults, children and neonates, titrated IV glucose and non-transport criteria) with the hospital ED nurse protocol (adults 16 and over, stepped by level of consciousness, thiamine first where at risk).',
+sources:[
+ {s:'ph',name:'Hypoglycaemia, CPG-009-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/hypoglycaemia-p',meta:'SA Ambulance Service · v5.1, 22 Mar 2022 · adults, children, neonates'},
+ {s:'ed',name:'Hypoglycaemia, A5.3',url:'https://aci.health.nsw.gov.au/ecat/adult/hypoglycaemia',meta:'NSW ACI Adult ECAT · published Dec 2023, updated Mar 2024, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'Recognise',items:[
+  {t:'Measure BGL in anyone with altered consciousness or behaviour, including trauma and seizure patients'},
+  {t:'Thresholds',sub:[{t:'adults and children: below 3.5 mmol/L; neonates: below 2.5 mmol/L',s:'ph'},{t:'adults: below 4 mmol/L',s:'ed'}]},
+  {t:'Use the least invasive treatment that raises the BGL',s:'ph'},
+  {t:'Position of comfort if conscious; supine if consciousness is reduced',s:'ed'}]},
+ {h:'At risk of thiamine deficiency',items:[
+  {t:'Heavy alcohol use, alcohol withdrawal or severe malnourishment: thiamine 300 mg IV/IM once, <b>before glucose</b> or as soon as possible',s:'ed',pri:1,sub:[{t:'glucose can deplete thiamine and precipitate Wernicke encephalopathy'},{t:'monitor with an alcohol withdrawal scale'}]}]},
+ {h:'Adult, conscious and able to swallow',items:[
+  {t:'Oral carbohydrate or oral glucose 15 g (if GCS allows)',s:'ph'},
+  {t:'Quick-acting carbohydrate up to 15 g: sugary soft drink, fruit juice or 40% glucose gel buccal',s:'ed',sub:[{t:'recheck BGL in 15–30 minutes and repeat until above 4 mmol/L'}]}]},
+ {h:'Adult, reduced consciousness or unable to take oral',alert:1,items:[
+  {t:'IM glucagon 1 mg',s:'ph'},
+  {t:'or IV glucose 10%, titrated against GCS and BGL',s:'ph',sub:[{t:'check IV patency with a saline flush first'},{t:'follow the infusion with IV saline 100 mL'}]},
+  {t:'40% glucose gel up to 15 g buccal in small amounts as tolerated, while getting IV access',s:'ed'},
+  {t:'10% glucose 200 mL IV over 15 minutes, once only',s:'ed'},
+  {t:'Delay in IV access: glucagon 1 mg IM, once only',s:'ed'},
+  {t:'Recheck BGL in 15 minutes',s:'ed'}]},
+ {h:'Adult, unconscious or peri-arrest',alert:1,items:[
+  {t:'50% glucose 50 mL slow IV injection, once only. Extravasation can cause tissue necrosis.',s:'ed',pri:1},
+  {t:'Delay in IV access: glucagon 1 mg IM once; recheck BGL in 15 minutes',s:'ed'},
+  {t:'IM glucagon or titrated IV glucose 10% as above; no return of normal neurological function: clinical support or EOC consult, and transport',s:'ph'}]},
+ {h:'Child (BGL below 3.5 mmol/L)',items:[
+  {t:'Consider clinical support',s:'ph'},
+  {t:'Oral carbohydrate or oral glucose 15 g (if GCS allows)',s:'ph'},
+  {t:'IM glucagon',s:'ph',sub:[{t:'under 25 kg: 0.5 mg'},{t:'25 kg and over: 1 mg'}]},
+  {t:'Glucagon ineffective or no clinical support: consult EOC Clinician, who may advise IV glucose 10%',s:'ph',sub:[{t:'start at 2 mL/kg after a saline flush'},{t:'titrate to GCS and BGL, total maximum 5 mL/kg'},{t:'follow with IV saline 1 mL/kg'}]},
+  {t:'Transport',s:'ph'}]},
+ {h:'Neonate (BGL below 2.5 mmol/L), physiologically stable',items:[
+  {t:'BGL from a heel sample',s:'ph'},
+  {t:'Gently dry the inside of the cheek with a dressing',s:'ph'},
+  {t:'Oral glucose gel 0.5 mL/kg using a 3 mL syringe',s:'ph',sub:[{t:'do not squirt into the mouth or OGT'},{t:'massage gel into the cheek with a gloved finger'}]},
+  {t:'Transport',s:'ph'}]},
+ {h:'Once recovered',items:[
+  {t:'Long-acting carbohydrate, then BGL hourly or as indicated',s:'ed'},
+  {t:'Transport, refer or self-care',s:'ph'},
+  {t:'Non-transport: the adult <b>must</b> have',s:'ph',sub:[{t:'eaten complex carbohydrate'},{t:'a BGL in a stable range'},{t:'been a previously stable diabetic'},{t:'an identified cause for the episode'},{t:'a suitable place to stay'}]},
+  {t:'Should be watched by a responsible person until medical follow-up; document thoroughly, including AMA where relevant',s:'ph'}]},
+ {h:'Other care',items:[
+  {t:'Signs of shock or SBP under 90 mmHg: 250 mL sodium chloride 0.9% IV/IO bolus, repeat every 10 minutes up to 1000 mL',s:'ed'},
+  {t:'Oxygen if short of breath, SpO2 over 93% (88–92% if at risk of hypercapnia); ECG if observations are in the Yellow or Red Zone',s:'ed'},
+  {t:'Pain score 1–6: paracetamol 1000 mg and/or ibuprofen 400 mg orally once',s:'ed'},
+  {t:'Nausea or vomiting: metoclopramide 10 mg (over 20), ondansetron 4 mg (max 8 mg) or prochlorperazine',s:'ed'},
+  {t:'Pathology: FBC, UEC, glucose; urinalysis',s:'ed'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Least invasive first</h2><p>The best treatment is the least invasive one that improves the BGL. Normal is usually above 3.5 mmol/L for adults and children and above 2.5 mmol/L for neonates. ${T('ph')}</p>
+<h2>Think of it early</h2><p>Consider hypoglycaemia in anyone with confusion, abnormal behaviour, seizures or coma. In people with diabetes, read the BGL against their usual trend.</p>
+<h2>Common causes</h2><p>Insulin or oral hypoglycaemic overdose is common. Others: poor food intake, malnourishment, vomiting, cortisol deficiency, tumours, endogenous hyperinsulinism, drugs such as salicylates, iron and alcohol, and seizures. ${T('ed')}</p>
+<h2>Thiamine before glucose</h2><p>In people who drink heavily or are severely malnourished, glucose can use up the remaining thiamine and trigger Wernicke encephalopathy, so thiamine goes first. ${T('ed')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>History</h3><ul><li>Diabetes</li><li>Insulin overdose</li><li>Alcohol misuse or recent heavy drinking</li><li>Pancreatitis or pituitary insufficiency</li><li>Liver disease</li><li>Addison disease</li></ul></div>
+<div><h3>Clinical</h3><ul><li>Altered consciousness</li><li>Agitation</li><li>Seizures</li><li>Suspected drug overdose</li><li>Hypothermia</li><li>Visual disturbance</li><li>Speech difficulty</li></ul></div>
+<div><h3>Adult at risk</h3><ul><li>Patient or carer concern</li><li>Frailty</li><li>Multiple comorbidities</li><li>Unplanned return</li></ul></div>
+</div>
+<h2>History prompts</h2><ul class="g"><li>Last oral intake; time of last insulin or oral hypoglycaemic</li><li>Diabetes or other endocrine history; recent illness or infection</li><li>Pre-hospital treatment; current medicines; allergies</li></ul>
+<h2>Signs</h2><p>Confusion, dizziness or unsteady gait, sweating or clamminess, tremor, pallor, nausea, hunger.</p>`,
+medNote:'(H) caution in hepatic impairment, (R) in renal impairment: escalate to a medical or nurse practitioner.',
+meds:[
+ ['Oral glucose or carbohydrate','15 g','Oral','If GCS allows','ph'],
+ ['Glucose 40% gel','up to 15 g','Buccal','Repeat after 15 min if needed','ed'],
+ ['Glucose gel (neonate)','0.5 mL/kg','Buccal, 3 mL syringe','Stable neonate','ph'],
+ ['Glucagon','Adult 1 mg; child < 25 kg 0.5 mg, ≥ 25 kg 1 mg','IM','Once','ph'],
+ ['Glucagon','1 mg','IM','Once, if IV delayed','ed'],
+ ['Glucose 10%','Adult titrated; child 2 mL/kg, max 5 mL/kg','IV','Titrate to GCS and BGL','ph'],
+ ['Glucose 10%','200 mL','IV over 15 min','Once only','ed'],
+ ['Glucose 50%','50 mL','Slow IV','Unconscious or peri-arrest, once','ed'],
+ ['Sodium chloride 0.9%','Flush, then adult 100 mL; child 1 mL/kg','IV','After glucose','ph'],
+ ['Thiamine','300 mg','IV/IM','Once, before glucose','ed'],
+ ['Sodium chloride 0.9%','250 mL, max 1000 mL','IV/IO','Shock, bolus every 10 min','ed'],
+ ['Paracetamol (H)','1000 mg','Oral','Once only','ed'],
+ ['Ibuprofen (H, R)','400 mg','Oral','Once only','ed'],
+ ['Ondansetron','4 mg, max 8 mg','Oral/IV/IM','Repeat once after 60 min','ed']],
+calc:{start:20,note:'Pre-hospital paediatric and neonatal doses from CPG-009-P. IV glucose 10% only on EOC Clinician advice.',fn:w=>[
+ {hot:1,label:'IM glucagon',value:w<25?'0.5 mg':'1 mg',note:w<25?'Under 25 kg.':'25 kg and over.'},
+ {label:'IV glucose 10%, starting dose 2 mL/kg',value:`${Math.round(w*2)} mL`,note:`Titrate to GCS and BGL. Total maximum ${Math.round(w*5)} mL (5 mL/kg).`},
+ {label:'Saline to follow, 1 mL/kg',value:`${Math.round(w)} mL`,note:'After a saline flush to check patency.'},
+ {label:'Neonate glucose gel, 0.5 mL/kg',value:`${(w*0.5).toFixed(1)} mL`,note:'Stable neonates only, BGL below 2.5 mmol/L.'}]},
+diffs:[
+ ['Threshold','below 3.5 (neonate 2.5)','below 4'],
+ ['Ages','adults, children, neonates','16 and over'],
+ ['IV glucose','10% titrated to GCS and BGL','10% 200 mL over 15 min; 50% 50 mL if unconscious'],
+ ['Thiamine','not included','300 mg before glucose if at risk'],
+ ['Disposition','non-transport criteria listed','long-acting carbohydrate, hourly BGL']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

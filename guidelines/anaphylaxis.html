@@ -3,131 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anaphylaxis combined reference</title>
-<meta name="claude:search" content="A sample page for a mobile clinical reference app that merges a pre-hospital ambulance guideline and a hospital emergency nursing protocol for anaphylaxis and allergy into one view. Readers switch between pre-hospital, hospital or both, read nested guideline steps, principles and red flags, and use a weight-based adrenaline and fluid calculator. It looks like a clinical guidelines app screen with tabs and a bottom bar.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Anaphylaxis and allergy combined reference</title>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#e9edf1,#0c1116);--app:light-dark(#ffffff,#141b22);--ink:light-dark(#111820,#e8edf2);--mute:light-dark(#56616d,#98a4b0);
---line:light-dark(#dde2e8,#26313c);--head:light-dark(#0f2a43,#0f2a43);--red:light-dark(#c8102e,#ff5a6e);--redbg:light-dark(#fdecef,#3a1219);
---ph:light-dark(#0b5cad,#6fb1ff);--phbg:light-dark(#e6f0fb,#13263b);--ed:light-dark(#6b3fa0,#c29bf2);--edbg:light-dark(#f1eafa,#2a1d3b);--soft:light-dark(#f4f6f8,#1b232c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1180px;margin:0 auto;padding:24px max(16px,4vw);display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:960px){.wrap{grid-template-columns:minmax(0,480px) minmax(0,1fr);align-items:start}.side{position:sticky;top:24px}}
-.app{background:var(--app);border-radius:22px;overflow:hidden;box-shadow:0 1px 2px #0002,0 18px 40px -18px #0f2a4366;border:1px solid var(--line)}
-header.top{background:var(--head);color:#fff;padding:18px 18px 0}
-.crumb{font-size:13px;color:#b9c8d6;display:flex;gap:6px;align-items:center}
-h1{font-size:28px;line-height:1.1;margin:6px 0 2px;font-weight:700}
-.code{font-size:13px;color:#b9c8d6}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#ffffff1a;border-radius:12px;padding:4px;margin:14px 0}
-.seg button{font:600 14px "Public Sans",sans-serif;color:#dbe5ee;background:none;border:0;border-radius:9px;min-height:40px;cursor:pointer}
-.seg button[aria-pressed=true]{background:#fff;color:var(--head)}
-.tabs{display:flex;gap:4px}
-.tabs button{flex:1;font:600 15px "Public Sans",sans-serif;color:#b9c8d6;background:none;border:0;border-bottom:3px solid transparent;min-height:46px;cursor:pointer}
-.tabs button[aria-selected=true]{color:#fff;border-color:#fff}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
-.body{padding:6px 18px 18px;min-height:420px}
-.note{font-size:13px;color:var(--mute);background:var(--soft);border-radius:10px;padding:10px 12px;margin:12px 0 4px}
-h2{font-size:18px;margin:22px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h2.alert{color:var(--red)}
-ul.g{list-style:none;margin:0;padding:0}
-ul.g li{padding:6px 0 6px 16px;position:relative}
-ul.g li::before{content:"";position:absolute;left:2px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--mute)}
-ul.g ul{list-style:none;padding-left:4px;margin:2px 0 0}
-ul.g ul li{padding:3px 0 3px 16px}
-ul.g ul li::before{width:8px;height:2px;border-radius:0;top:14px}
-.pri{background:var(--redbg);border-radius:12px;padding:8px 12px 8px 14px;margin:6px 0}
-.pri::before{display:none}
-.pri b{color:var(--red)}
-.tag{display:inline-block;font:600 12px/1 "Public Sans",sans-serif;padding:4px 7px;border-radius:6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
-.tag.ph{color:var(--ph);background:var(--phbg)}.tag.ed{color:var(--ed);background:var(--edbg)}
-.out{opacity:.38}
-.out .tag::after{content:" · outside selected setting"}
-.hide-out .out{display:none}
-p{margin:8px 0}
-.flags{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-.flags div{background:var(--soft);border-radius:12px;padding:10px 12px}
-.flags h3{margin:0 0 4px;font-size:15px}
-.flags ul{margin:0;padding-left:18px;font-size:15px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:600}
-label{display:block;font-weight:600;margin:14px 0 6px}
-input{font:16px "Public Sans",sans-serif;width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
-.res{display:grid;gap:10px;margin-top:14px}
-.res div{background:var(--soft);border-radius:12px;padding:12px 14px}
-.res strong{display:block;font-size:26px;line-height:1.15}
-.res span{font-size:14px;color:var(--mute)}
-.res .hot strong{color:var(--red)}
-nav.bot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);background:var(--app)}
-nav.bot button{font:600 14px "Public Sans",sans-serif;background:none;border:0;color:var(--mute);min-height:58px;cursor:pointer;display:grid;place-items:center;gap:2px;padding:6px 0}
-nav.bot button[aria-pressed=true]{color:var(--head)}
-:root[data-theme=dark] nav.bot button[aria-pressed=true]{color:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.bot button[aria-pressed=true]{color:#fff}}
-nav.bot svg{width:22px;height:22px}
-.side h2{font-size:34px;line-height:1.08;border:0;margin:4px 0 12px;padding:0}
-.side p{max-width:62ch}
-.legend{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.legend span{display:flex;align-items:center;gap:6px;font-size:15px}
-.src{display:grid;gap:12px;margin-top:18px}
-.src a{display:block;background:var(--app);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:inherit;text-decoration:none}
-.src a b{display:block}
-.src a span{font-size:14px;color:var(--mute)}
-.warn{border-left:4px solid var(--red);padding:10px 14px;background:var(--app);border-radius:0 12px 12px 0;font-size:15px}
-.scroll{overflow-x:auto}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
-</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="../assets/app.css">
 </head>
 <body>
-<div class="wrap">
-  <main class="app" aria-label="Sample guideline screen">
-    <header class="top">
-      <div class="crumb">Medical › Allergy</div>
-      <h1>Anaphylaxis and allergy</h1>
-      <div class="code">MED-001 · combined pre-hospital and hospital · sample v0.1</div>
-      <div class="seg" role="group" aria-label="Setting">
-        <button id="lv-both" data-lv="both" aria-pressed="true">Both</button>
-        <button id="lv-ph" data-lv="ph" aria-pressed="false">Pre-hospital</button>
-        <button id="lv-ed" data-lv="ed" aria-pressed="false">Hospital</button>
-      </div>
-      <div class="tabs" role="tablist">
-        <button role="tab" id="t-guide" data-tab="guide" aria-selected="true">Guideline</button>
-        <button role="tab" id="t-prin" data-tab="prin" aria-selected="false">Principle</button>
-        <button role="tab" id="t-flags" data-tab="flags" aria-selected="false">Red flags</button>
-      </div>
-    </header>
-    <div class="body" id="view"></div>
-    <nav class="bot" aria-label="Sections">
-      <button id="b-med" data-bot="med" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-40 12 12)"/><path d="M9.2 8.6l5.6 6.8"/></svg>Medicines</button>
-      <button id="b-calc" data-bot="calc" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Calculators</button>
-      <button id="b-tools" data-bot="tools" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Sources</button>
-    </nav>
-  </main>
-
-  <aside class="side">
-    <h2>One guideline, two settings</h2>
-    <p>This sample merges an ambulance clinical practice guideline with an emergency department nurse-initiated protocol into a single screen, laid out like a pre-hospital guidelines app. Each step is tagged with where it comes from. Pick a setting at the top and the other setting's steps fade back, the way a guidelines app greys out content outside your clinical level.</p>
-    <div class="legend">
-      <span><i class="tag ph" style="margin:0">Pre-hospital</i> SA Ambulance Service CPG-004-P</span>
-      <span><i class="tag ed" style="margin:0">Hospital</i> NSW ACI Adult ECAT A1.1</span>
-    </div>
-    <p class="warn"><b>Design sample only, not for clinical use.</b> Wording is a paraphrase of the two public sources below, checked on 19 December 2026. Always use the current published guideline and your local policies and scope of practice.</p>
-    <div class="src">
-      <a href="https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/anaphylaxis-and-allergy-p"><b>Anaphylaxis and Allergy, CPG-004-P</b><span>SA Ambulance Service · version 4.2, 25 November 2021 · adults and children</span></a>
-      <a href="https://aci.health.nsw.gov.au/ecat/adult/anaphylaxis-allergic-reactions"><b>Anaphylaxis or allergic reactions, A1.1</b><span>NSW Agency for Clinical Innovation · published October 2026, review 2030 · adults 16 and over</span></a>
-    </div>
-  </aside>
-</div>
-
+<p style="padding:24px">Loading guideline…</p>
 <script>
-{
-const T=s=>s==='ph'?'<i class="tag ph">Pre-hospital</i>':s==='ed'?'<i class="tag ed">Hospital</i>':'';
-const guide=[
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Anaphylaxis and allergy',
+crumb:'Medical › Allergy',
+code:'MED-001 · adults and children · prototype v0.2',
+intro:'Merges the ambulance anaphylaxis guideline (all ages, weight-based adrenaline) with the hospital ED nurse protocol (adults 16 and over, fixed doses). Pick a setting at the top and the other setting’s steps fade back.',
+sources:[
+ {s:'ph',name:'Anaphylaxis and Allergy, CPG-004-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/anaphylaxis-and-allergy-p',meta:'SA Ambulance Service · v4.2, 25 Nov 2021 · adults and children'},
+ {s:'ed',name:'Anaphylaxis or allergic reactions, A1.1',url:'https://aci.health.nsw.gov.au/ecat/adult/anaphylaxis-allergic-reactions',meta:'NSW ACI Adult ECAT · published Oct 2026, review 2030 · 16 and over'}],
+guide:[
  {h:'Universal care',items:[
   {t:'Remove the allergen, including any sting'},
   {t:'Do not let the patient sit up suddenly, stand or walk. This can be fatal.',pri:1},
@@ -165,33 +57,24 @@ const guide=[
  {h:'Disposition',items:[
   {t:'Prompt transport to an appropriate facility with early notification',s:'ph'},
   {t:'Observe: most reactions start within 30 minutes of exposure but can be delayed several hours',s:'ed'},
-  {t:'Radiology and pathology not usually indicated; escalate if urgent concern',s:'ed'}]}
-];
-const prin=`
-<p class="note">Background shared by both sources, with each point tagged where only one says it.</p>
-<h2>What anaphylaxis is</h2>
-<p>A serious, potentially life-threatening allergic or acute hypersensitivity reaction, caused by sudden release of mast cell mediators into the circulation. Usually IgE-mediated, to foods, drugs or insect stings, but almost any agent can trigger it.</p>
-<h2>When to suspect it</h2>
-<p>Sudden illness with typical skin features (urticaria, flushing or angioedema, present in up to 90% of episodes) plus breathing involvement (bronchospasm or upper airway obstruction), low blood pressure, or persistent severe gut symptoms. It can mimic asthma, fainting or a panic attack. ${T('ph')}</p>
+  {t:'Radiology and pathology not usually indicated; escalate if urgent concern',s:'ed'}]}],
+prin:`<p class="note">Background shared by both sources, tagged where only one says it.</p>
+<h2>What anaphylaxis is</h2><p>A serious, potentially life-threatening allergic or acute hypersensitivity reaction, caused by sudden release of mast cell mediators into the circulation. Usually IgE-mediated, to foods, drugs or insect stings, but almost any agent can trigger it.</p>
+<h2>When to suspect it</h2><p>Sudden illness with typical skin features (urticaria, flushing or angioedema, present in up to 90% of episodes) plus breathing involvement, low blood pressure, or persistent severe gut symptoms. It can mimic asthma, fainting or a panic attack. ${T('ph')}</p>
 <p>Signs include noisy breathing, hoarse voice, tongue or throat swelling, wheeze or persistent cough, collapse, hypotension or ongoing dizziness, abdominal pain and vomiting, and urticarial rash. ${T('ed')}</p>
-<h2>Why adrenaline first</h2>
-<p>Anaphylaxis responds best early, before shock develops. There are no absolute contraindications to adrenaline in anaphylaxis, and IM is the preferred route. ${T('ph')}</p>
-<h2>Why fluids</h2>
-<p>Leaky vessels can move up to 35% of circulating volume out of the bloodstream within minutes. Hypotension that does not respond promptly to adrenaline needs aggressive fluid resuscitation. ${T('ph')}</p>
-<h2>Why not antihistamines first</h2>
-<p>Antihistamines, steroids and bronchodilators are add-ons. None is lifesaving, and none relieves airway obstruction, hypotension or shock. Antihistamines mainly ease itch, hives and redness.</p>
-<h2>Posture</h2>
-<p>Sitting up suddenly or standing during anaphylaxis can be fatal. Keep the patient lying down or on their side. ${T('ed')}</p>`;
-const flags=`
-<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<h2>Why adrenaline first</h2><p>Anaphylaxis responds best early, before shock develops. There are no absolute contraindications to adrenaline in anaphylaxis, and IM is the preferred route. ${T('ph')}</p>
+<h2>Why fluids</h2><p>Leaky vessels can move up to 35% of circulating volume out of the bloodstream within minutes. Hypotension that does not respond promptly to adrenaline needs aggressive fluid resuscitation. ${T('ph')}</p>
+<h2>Why not antihistamines first</h2><p>Antihistamines, steroids and bronchodilators are add-ons. None is lifesaving, and none relieves airway obstruction, hypotension or shock. Antihistamines mainly ease itch, hives and redness.</p>
+<h2>Posture</h2><p>Sitting up suddenly or standing during anaphylaxis can be fatal. Keep the patient lying down or on their side. ${T('ed')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
 <div class="flags">
 <div><h3>History</h3><ul><li>Previous anaphylaxis</li><li>Several adrenaline doses before hospital</li><li>Poorly controlled asthma</li><li>Pre-existing heart disease</li><li>Recently started medication</li><li>Known anaphylaxis to nuts, shellfish, mammalian meat, stings or drugs</li><li>Pregnancy</li></ul></div>
 <div><h3>Clinical</h3><ul><li>Altered consciousness</li><li>Collapse</li><li>Central cyanosis</li><li>Severe respiratory distress or airway compromise</li><li>Angioedema</li><li>Envenomation</li><li>Arrhythmias</li></ul></div>
 <div><h3>Adult at risk</h3><ul><li>Patient or carer concern</li><li>Frailty</li><li>Multiple comorbidities</li><li>Unplanned return</li></ul></div>
 </div>
-<h2>History prompts</h2>
-<ul class="g"><li>Onset and timing; allergen or envenomation exposure; food in the hours before</li><li>Pre-hospital treatment, including auto-injector use</li><li>Asthma, atopy or past anaphylaxis; current medicines; known allergies</li><li>History of tick bites</li></ul>`;
-const meds=[
+<h2>History prompts</h2><ul class="g"><li>Onset and timing; allergen or envenomation exposure; food in the hours before</li><li>Pre-hospital treatment, including auto-injector use</li><li>Asthma, atopy or past anaphylaxis; current medicines; known allergies</li><li>History of tick bites</li></ul>`,
+medNote:'(H) caution in hepatic impairment, (R) in renal impairment: escalate to a medical or nurse practitioner.',
+meds:[
  ['Adrenaline','10 microg/kg, max 500 microg','IM','Every 5 min prn','ph'],
  ['Adrenaline','0.5 mg (0.5 mL of 1:1000)','IM, lateral thigh','Every 5 min prn','ed'],
  ['Adrenaline auto-injector','300 or 500 microg','IM','Patient’s own; every 5 min prn','ed'],
@@ -206,56 +89,20 @@ const meds=[
  ['Paracetamol (H)','1000 mg','Oral','Once only','ed'],
  ['Metoclopramide (R)','10 mg, over 20 years','Oral/IV/IM','Once only','ed'],
  ['Ondansetron','4 mg, max 8 mg','Oral/IV/IM','Repeat once after 60 min','ed'],
- ['Prochlorperazine','5 mg oral or 12.5 mg IV/IM','Oral/IV/IM','Once only','ed']];
-const tools=`
-<h2>Sources in this page</h2>
-<ul class="g">
-<li><a href="https://clinical.saambulance.sa.gov.au/tabs/home/medical/page/anaphylaxis-and-allergy-p">SA Ambulance Service, Anaphylaxis and Allergy CPG-004-P</a> ${T('ph')}<ul><li>version 4.2, 25 November 2021; adults and children; for SAAS clinicians</li></ul></li>
-<li><a href="https://aci.health.nsw.gov.au/ecat/adult/anaphylaxis-allergic-reactions">NSW ACI, Adult ECAT A1.1 Anaphylaxis or allergic reactions</a> ${T('ed')}<ul><li>published October 2026, review 2030; RNs and ENs within scope under PD2025_025; shaded medicines need extra education</li></ul></li>
-</ul>
-<h2>Where the sources differ</h2>
-<table class="stack"><thead><tr><th>Topic</th><th>Pre-hospital</th><th>Hospital</th></tr></thead><tbody>
-<tr><td>IM adrenaline</td><td>10 microg/kg, max 500 microg</td><td>0.5 mg fixed</td></tr>
-<tr><td>Fluid target</td><td>SBP 100 or more</td><td>SBP over 90</td></tr>
-<tr><td>Fluid volume</td><td>up to 20 mL/kg</td><td>up to 1000 mL</td></tr>
-<tr><td>Antihistamine</td><td>fexofenadine 180 mg</td><td>loratadine 10 mg</td></tr>
-<tr><td>Angioedema</td><td>nebulised adrenaline</td><td>airway manoeuvres, escalate</td></tr>
-<tr><td>Steroid</td><td>prednisolone for persistent wheeze</td><td>not included</td></tr>
-</tbody></table>
-<p class="note">Design sample only, not for clinical use.</p>`;
-const calc=`
-<p class="note">Pre-hospital weight-based doses from CPG-004-P. Adrenaline 1:1000 is 1 mg/mL.</p>
-<label for="wt">Patient weight (kg)</label>
-<input id="wt" type="number" inputmode="decimal" min="1" max="250" step="0.5" value="70">
-<div class="res" id="cres"></div>`;
-let lv='both',tab='guide',bot='';
-try{lv=localStorage.getItem('ana-lv')||'both'}catch(e){}
-const li=i=>`<li class="${i.pri?'pri ':''}${i.s&&lv!=='both'&&i.s!==lv?'out':''}">${i.t}${T(i.s)}${i.sub?`<ul>${i.sub.map(li).join('')}</ul>`:''}</li>`;
-const v=document.getElementById('view');
-function medTable(){return `<p class="note">(H) caution in hepatic impairment, (R) in renal impairment: escalate to a medical or nurse practitioner.</p><table class="stack"><thead><tr><th>Medicine</th><th>Dose</th><th>Route</th><th>When</th></tr></thead><tbody>${meds.map(m=>`<tr class="${lv!=='both'&&m[4]!==lv?'out':''}"><td><b>${m[0]}</b>${T(m[4])}</td><td>${m[1]}</td><td>${m[2]}</td><td>${m[3]}</td></tr>`).join('')}</tbody></table>`}
-function doCalc(){const w=parseFloat(document.getElementById('wt')?.value),r=document.getElementById('cres');if(!r)return;
- if(!(w>0)){r.innerHTML='<div><span>Enter a weight to see doses.</span></div>';return}
- const a=Math.min(w*10,500),cap=w*10>500,ml=a/1000,f=Math.min(w*10,250),ft=w*20;
- r.innerHTML=`<div class="hot"><span>IM adrenaline 10 microg/kg</span><strong>${Math.round(a)} microg · ${ml.toFixed(2)} mL</strong><span>${cap?'Capped at the 500 microg maximum. ':''}Repeat every 5 minutes as needed.</span></div>
- <div><span>Saline aliquot 10 mL/kg (max 250 mL)</span><strong>${Math.round(f)} mL</strong><span>Up to ${Math.round(ft)} mL in total (20 mL/kg).</span></div>
- <div><span>Prednisolone, persistent wheeze</span><strong>${Math.min(Math.round(w),50)} mg</strong><span>1 mg/kg to 50 mg; adults 50 mg.</span></div>`}
-function render(){
- document.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));
- document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',!bot&&b.dataset.tab===tab));
- document.querySelectorAll('[data-bot]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bot===bot));
- if(bot==='med')v.innerHTML='<h2>Medicines</h2>'+medTable();
- else if(bot==='calc'){if(!document.getElementById('wt'))v.innerHTML='<h2>Dose calculator</h2>'+calc;doCalc();return}
- else if(bot==='tools')v.innerHTML=tools;
- else if(tab==='prin')v.innerHTML=prin;
- else if(tab==='flags')v.innerHTML=flags;
- else v.innerHTML=(lv==='both'?'':`<p class="note">Showing ${lv==='ph'?'pre-hospital':'hospital'} setting. Steps from the other setting are faded.</p>`)+guide.map(s=>`<h2 class="${s.alert?'alert':''}">${s.h}</h2><ul class="g">${s.items.map(li).join('')}</ul>`).join('');
-}
-document.querySelectorAll('[data-lv]').forEach(b=>b.addEventListener('click',()=>{lv=b.dataset.lv;try{localStorage.setItem('ana-lv',lv)}catch(e){}if(bot==='calc'){bot='';}render()}));
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;bot='';render()}));
-document.querySelectorAll('[data-bot]').forEach(b=>b.addEventListener('click',()=>{bot=bot===b.dataset.bot?'':b.dataset.bot;v.innerHTML='';render()}));
-v.addEventListener('input',e=>{if(e.target.id==='wt')doCalc()});
-render();
-}
+ ['Prochlorperazine','5 mg oral or 12.5 mg IV/IM','Oral/IV/IM','Once only','ed']],
+calc:{note:'Pre-hospital weight-based doses from CPG-004-P. Adrenaline 1:1000 is 1 mg/mL.',fn:w=>{const a=Math.min(w*10,500);return[
+ {hot:1,label:'IM adrenaline 10 microg/kg',value:`${Math.round(a)} microg · ${(a/1000).toFixed(2)} mL`,note:(w*10>500?'Capped at the 500 microg maximum. ':'')+'Repeat every 5 minutes as needed.'},
+ {label:'Saline aliquot 10 mL/kg (max 250 mL)',value:`${Math.round(Math.min(w*10,250))} mL`,note:`Up to ${Math.round(w*20)} mL in total (20 mL/kg).`},
+ {label:'Prednisolone, persistent wheeze',value:`${Math.min(Math.round(w),50)} mg`,note:'1 mg/kg to 50 mg; adults 50 mg.'}]}},
+diffs:[
+ ['IM adrenaline','10 microg/kg, max 500 microg','0.5 mg fixed'],
+ ['Fluid target','SBP 100 or more','SBP over 90'],
+ ['Fluid volume','up to 20 mL/kg','up to 1000 mL'],
+ ['Antihistamine','fexofenadine 180 mg','loratadine 10 mg'],
+ ['Angioedema','nebulised adrenaline','airway manoeuvres, escalate'],
+ ['Steroid','prednisolone for persistent wheeze','not included']]
+};
 </script>
+<script src="../assets/app.js"></script>
 </body>
 </html>
