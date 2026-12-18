@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stroke combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Stroke and TIA',
+crumb:'Neurological › Stroke',
+code:'NEU-004 · adults · prototype v0.5',
+intro:'Merges the ambulance stroke guideline (ROSIER and ACT screening, Code Stroke and destination rules) with the hospital ED nurse protocol for suspected stroke or TIA (16 and over, FAST positive). Both treat every suspected stroke as a candidate for thrombolysis or clot retrieval until proven otherwise.',
+sources:[
+ {s:'ph',name:'Stroke, CPG-018-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/neurological/page/stroke-p',meta:'SA Ambulance Service · v6.0, 25 Jun 2026 · ROSIER & ACT tool is in the app'},
+ {s:'ed',name:'Stroke or transient ischaemic attack (suspected), A4.6',url:'https://aci.health.nsw.gov.au/ecat/adult/stroke-and-transient-ischaemic-attack',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'First',alert:1,items:[
+  {t:'Screen',sub:[{t:'ROSIER, then ACT (arm, chat, tap) if ROSIER positive',s:'ph'},{t:'FAST: face, arm, speech, time of onset',s:'ed'}]},
+  {t:'Time last seen well and premorbid function',pri:1},
+  {t:'BGL: treat if under 3.5 mmol/L',s:'ph'},
+  {t:'Escalate immediately and activate the local stroke process (Telestroke sites: ASAP tool)',s:'ed'},
+  {t:'Head up 30° (semi-recumbent) if appropriate'},
+  {t:'Unstable: closest ED and request clinical support',s:'ph'}]},
+ {h:'Code Stroke: ROSIER positive, ACT negative',items:[
+  {t:'Independent before, under 9 hours from onset to arrival at a CSU/STS, and under 60 minutes’ travel: Code Stroke to the nearest CSU/STS for thrombolysis',s:'ph'},
+  {t:'Over 60 minutes: direct to CSU/STS, or a country ED and retrieval',s:'ph'}]},
+ {h:'Code Stroke: ROSIER positive, ACT positive (possible large vessel occlusion)',items:[
+  {t:'Independent before, under 24 hours from onset to arrival at RAH, and under 60 minutes’ travel: Code Stroke to the Royal Adelaide Hospital',s:'ph'},
+  {t:'Over 60 minutes: direct to RAH, or another destination (CSU/STS preferred) and retrieval',s:'ph'}]},
+ {h:'Code Stroke notification',items:[
+  {t:'Confirm patient ID and phone numbers for the substitute decision maker or next of kin',s:'ph'},
+  {t:'Notify the stroke coordinator via the SAAS Code Notification Line (ISBAR, eligibility, ETA, IV access status); confirm arrival via SAGRN',s:'ph'},
+  {t:'If it causes no delay: 18 g IV in each arm and a 12-lead ECG',s:'ph'}]},
+ {h:'Code Stroke criteria not met',items:[
+  {t:'ROSIER 0 or less but possible subtle or posterior stroke (vertigo, double vision, slurred speech, swallowing trouble, ataxia): call the CSU/STS to discuss',s:'ph'},
+  {t:'Over 24 hours, ACT negative over 9 hours, or reduced premorbid independence: nearest CSU/STS if under 60 minutes, otherwise country ED',s:'ph'}]},
+ {h:'In the ED',items:[
+  {t:'Cardiac monitor and 12-lead ECG; BP regularly per local stroke pathway',s:'ed'},
+  {t:'Nil by mouth until a swallow screen is passed',s:'ed'},
+  {t:'Temperature 37.5 °C or more, or pain 1–6: paracetamol IV 15 mg/kg (max 1000 mg) once',s:'ed'},
+  {t:'Opioids only with the stroke team',s:'ed'},
+  {t:'BGL under 4: 10% glucose 200 mL IV over 15 minutes (glucagon 1 mg IM if no IV)',s:'ed'},
+  {t:'Shock or SBP under 90: 250 mL sodium chloride 0.9% boluses, up to 1000 mL',s:'ed'},
+  {t:'FBC, UEC, glucose, LFT, coags, VBG; urinalysis',s:'ed'},
+  {t:'Don’t delay transfer for a focused assessment',s:'ed'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Time is brain</h2><p>Early assessment and treatment improve outcomes, especially in a stroke unit. Delays to definitive treatment raise disability and death. Treat every suspected stroke as a thrombolysis or clot retrieval candidate until proven otherwise.</p>
+<h2>ROSIER and ACT</h2><p>ROSIER is SA’s preferred stroke recognition tool. ACT picks out severe syndromes that suggest a large vessel occlusion, who may benefit from clot retrieval at RAH. ${T('ph')}</p>
+<h2>Best destination</h2><p>A hospital with stroke inpatient services is the preferred destination for any new stroke, whatever the time since onset. Consider the EOC clinician for stable eligible patients more than 60 minutes from a CSU/STS, and emergency driving for Code Stroke. ${T('ph')}</p>
+<h2>Fever</h2><p>Temperature rises in up to half of patients in the first 48 hours and is linked to worse outcomes, so treat it early to 37.5 °C. ${T('ed')}</p>
+<h2>SA stroke centres</h2><p>CSUs: Royal Adelaide; Flinders and Lyell McEwin (8 am–8 pm). STS: Mount Gambier, Port Augusta, Port Lincoln, Port Pirie, Riverland (Berri), Whyalla; Naracoorte and Wallaroo weekday hours only. ${T('ph')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>History</h3><ul><li>Anticoagulant or antiplatelet therapy</li><li>Neurosurgery</li><li>Previous TIA or stroke</li><li>Bleeding disorder</li></ul></div>
+<div><h3>Clinical</h3><ul><li>FAST positive</li><li>Onset under 4.5 hours</li><li>Altered speech; facial asymmetry; limb weakness</li><li>Ataxia; dizziness</li><li>Sudden confusion</li><li>Visual disturbance</li><li>Headache</li></ul></div>
+<div><h3>Adult at risk</h3><ul><li>Patient or carer concern</li><li>Frailty</li><li>Multiple comorbidities</li><li>Unplanned return</li></ul></div>
+</div>
+<h2>Risk factors</h2><p>Diabetes, smoking, hypertension, atrial fibrillation.</p>`,
+medNote:'(H) hepatic caution: escalate to a medical or nurse practitioner.',
+meds:[
+ ['Paracetamol (H)','15 mg/kg, max 1000 mg','IV','Once, fever or pain','ed'],
+ ['Ondansetron','4 mg, max 8 mg','IV/IM','Repeat once after 60 min','ed'],
+ ['Glucose 10%','200 mL','IV over 15 min','BGL < 4, once','ed'],
+ ['Glucose 50%','50 mL','Slow IV','Unconscious, once','ed'],
+ ['Glucagon','1 mg','IM','Once if no IV','ed'],
+ ['Sodium chloride 0.9%','250 mL, max 1000 mL','IV/IO','Shock, every 10 min','ed'],
+ ['Oxygen','to SpO2 over 93%','Inhaled','If breathless','']],
+calc:{start:70,note:'Hospital IV paracetamol for fever or pain.',fn:w=>[
+ {hot:1,label:'Paracetamol 15 mg/kg (max 1000 mg)',value:`${Math.min(Math.round(w*15),1000)} mg`,note:'IV, once (hospital).'}]},
+diffs:[
+ ['Screening tool','ROSIER, then ACT','FAST'],
+ ['Time windows','9 h (ACT negative), 24 h (ACT positive)','onset under 4.5 h is a red flag'],
+ ['Hypoglycaemia threshold','under 3.5 mmol/L','under 4 mmol/L'],
+ ['Pathway','Code Stroke to CSU/STS or RAH','local stroke team or Telestroke']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

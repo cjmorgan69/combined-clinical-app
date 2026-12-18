@@ -19,6 +19,11 @@ An app-style reference that merges pre-hospital and hospital guidance for the sa
 | [Asthma (paediatric)](guidelines/asthma-paediatric.html) | [SAAS CPG-114-P](https://clinical.saambulance.sa.gov.au/tabs/home/respiratory/page/asthma-paediatric-p) (v3.0, Jun 2022) · [ECAT P2.2 Wheeze](https://aci.health.nsw.gov.au/ecat/paediatric/wheeze) (Dec 2023, upd. May 2024) |
 | [COPD exacerbation](guidelines/copd.html) | [SAAS CPG-115-P](https://clinical.saambulance.sa.gov.au/tabs/home/respiratory/page/chronic-obstructive-pulmonary-disease-copd-p) (v2.0, Nov 2019) · [ECAT A2.4](https://aci.health.nsw.gov.au/ecat/adult/shortness-of-breath-copd) (Dec 2023) |
 | [Croup](guidelines/croup.html) | [SAAS CPG-020-P](https://clinical.saambulance.sa.gov.au/tabs/home/respiratory/page/croup-p) (v5.0, Nov 2019) · [ECAT P1.2](https://aci.health.nsw.gov.au/ecat/paediatric/croup-like-illness) (Dec 2023) |
+| [Acute behavioural disturbance](guidelines/acute-behavioural-disturbance.html) | [SAAS CPG-027-P](https://clinical.saambulance.sa.gov.au/tabs/home/neurological/page/acute-behavioural-disturbance-p) (v10.3, Jan 2025) · [ECAT A8.1](https://aci.health.nsw.gov.au/ecat/adult/acute-behavioural-disturbance) (Jul 2024) |
+| [Headache](guidelines/headache.html) | [SAAS CPG-172-P](https://clinical.saambulance.sa.gov.au/tabs/home/neurological/page/headache-p) (v1.0, Jan 2025) · [ECAT A4.1](https://aci.health.nsw.gov.au/ecat/adult/headache) (Dec 2023) |
+| [Seizures](guidelines/seizures.html) | [SAAS CPG-022-P](https://clinical.saambulance.sa.gov.au/tabs/home/neurological/page/seizures-p) (v6.0, Dec 2024) · [ECAT A4.5](https://aci.health.nsw.gov.au/ecat/adult/seizures) (Dec 2023) |
+| [Stroke and TIA](guidelines/stroke.html) | [SAAS CPG-018-P](https://clinical.saambulance.sa.gov.au/tabs/home/neurological/page/stroke-p) (v6.0, Jun 2026) · [ECAT A4.6](https://aci.health.nsw.gov.au/ecat/adult/stroke-and-transient-ischaemic-attack) (Dec 2023) |
+| [Traumatic or hypoxic brain injury](guidelines/brain-injury.html) | [SAAS CPG-144-P](https://clinical.saambulance.sa.gov.au/tabs/home/neurological/page/traumatic-or-hypoxic-brain-injury-p) (v1.0, Jun 2021) · [ECAT A4.3 Mild head injury](https://aci.health.nsw.gov.au/ecat/adult/mild-head-injury) (Dec 2023) |
 
 ## How each page works
 

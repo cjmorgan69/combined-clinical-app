@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acute behavioural disturbance combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Acute behavioural disturbance',
+crumb:'Neurological › Behaviour',
+code:'NEU-001 · adults · prototype v0.5',
+intro:'Merges the ambulance acute behavioural disturbance guideline (de-escalation, oral then IM sedation, Mental Health Act powers) with the hospital ED nurse protocol (16–65, or 16–55 for Aboriginal and Torres Strait Islander people; nurses with violence-prevention training only). Both put de-escalation first and oral medicines before injections.',
+sources:[
+ {s:'ph',name:'Acute Behavioural Disturbance, CPG-027-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/neurological/page/acute-behavioural-disturbance-p',meta:'SA Ambulance Service · v10.3, 22 Jan 2025 · links to CTL-011, 052, 053, 056, 122, 123'},
+ {s:'ed',name:'Acute behavioural disturbance, A8.1',url:'https://aci.health.nsw.gov.au/ecat/adult/acute-behavioural-disturbance',meta:'NSW ACI Adult ECAT · Jul 2024, review due Jan 2026 · 16–65 (16–55 if Aboriginal or Torres Strait Islander) · EDVPM training required'}],
+guide:[
+ {h:'Safety first',alert:1,items:[
+  {t:'Don’t manage without enough support; escalate (code black) if risk continues or restraint is needed',pri:1},
+  {t:'Risk assessment (CTL-011), mental state exam (CTL-056) and SAT score (CTL-053)',s:'ph'},
+  {t:'Clear the space of harmful items; keep the patient in sight; low-stimulus room if neurodivergent',s:'ed'},
+  {t:'Record hair and eye colour, clothing and features in case they leave',s:'ed'},
+  {t:'Hands-off observations if agitated',s:'ed'}]},
+ {h:'De-escalate',items:[
+  {t:'Calm, non-threatening approach; involve family, carers or support people'},
+  {t:'STAMP (CTL-122) and LOWLINE (CTL-123) tools',s:'ph'},
+  {t:'Use the patient’s own care or management plan first'},
+  {t:'Search patient and belongings only with consent or if detained, with two staff, privately',s:'ed'}]},
+ {h:'Look for a medical cause',items:[
+  {t:'Treat or exclude a medical cause (CTL-052): hypoxia, hypoglycaemia, head injury, infection, intoxication or withdrawal, post-ictal, pain',sub:[{t:'dementia in a metro aged care home: consider ECP referral',s:'ph'}]},
+  {t:'BGL; temperature (actively cool if over 40 °C or drug-induced); ECG if drugs or organic cause suspected, when safe',s:'ed'},
+  {t:'Under Mental Health Act care and control: give the statement of rights when practicable',s:'ph'}]},
+ {h:'Oral sedation if de-escalation fails',items:[
+  {t:'16–64, cooperative with oral medicines',s:'ph',sub:[{t:'lorazepam 1–3 mg, repeat after 30 min, max 4 mg'},{t:'or olanzapine 5–10 mg, repeat after 30 min (5 mg if frail or under 50 kg)'},{t:'olanzapine plus droperidol max 20 mg in 24 hours; EOC clinician for more'}]},
+  {t:'One of: diazepam 10 mg orally once, or olanzapine 5 mg orally once',s:'ed',sub:[{t:'avoid benzodiazepines if previous paradoxical reaction or tolerance'}]}]},
+ {h:'IM sedation',alert:1,items:[
+  {t:'16–64, uncooperative or oral failed, SAT +2 or more from a non-medical cause',s:'ph',sub:[{t:'IM droperidol 5–10 mg, repeat after 15 min if SAT still +2 or more'},{t:'combined olanzapine and droperidol max 20 mg in 24 hours'},{t:'droperidol ineffective or unsuitable: clinical support or EOC clinician'}]},
+  {t:'Under 16 or 65 and over: request clinical support (EOC clinician if unavailable)',s:'ph'},
+  {t:'No IM sedation in this protocol: escalate',s:'ed'}]},
+ {h:'After sedation',items:[
+  {t:'Nasal capnography, regular vital signs, continuous ECG; secondary survey for injuries',s:'ph'},
+  {t:'Watch visually at all times; neurovascular checks if restrained; avoid prone restraint',s:'ed'},
+  {t:'Restrained or sedated: notify the receiving facility; under 16 in metro under care and control goes to WCH',s:'ph'}]},
+ {h:'Document',items:[
+  {t:'MSE and SAT scores, Mental Health Act powers, restraint or sedation, statement of rights, consent, VIRCA',s:'ph'},
+  {t:'Reason for sedation, drugs and doses, what worked; IMS+, Restraint Register',s:'ed'},
+  {t:'First presentation: FBC, UEC, LFT, TSH, glucose; βHCG if relevant; urine drug screen if indicated',s:'ed'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Find the cause</h2><p>Behavioural disturbance can come from many conditions. Suspect a medical cause with new onset at 45 or over, abnormal vital signs, disorientation or altered consciousness. ${T('ph')}</p>
+<h2>Least restrictive care</h2><p>Use the least restrictive, least invasive option for the shortest time. Verbal de-escalation is essential. Record why restraint or sedation was needed. Restraint risks trauma and injury, and removes autonomy. Avoid the prone position.</p>
+<h2>Consent and the law</h2><p>Seek consent from anyone with capacity unless under Mental Health Act care and control. Otherwise use a substitute decision maker, or act in the patient’s best interest. Discuss complex cases needing restraint or sedation with a SAAS medical practitioner. ${T('ph')}</p>
+<h2>Sedation</h2><p>Oral first. Droperidol suits most primary psychosis or stimulant-induced agitation; hypotension is its commonest serious effect. People with psychiatric illness have a higher risk of sudden cardiac arrest. ${T('ph')} Sedation happens well before any antipsychotic effect. ${T('ed')}</p>
+<h2>Trauma-informed</h2><p>People with mental illness may have a trauma history. Keep interactions clear and respectful. ${T('ed')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>History</h3><ul><li>Violence, or assault on staff or family</li><li>Reluctant to stay</li><li>Sedation or restraint before arrival</li></ul></div>
+<div><h3>Clinical</h3><ul><li>Psychosis</li><li>Delirium</li><li>Metabolic disorder</li><li>Head trauma</li><li>Fever or infection</li><li>Post-ictal</li><li>Intoxication or withdrawal</li><li>Unmanaged pain</li></ul></div>
+<div><h3>Adult at risk</h3><ul><li>Patient or carer concern</li><li>Frailty</li><li>Multiple comorbidities</li><li>Unplanned return</li></ul></div>
+</div>
+<h2>History prompts</h2><ul class="g"><li>Recent crisis; Mental Health Act status</li><li>Sedatives or antipsychotics already given</li><li>Paracetamol or aspirin ingestion</li><li>First presentation?</li></ul>`,
+medNote:'(H) hepatic, (R) renal caution: escalate to a medical or nurse practitioner.',
+meds:[
+ ['Lorazepam','1–3 mg, max 4 mg','Oral','Repeat after 30 min','ph'],
+ ['Olanzapine','5–10 mg (5 mg if frail/< 50 kg)','Oral','Repeat after 30 min; max 20 mg/24 h with droperidol','ph'],
+ ['Droperidol','5–10 mg','IM','Repeat after 15 min if SAT ≥ +2','ph'],
+ ['Diazepam (H, R)','10 mg','Oral','Once','ed'],
+ ['Olanzapine','5 mg','Oral','Once','ed'],
+ ['Paracetamol (H)','1000 mg','Oral','Once','ed'],
+ ['Ibuprofen (H, R)','400 mg','Oral','Once','ed'],
+ ['Ondansetron','4 mg, max 8 mg','Oral/IV/IM','Repeat once after 60 min','ed'],
+ ['Sodium chloride 0.9%','250 mL, max 1000 mL','IV/IO','Shock, every 10 min','ed']],
+diffs:[
+ ['Oral benzodiazepine','lorazepam 1–3 mg (max 4)','diazepam 10 mg once'],
+ ['Olanzapine','5–10 mg, can repeat','5 mg once'],
+ ['IM sedation','droperidol 5–10 mg','not in protocol: escalate'],
+ ['Age range','16–64 for sedation','16–65 (16–55 Aboriginal and Torres Strait Islander)']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

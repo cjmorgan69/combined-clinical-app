@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Head and brain injury combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Traumatic or hypoxic brain injury',
+crumb:'Neurological › Head injury',
+code:'NEU-005 · prototype v0.5',
+intro:'Merges the ambulance traumatic or hypoxic brain injury guideline (preventing secondary injury with oxygen, blood pressure and head position) with the hospital ED nurse mild head injury protocol (16 and over, GCS 13–15).',
+noMatch:'ECAT has no protocol for severe brain injury. Its mild head injury protocol covers GCS 13–15 only and sends GCS 12 or less, or major trauma, to the broader Traumatic injury protocol, which isn’t merged here.',
+sources:[
+ {s:'ph',name:'Traumatic or Hypoxic Brain Injury, CPG-144-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/neurological/page/traumatic-or-hypoxic-brain-injury-p',meta:'SA Ambulance Service · v1.0, 30 Jun 2021'},
+ {s:'ed',name:'Mild head injury, A4.3',url:'https://aci.health.nsw.gov.au/ecat/adult/mild-head-injury',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over, GCS 13–15'}],
+guide:[
+ {h:'First',items:[
+  {t:'GCS 12 or less, or major trauma criteria: use the traumatic injury protocol',s:'ed',pri:1},
+  {t:'Universal care; monitor GCS, ECG and BGL',s:'ph'},
+  {t:'Consider clinical support (ICP, MedSTAR) and the EOC clinician for advice',s:'ph'},
+  {t:'Suspected neck injury: in-line immobilisation and/or foam collar',s:'ed'}]},
+ {h:'Oxygen and ventilation',items:[
+  {t:'SpO2 over 94%',s:'ph'},
+  {t:'EtCO2 may be unreliable if breathing spontaneously; nasal capnography catches hypoventilation early',s:'ph'},
+  {t:'Oxygen if breathless, to SpO2 over 93%',s:'ed'}]},
+ {h:'Blood pressure',alert:1,items:[
+  {t:'14 and over: IV saline 250 mL aliquots up to 20 mL/kg, aiming for MAP 90 or more or SBP 110 or more',s:'ph'},
+  {t:'Under 14: IV saline 10 mL/kg aliquots (max 250 mL) up to 20 mL/kg, aiming for normal SBP for age',s:'ph'},
+  {t:'Shock or SBP under 90: 250 mL sodium chloride 0.9% every 10 minutes, up to 1000 mL',s:'ed'}]},
+ {h:'Protect the brain',items:[
+  {t:'Head up 30° if condition allows'},
+  {t:'Keep the neck straight; loosen tight collars, clothing and airway ties',s:'ph'},
+  {t:'Exclude other causes of altered behaviour: hypovolaemia, hypoglycaemia, alcohol or stimulants, psychosis',s:'ph'}]},
+ {h:'Assess',items:[
+  {t:'GCS, pupils and limb strength; start A-WPTAS and repeat if under 18/18',s:'ed'},
+  {t:'Check the head and face for haematoma, depressions, base of skull signs (raccoon eyes, Battle’s sign, CSF leak, haemotympanum)',s:'ed'},
+  {t:'Check gait if safe to mobilise',s:'ed'},
+  {t:'Any deterioration: escalate immediately',s:'ed',pri:1}]},
+ {h:'Symptoms',items:[
+  {t:'Pain 1–6: paracetamol 1000 mg and/or ibuprofen 400 mg orally once; severe pain: escalate',s:'ed'},
+  {t:'Nausea: metoclopramide 10 mg (over 20), ondansetron 4 mg or prochlorperazine; persistent vomiting: escalate',s:'ed'},
+  {t:'INR if on warfarin',s:'ed'}]},
+ {h:'Transport',items:[
+  {t:'Rapid transport and notify per the Major Trauma Triage Tool, DTT or local regional arrangement',s:'ph'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Secondary brain injury</h2><p>After the initial injury, further damage comes from hypoxia, high CO2, low blood pressure, low glucose, bleeding, swelling and seizures. Hypoxia and hypotension most strongly predict a poor outcome. ${T('ph')}</p>
+<h2>Keep the brain perfused</h2><p>Maintain ventilation and blood pressure and prevent rises in intracranial pressure. Autoregulation may be lost, so the BP target is higher than usual. Straining, gagging, a bent neck, lying flat and tight ties all raise pressure. ${T('ph')}</p>
+<h2>Agitation</h2><p>Agitated patients may need early clinical support for sedation. Sedatives and opioids together can depress breathing and BP, so use them carefully. ${T('ph')}</p>
+<h2>Hypoxic brain injury</h2><p>Also usable after sudden hypoxic injury such as stroke, intracerebral bleed, drowning or hanging; consider the SAAS medical practitioner. ${T('ph')}</p>
+<h2>Mild injury</h2><p>Mild traumatic brain injury can happen without loss of consciousness. ${T('ed')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>History</h3><ul><li>Loss of consciousness</li><li>Intoxication</li><li>Bleeding disorder</li><li>65 and over</li><li>Anticoagulant or antiplatelet therapy</li></ul></div>
+<div><h3>Clinical</h3><ul><li>GCS under 14 two hours after injury</li><li>Persistent amnesia</li><li>Focal neurology; unequal pupils</li><li>Behaviour change; agitation</li><li>Seizure</li><li>Slurred speech; ataxia</li><li>Severe headache; persistent vomiting</li><li>Large scalp haematoma, boggy swelling or palpable fracture</li><li>Raccoon eyes, Battle’s sign, fluid from ears or nose</li><li>Neck pain; visual disturbance</li></ul></div>
+<div><h3>Adult at risk</h3><ul><li>Patient or carer concern</li><li>Frailty</li><li>Multiple comorbidities</li><li>Unplanned return</li></ul></div>
+</div>`,
+medNote:'(H) hepatic, (R) renal caution: escalate to a medical or nurse practitioner.',
+meds:[
+ ['Sodium chloride 0.9%','14+: 250 mL aliquots; < 14: 10 mL/kg (max 250); up to 20 mL/kg','IV','To BP target','ph'],
+ ['Sodium chloride 0.9%','250 mL, max 1000 mL','IV/IO','Shock, every 10 min','ed'],
+ ['Oxygen','to SpO2 over 94% (ph) / 93% (ed)','Inhaled','As needed',''],
+ ['Paracetamol (H)','1000 mg','Oral','Once','ed'],
+ ['Ibuprofen (H, R)','400 mg','Oral','Once','ed'],
+ ['Metoclopramide (R)','10 mg (over 20)','Oral/IV/IM','Once','ed'],
+ ['Ondansetron','4 mg, max 8 mg','Oral/IV/IM','Repeat once after 60 min','ed'],
+ ['Prochlorperazine','5 mg oral or 12.5 mg IV/IM','Oral/IV/IM','Once','ed']],
+calc:{start:70,note:'Pre-hospital IV saline limits.',fn:w=>[
+ {hot:1,label:'Total saline 20 mL/kg',value:`${Math.round(w*20)} mL`,note:'Both age groups (pre-hospital).'},
+ {label:'Aliquot under 14 years: 10 mL/kg (max 250 mL)',value:`${Math.min(Math.round(w*10),250)} mL`,note:'14 and over: 250 mL aliquots.'}]},
+diffs:[
+ ['Scope','severe traumatic or hypoxic injury','mild head injury, GCS 13–15'],
+ ['BP target','MAP ≥ 90 or SBP ≥ 110','treat shock if SBP < 90'],
+ ['SpO2 target','over 94%','over 93%'],
+ ['Monitoring','GCS, EtCO2, ECG, BGL','GCS, A-WPTAS']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headache combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Headache',
+crumb:'Neurological › Headache',
+code:'NEU-002 · prototype v0.5',
+intro:'Merges the ambulance headache guideline (red flags that mean transport, migraine treatment) with the hospital ED nurse headache protocol (16 and over, not FAST positive). Both focus on spotting a serious secondary cause rather than making a diagnosis.',
+sources:[
+ {s:'ph',name:'Headache, CPG-172-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/neurological/page/headache-p',meta:'SA Ambulance Service · v1.0, 22 Jan 2025'},
+ {s:'ed',name:'Headache, A4.1',url:'https://aci.health.nsw.gov.au/ecat/adult/headache',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'Stop and escalate',alert:1,items:[
+  {t:'Thunderclap headache: worst ever, maximal within 1–2 minutes',pri:1},
+  {t:'Headache with focal deficit, confusion, personality change, seizure, neck pain or fever',pri:1},
+  {t:'Escalate immediately and give no medicines under this protocol',s:'ed'},
+  {t:'Any neurological deficit: manage as stroke and go to the closest CSU/STS',s:'ph'},
+  {t:'Suspected meningococcal sepsis: follow the sepsis guideline',s:'ph'},
+  {t:'Shock or SBP under 90 with headache: treat as sepsis until proven otherwise',s:'ed'}]},
+ {h:'Red flags that mean transport',items:[
+  {t:'Must be transported if any of these',s:'ph',sub:[{t:'sudden severe or unusual headache; or triggered by cough, exertion or sex'},{t:'severe headache with systemic illness (drowsy, stiff neck, fever, rash, vomiting, confusion)'},{t:'current or resolved neurological signs'},{t:'first severe headache over 50; new headache with cancer or HIV'},{t:'worsening over hours to days'},{t:'severe headache in pregnancy'},{t:'recent head trauma'},{t:'signs of raised pressure: worse lying down or on waking, with nausea or vomiting'}]}]},
+ {h:'Assess',items:[
+  {t:'Pain and neurological assessment, including ROSIER/ACT and gait',s:'ph'},
+  {t:'GCS, pupils, limb strength; temperature; skin for non-blanching rash; neck stiffness',s:'ed'},
+  {t:'Fever, rash or stiff neck: consider the meningitis or sepsis protocol',s:'ed'},
+  {t:'Monitor and ECG if obs in Yellow/Red Zone or clinically relevant',s:'ed'}]},
+ {h:'Treat',items:[
+  {t:'Use the patient’s own headache or migraine plan and medicines',s:'ph'},
+  {t:'Analgesia per Pain Management CPG-021-P; antiemetic per CPG-016-P',s:'ph'},
+  {t:'Pain 1–6: paracetamol 1000 mg and/or ibuprofen 400 mg orally once; severe pain: analgesia and escalate',s:'ed'},
+  {t:'Nausea: metoclopramide 10 mg (over 20), ondansetron 4 mg or prochlorperazine',s:'ed'},
+  {t:'Cluster or migraine: trial high-flow oxygen 15 L/min by non-rebreather; darkened room',s:'ed'}]},
+ {h:'Known migraine, same as usual',items:[
+  {t:'Consider metoclopramide 10 mg IM or IV (slow push over at least 3 minutes)',s:'ph'},
+  {t:'Rehydrate: oral fluids, or IV sodium chloride 0.9% 250 mL aliquots up to 20 mL/kg',s:'ph'}]},
+ {h:'Tests',items:[
+  {t:'FBC, UEC; INR if on warfarin; urine protein if pregnant',s:'ed'},
+  {t:'Temperature under 35 or 38.5 °C and over: two sets of blood cultures',s:'ed'},
+  {t:'Possible carbon monoxide: blood gas for carboxyhaemoglobin and lactate',s:'ed'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>Primary or secondary</h2><p>Most headaches are primary (migraine, tension-type, cluster). About 5% are secondary to something serious: subarachnoid haemorrhage, head injury, raised intracranial pressure, a mass, venous sinus thrombosis, giant cell arteritis, or meningitis. ${T('ph')}</p>
+<h2>Relief doesn’t mean benign</h2><p>A headache that responds to analgesia can still have a serious cause. A history of similar headaches with the same triggers is reassuring. ${T('ph')}</p>
+<h2>History matters most</h2><p>A careful history and examination, including what set it off, is the best way to find serious features. ${T('ed')}</p>
+<h2>Watch for</h2><p>Opioids can cloud a neurological assessment. Cluster headaches start suddenly but pass within hours, often with a watery eye and runny nose. Using opioids, triptans or ergots more than 10 days a month can cause medication-overuse headache. ${T('ed')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>History</h3><ul><li>Triptans 8–10 times in the past month</li><li>Cancer</li><li>Neurosurgery or VP shunt</li><li>Trauma</li><li>Possible poisoning</li><li>Anticoagulants</li><li>Drug or alcohol use</li><li>Immunocompromised</li><li>Over 50</li><li>Pregnant or post-partum</li></ul></div>
+<div><h3>Clinical</h3><ul><li>Altered consciousness</li><li>Delirium or confusion</li><li>Different from usual headaches</li><li>Severe neck stiffness</li><li>Sudden onset</li><li>Non-blanching rash</li><li>Double vision</li><li>Fever</li></ul></div>
+<div><h3>Adult at risk</h3><ul><li>Patient or carer concern</li><li>Frailty</li><li>Multiple comorbidities</li><li>Unplanned return</li></ul></div>
+</div>`,
+medNote:'(H) hepatic, (R) renal caution: escalate to a medical or nurse practitioner.',
+meds:[
+ ['Metoclopramide','10 mg','IM/IV slow push ≥ 3 min','Known migraine','ph'],
+ ['Sodium chloride 0.9%','250 mL aliquots up to 20 mL/kg','IV','Can’t keep fluids down','ph'],
+ ['Paracetamol (H)','1000 mg','Oral','Once','ed'],
+ ['Ibuprofen (H, R)','400 mg','Oral','Once','ed'],
+ ['Metoclopramide (R)','10 mg (over 20)','Oral/IV/IM','Once','ed'],
+ ['Ondansetron','4 mg, max 8 mg','Oral/IV/IM','Repeat once after 60 min','ed'],
+ ['Prochlorperazine','5 mg oral or 12.5 mg IV/IM','Oral/IV/IM','Once','ed'],
+ ['Oxygen','15 L/min','Non-rebreather','Cluster or migraine trial','ed']],
+calc:{start:70,note:'Pre-hospital rehydration limit for migraine.',fn:w=>[
+ {hot:1,label:'Sodium chloride 0.9% 20 mL/kg',value:`${Math.round(w*20)} mL`,note:'In 250 mL aliquots (pre-hospital).'}]},
+diffs:[
+ ['Serious signs','must transport; stroke or sepsis pathway','escalate; no protocol medicines'],
+ ['Migraine','metoclopramide IM/IV; IV fluids','oral analgesia; trial high-flow oxygen'],
+ ['Age','not stated','16 and over']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

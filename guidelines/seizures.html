@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seizures combined reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<p style="padding:24px">Loading guideline…</p>
+<script>
+const T=s=>`<i class="tag ${s}">${s==='ph'?'Pre-hospital':'Hospital'}</i>`;
+window.G={
+title:'Seizures',
+crumb:'Neurological › Seizures',
+code:'NEU-003 · adults · prototype v0.5',
+intro:'Merges the ambulance seizure guideline (weight-based IM midazolam after 5 minutes) with the hospital ED nurse seizure protocol (16 and over; fixed-dose midazolam after 3 minutes). Both allow two benzodiazepine doses in total, counting ambulance doses, before second-line treatment.',
+sources:[
+ {s:'ph',name:'Seizures, CPG-022-P',url:'https://clinical.saambulance.sa.gov.au/tabs/home/neurological/page/seizures-p',meta:'SA Ambulance Service · v6.0, 2 Dec 2024'},
+ {s:'ed',name:'Seizures, A4.5',url:'https://aci.health.nsw.gov.au/ecat/adult/seizures',meta:'NSW ACI Adult ECAT · Dec 2023, review due Jan 2026 · 16 and over'}],
+guide:[
+ {h:'First',items:[
+  {t:'Protect from injury; maintain the airway; oxygen if actively seizing',sub:[{t:'universal care and life support',s:'ph'}]},
+  {t:'Follow the patient’s own seizure management plan if they have one'},
+  {t:'Check BGL and treat other causes: hypoglycaemia, hypoxia, head injury, hyperthermia'},
+  {t:'Document seizure type, features and duration, including pre-hospital time',s:'ed'},
+  {t:'Consider clinical support (ICP or MedSTAR) for a specific cause such as head injury, or a long transport',s:'ph'}]},
+ {h:'Midazolam',alert:1,items:[
+  {t:'Maximum 2 benzodiazepine doses per seizure episode, including ambulance doses',pri:1},
+  {t:'Generalised seizure over 5 minutes',s:'ph',sub:[{t:'IM midazolam 0.15 mg/kg, max single dose 10 mg'},{t:'65 and over or frail (under 40 kg): half the dose, max 5 mg'},{t:'repeat once after 5 minutes if still seizing; max 5 mL per injection site'},{t:'EtCO2 monitoring'}]},
+  {t:'Seizure over 3 minutes or of unknown duration',s:'ed',sub:[{t:'IV or IM: 5 mg (65 and over: 2.5 mg), repeat once after 5 minutes; max 10 mg (65+: 5 mg)'},{t:'no IV: or buccal/intranasal 5 mg any age, repeat once after 10 minutes; max 10 mg'}]}]},
+ {h:'Still seizing after 2 doses',alert:1,items:[
+  {t:'Request clinical support for second-line treatment (levetiracetam); if delayed, consult the EOC clinician',s:'ph'},
+  {t:'Escalate for second-line seizure management',s:'ed'}]},
+ {h:'Hypoglycaemia',items:[
+  {t:'BGL under 4 mmol/L, alert: oral glucose 15 g, recheck in 15–30 minutes',s:'ed'},
+  {t:'Reduced consciousness: 40% gel while getting IV access, then 10% glucose 200 mL IV over 15 minutes; glucagon 1 mg IM if IV delayed',s:'ed'},
+  {t:'Unconscious or peri-arrest: 50% glucose 50 mL slow IV',s:'ed'},
+  {t:'Alcohol withdrawal or malnutrition: thiamine 300 mg IV/IM, before glucose if possible',s:'ed'}]},
+ {h:'After the seizure',items:[
+  {t:'Recovery position; watch for hypoventilation and further seizures',s:'ed'},
+  {t:'Continuous neuro observations until fully recovered; let them rest; reassure and reorient',s:'ed'},
+  {t:'Alcohol or opioid history: start a withdrawal scale',s:'ed'},
+  {t:'FBC, UEC, LFT, Ca/Mg/PO4; discuss antiepileptic drug levels',s:'ed'}]},
+ {h:'Transport',items:[
+  {t:'Follow the seizure management plan, or use the Major Trauma Triage Tool for trauma-related seizures',s:'ph'},
+  {t:'Closest ED if regional, seizure unresolved, or it stopped within 5 minutes of the first midazolam dose',s:'ph'}]}],
+prin:`<p class="note">Background from both sources, tagged where only one says it.</p>
+<h2>What a seizure is</h2><p>A sudden, brief change in neurological function from abnormal neuronal activity. It can be focal or generalised, convulsive or not, and is a symptom of something else. ${T('ph')}</p>
+<h2>Status epilepticus</h2><p>Five minutes or more of continuous seizure activity, or repeated seizures without recovery in between. Up to 40% of convulsive status doesn’t respond to the first drug. ${T('ph')}</p>
+<h2>Midazolam then levetiracetam</h2><p>Midazolam is first line when there is risk of injury, hypoxia or aspiration. Levetiracetam is second line after two midazolam doses. Prolonged seizures usually need neurology review. ${T('ph')}</p>
+<h2>ED goals</h2><p>Stop the seizure, protect the airway, manage the post-ictal phase and prevent recurrence. The airway may need support for some time. ${T('ed')}</p>
+<h2>Thiamine before glucose</h2><p>In people at risk of thiamine deficiency, glucose can use up the remaining thiamine and trigger Wernicke encephalopathy. ${T('ed')}</p>`,
+flags:`<p class="note">Recognise, then respond: escalate per local process and keep treating. ${T('ed')}</p>
+<div class="flags">
+<div><h3>History</h3><ul><li>First seizure or new type</li><li>Head trauma</li><li>Not responding to pre-hospital treatment</li><li>Known cause: meningitis, sepsis, hypoxia, trauma</li><li>Brain tumour or surgery; VP shunt</li><li>Alcohol or drug use or overdose</li><li>Pregnancy</li><li>Chemical, biological or radiological exposure</li></ul></div>
+<div><h3>Clinical</h3><ul><li>Compromised airway</li><li>Seizure over 3 minutes</li><li>Possible CNS infection, stroke or encephalopathy</li><li>Unequal pupils</li><li>Headache before the seizure</li><li>Possible withdrawal</li><li>Persistent weakness</li><li>Fever</li></ul></div>
+<div><h3>Adult at risk</h3><ul><li>Patient or carer concern</li><li>Frailty</li><li>Multiple comorbidities</li><li>Unplanned return</li></ul></div>
+</div>
+<h2>History prompts</h2><ul class="g"><li>Duration, trigger, aura, awareness during the seizure</li><li>Missed antiepileptic doses; anticoagulants</li><li>Seizure management plan</li></ul>`,
+medNote:'(H) hepatic, (R) renal caution: escalate to a medical or nurse practitioner.',
+meds:[
+ ['Midazolam','0.15 mg/kg, max 10 mg (65+/frail: half, max 5 mg)','IM','Repeat once after 5 min','ph'],
+ ['Midazolam','5 mg (65+: 2.5 mg), max 10 (65+: 5)','IV/IM','Repeat once after 5 min','ed'],
+ ['Midazolam','5 mg, max 10 mg','Buccal/IN','Repeat once after 10 min','ed'],
+ ['Thiamine','300 mg','IV/IM','Once, before glucose','ed'],
+ ['Glucose 10%','200 mL','IV over 15 min','Once','ed'],
+ ['Glucose 50%','50 mL','Slow IV','Once','ed'],
+ ['Glucagon','1 mg','IM','Once','ed'],
+ ['Paracetamol (H)','1000 mg','Oral','Once','ed'],
+ ['Ibuprofen (H, R)','400 mg','Oral','Once','ed'],
+ ['Ondansetron','4 mg, max 8 mg','Oral/IV/IM','Repeat once after 60 min','ed']],
+calc:{start:70,note:'Pre-hospital IM midazolam. Hospital doses are fixed, not weight-based.',fn:w=>[
+ {hot:1,label:'Midazolam 0.15 mg/kg (max 10 mg)',value:`${Math.min(w*0.15,10).toFixed(1)} mg`,note:'IM, adult under 65 (pre-hospital).'},
+ {label:'Half dose, 65+ or frail (max 5 mg)',value:`${Math.min(w*0.075,5).toFixed(1)} mg`,note:'IM (pre-hospital).'}]},
+diffs:[
+ ['When to treat','generalised seizure over 5 min','over 3 min or unknown duration'],
+ ['Midazolam dose','0.15 mg/kg IM, max 10 mg','5 mg fixed (2.5 mg if 65+)'],
+ ['Routes','IM','IV, IM, buccal or intranasal'],
+ ['Older patients','half dose if 65+ or under 40 kg','half dose if 65+'],
+ ['Thiamine','not included','300 mg if at risk']]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
